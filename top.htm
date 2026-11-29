@@ -6,187 +6,197 @@
 <title>トップページ</title>
 <base target="bottom">
 <style type="text/css">
+body {
+	margin: 2px 0 0 0;
+	background-color: #2c3e50;
+}
+.nav-table {
+	border-collapse: collapse;
+	width: 1260px;
+	height: 24px;
+}
+.nav-table td {
+	width: 180px;
+	height: 24px;
+	text-align: center;
+	white-space: nowrap;
+	border: 1px solid #2c3e50;
+}
+.nav-link {
+	color: #FFFFFF;
+	font-size: large;
+	font-family: "ＭＳ 明朝";
+	text-decoration: none;
+}
 .auto-style1 {
 	font-family: "ＭＳ Ｐ明朝";
 	font-size: large;
 }
-.auto-style2 {
-	text-decoration: none;
-}
-.auto-style3 {
-	color: #FFFFFF;
-}
 </style>
 </head>
 
-<body topmargin="2" leftmargin="0" bgcolor="#2c3e50">
+<body>
 
-<div align="left">
-  <table border="1" cellpadding="0" cellspacing="0" 
-         style="border-collapse: collapse" 
-         bordercolor="#2c3e50" 
-         width="900" height="24">
+<div style="text-align: left;">
+  <table class="nav-table">
     <tr>
-      <td width="180" align="center" height="24" nowrap>
-		<font size="4" face="ＭＳ 明朝" color="#FFFFFF">
-		<a class="auto-style2" href="https://note.com/raplom" target="blank">
-		<span class="auto-style3">no＋e</span></a></font>	
+      <td>
+		<a class="nav-link" href="" target="_blank" rel="noopener noreferrer">no＋e</a>
       </td>
-      <td width="180" align="center" height="24" nowrap>
-        <font size="4" face="ＭＳ 明朝" color="#FFFFFF">
-        <a style="text-decoration: none" href="https://lek3map.github.io/thailand/map/Thai%20Archives.html">
-        <font color="#FFFFFF">タイ１都７６県</font></a></font>
+      <td>
+        <a class="nav-link" href="">タイ１都７６県</a>
       </td>
-
-      <td width="180" align="center" height="24" nowrap>
-	<select onchange="if(this.value) parent.bottom.location.href=this.value;" class="auto-style1">
+      <td>
+	<select onchange="goBottom(this)" class="auto-style1">
 	<option value="">タイ全県走破</option>
-	<option value="./all_prefx_map/all_prefx1.html">第 一 回</option>
-	<option value="./all_prefx_map/all_prefx2.html"  disabled>第 二 回</option>
-	
+	<option value="" disabled>第 一 回</option>
+	<option value="" disabled>第 二 回</option>
 	</select>
       </td>
-
-      <td width="180" align="center" height="24" nowrap>
-	<select onchange="if(this.value) parent.bottom.location.href=this.value;" class="auto-style1">
-	<option value="">旅地図日記</option>
-	<option value="./map/1968/index.html"  disabled>1968年</option>
-	<option value="./map/1969/index.html"  disabled>1969年</option>
-	<option value="./map/1970/index.html"  disabled>1970年</option>
-	<option value="./map/1979/index.html"  disabled>1979年</option>
-	<option value="./map/1990/index.html"  disabled>1990年</option>
-	<option value="./map/1992/index.html"  disabled>1992年</option>
-	<option value="./map/1993/index.html"  disabled>1993年</option>
-	<option value="./map/1994/index.html"  disabled>1994年</option>
-	<option value="./map/1995/index.html"  disabled>1995年</option>
-	<option value="./map/1998/index.html"  disabled>1998年</option>
-	<option value="./map/1999/index.html"  disabled>1999年</option>
-	<option value="./map/2000/index.html"  disabled>2000年</option>
-	<option value="./map/2001/index.html"  disabled>2001年</option>
-    	<option value="./map/2002/index.html"  disabled>2002年</option>
-	<option value="./map/2003/index.html"  disabled>2003年</option>
-	<option value="./map/2004/index.html"  disabled>2004年</option>
-	<option value="./map/2005/index.html"  disabled>2005年</option>
-	<option value="./map/2006/index.html">2006年</option>
-	<option value="./map/2007/index.html"  disabled>2007年</option>
-	<option value="./map/2008/index.html"  disabled>2008年</option>
-	<option value="./map/2009/index.html">2009年</option>
-	<option value="./map/2010/index.html">2010年</option>
-	<option value="./map/2011/index.html">2011年</option>
-	<option value="./map/2012/index.html">2012年</option>
-	<option value="./map/2013/index.html">2013年</option>
-	<option value="./map/2014/index.html">2014年</option>
-	<option value="./map/2015/index.html">2015年</option>
-	<option value="./map/2016/index.html">2016年</option>
-	<option value="./map/2017/index.html">2017年</option>
-	<option value="./map/2018/index.html"  disabled>2018年</option>
-	<option value="./map/2019/index.html"  disabled>2019年</option>
-	<option value="./map/2020/index.html"  disabled>2020年</option>
-	<option value="./map/2021/index.html"  disabled>2021年</option>
-	<option value="./map/2022/index.html"  disabled>2022年</option>
-	<option value="./map/2023/index.html"  disabled>2023年</option>
-	<option value="./map/2024/index.html"  disabled>2024年</option>	
-	<option value="./map/2025/index.html"  disabled>2025年</option>
-	<option value="./map/2026/index.html"  disabled>2026年</option>
-	
+      <td>
+	<select onchange="goBottom(this)" class="auto-style1">
+	<option value="">旅 地 図 日 記</option>
+	<option value="./map/1968/index.html" disabled>1968年</option>
+	<option value="./map/1969/index.html" disabled>1969年</option>
+	<option value="./map/1970/index.html" disabled>1970年</option>
+	<option value="./map/1979/index.html" disabled>1979年</option>
+	<option value="./map/1990/index.html" disabled>1990年</option>
+	<option value="./map/1992/index.html" disabled>1992年</option>
+	<option value="./map/1993/index.html" disabled>1993年</option>
+	<option value="./map/1994/index.html" disabled>1994年</option>
+	<option value="./map/1995/index.html" disabled>1995年</option>
+	<option value="./map/1998/index.html" disabled>1998年</option>
+	<option value="./map/1999/index.html" disabled>1999年</option>
+	<option value="./map/2000/index.html" disabled>2000年</option>
+	<option value="./map/2001/index.html" disabled>2001年</option>
+	<option value="./map/2002/index.html" disabled>2002年</option>
+	<option value="./map/2003/index.html" disabled>2003年</option>
+	<option value="./map/2004/index.html" disabled>2004年</option>
+	<option value="./map/2005/index.html" disabled>2005年</option>
+	<option value="./map/2006/index.html" disabled>2006年</option>
+	<option value="./map/2007/index.html" disabled>2007年</option>
+	<option value="./map/2008/index.html" disabled>2008年</option>
+	<option value="./map/2009/index.html" disabled>2009年</option>
+	<option value="./map/2010/index.html" disabled>2010年</option>
+	<option value="./map/2011/index.html" disabled>2011年</option>
+	<option value="./map/2012/index.html" disabled>2012年</option>
+	<option value="./map/2013/index.html" disabled>2013年</option>
+	<option value="./map/2014/index.html" disabled>2014年</option>
+	<option value="./map/2015/index.html" disabled>2015年</option>
+	<option value="./map/2016/index.html" disabled>2016年</option>
+	<option value="./map/2017/index.html" disabled>2017年</option>
+	<option value="./map/2018/index.html" disabled>2018年</option>
+	<option value="./map/2019/index.html" disabled>2019年</option>
+	<option value="./map/2020/index.html" disabled>2020年</option>
+	<option value="./map/2021/index.html" disabled>2021年</option>
+	<option value="./map/2022/index.html" disabled>2022年</option>
+	<option value="./map/2023/index.html" disabled>2023年</option>
+	<option value="./map/2024/index.html" disabled>2024年</option>
+	<option value="./map/2025/index.html" disabled>2025年</option>
+	<option value="./map/2026/index.html" disabled>2026年</option>
 	</select>
       </td>
-      <td width="180" align="center" height="24" nowrap>
-	<select onchange="if(this.value) parent.bottom.location.href=this.value;" class="auto-style1">
+      <td>
+	<select onchange="goBottom(this)" class="auto-style1">
 	<option value="">全 移 動 記 録</option>
-
-	<option value="./map/1968/indexm.html">1968年</option>
-	<option value="./map/1969/indexm.html">1969年</option>
-	<option value="./map/1970/indexm.html">1970年</option>
-	<option value="./map/1979/indexm.html">1979年</option>
-	<option value="./map/1990/indexm.html">1990年</option>
-	<option value="./map/1992/indexm.html">1992年</option>
-	<option value="./map/1993/indexm.html">1993年</option>
-	<option value="./map/1994/indexm.html">1994年</option>
-	<option value="./map/1995/indexm.html">1995年</option>
-	<option value="./map/1998/indexm.html">1998年</option>
-	<option value="./map/1999/indexm.html">1999年</option>
-	<option value="./map/2000/indexm.html">2000年</option>
-	<option value="./map/2001/indexm.html">2001年</option>
-    <option value="./map/2002/indexm.html">2002年</option>
-	<option value="./map/2003/indexm.html">2003年</option>
-	<option value="./map/2004/indexm.html">2004年</option>
-	<option value="./map/2005/indexm.html">2005年</option>
-	<option value="./map/2006/indexm.html">2006年</option>
-	<option value="./map/2007/indexm.html"  disabled>2007年</option>
-	<option value="./map/2008/indexm.html"  disabled>2008年</option>
-	<option value="./map/2009/indexm.html">2009年</option>
-	<option value="./map/2010/indexm.html">2010年</option>
-	<option value="./map/2011/indexm.html">2011年</option>
-	<option value="./map/2012/indexm.html">2012年</option>
-	<option value="./map/2013/indexm.html">2013年</option>
-	<option value="./map/2014/indexm.html">2014年</option>
-	<option value="./map/2015/indexm.html">2015年</option>
-	<option value="./map/2016/indexm.html">2016年</option>
-	<option value="./map/2017/indexm.html">2017年</option>
-	<option value="./map/2018/indexm.html"  disabled>2018年</option>
-	<option value="./map/2019/indexm.html"  disabled>2019年</option>
-	<option value="./map/2020/indexm.html"  disabled>2020年</option>
-	<option value="./map/2021/indexm.html"  disabled>2021年</option>
-	<option value="./map/2022/indexm.html"  disabled>2022年</option>
-	<option value="./map/2023/indexm.html"  disabled>2023年</option>
-	<option value="./map/2024/indexm.html"  disabled>2024年</option>	
-	<option value="./map/2025/indexm.html"  disabled>2025年</option>
-	<option value="./map/2026/indexm.html"  disabled>2026年</option>
-	
+	<option value="./map/1968/indexm.html" disabled>1968年</option>
+	<option value="./map/1969/indexm.html" disabled>1969年</option>
+	<option value="./map/1970/indexm.html" disabled>1970年</option>
+	<option value="./map/1979/indexm.html" disabled>1979年</option>
+	<option value="./map/1990/indexm.html" disabled>1990年</option>
+	<option value="./map/1992/indexm.html" disabled>1992年</option>
+	<option value="./map/1993/indexm.html" disabled>1993年</option>
+	<option value="./map/1994/indexm.html" disabled>1994年</option>
+	<option value="./map/1995/indexm.html" disabled>1995年</option>
+	<option value="./map/1998/indexm.html" disabled>1998年</option>
+	<option value="./map/1999/indexm.html" disabled>1999年</option>
+	<option value="./map/2000/indexm.html" disabled>2000年</option>
+	<option value="./map/2001/indexm.html" disabled>2001年</option>
+	<option value="./map/2002/indexm.html" disabled>2002年</option>
+	<option value="./map/2003/indexm.html" disabled>2003年</option>
+	<option value="./map/2004/indexm.html" disabled>2004年</option>
+	<option value="./map/2005/indexm.html" disabled>2005年</option>
+	<option value="./map/2006/indexm.html" disabled>2006年</option>
+	<option value="./map/2007/indexm.html" disabled>2007年</option>
+	<option value="./map/2008/indexm.html" disabled>2008年</option>
+	<option value="./map/2009/indexm.html" disabled>2009年</option>
+	<option value="./map/2010/indexm.html" disabled>2010年</option>
+	<option value="./map/2011/indexm.html" disabled>2011年</option>
+	<option value="./map/2012/indexm.html" disabled>2012年</option>
+	<option value="./map/2013/indexm.html" disabled>2013年</option>
+	<option value="./map/2014/indexm.html" disabled>2014年</option>
+	<option value="./map/2015/indexm.html" disabled>2015年</option>
+	<option value="./map/2016/indexm.html" disabled>2016年</option>
+	<option value="./map/2017/indexm.html" disabled>2017年</option>
+	<option value="./map/2018/indexm.html" disabled>2018年</option>
+	<option value="./map/2019/indexm.html" disabled>2019年</option>
+	<option value="./map/2020/indexm.html" disabled>2020年</option>
+	<option value="./map/2021/indexm.html" disabled>2021年</option>
+	<option value="./map/2022/indexm.html" disabled>2022年</option>
+	<option value="./map/2023/indexm.html" disabled>2023年</option>
+	<option value="./map/2024/indexm.html" disabled>2024年</option>
+	<option value="./map/2025/indexm.html" disabled>2025年</option>
+	<option value="./map/2026/indexm.html" disabled>2026年</option>
 	</select>
       </td>
-     <td width="180" align="center" height="24" nowrap>
-	<select onchange="if(this.value) parent.bottom.location.href=this.value;" class="auto-style1">
+      <td>
+	<select onchange="goBottom(this)" class="auto-style1">
 	<option value="">タイ移動記録</option>
-
 	<option value="./map/1968/indext.html">1968年</option>
 	<option value="./map/1969/indext.html">1969年</option>
-	<option value="./map/1970/indext.html"  disabled>1970年</option>
-	<option value="./map/1979/indext.html"  disabled>1979年</option>
+	<option value="./map/1970/indext.html">1970年</option>
+	<option value="./map/1979/indext.html">1979年</option>
 	<option value="./map/1990/indext.html">1990年</option>
 	<option value="./map/1992/indext.html">1992年</option>
-	<option value="./map/1993/indext.html"  disabled>1993年</option>
-	<option value="./map/1994/indext.html"  disabled>1994年</option>
-	<option value="./map/1995/indext.html"  disabled>1995年</option>
+	<option value="./map/1993/indext.html">1993年</option>
+	<option value="./map/1994/indext.html">1994年</option>
+	<option value="./map/1995/indext.html">1995年</option>
 	<option value="./map/1998/indext.html">1998年</option>
-	<option value="./map/1999/indext.html"  disabled>1999年</option>
+	<option value="./map/1999/indext.html">1999年</option>
 	<option value="./map/2000/indext.html">2000年</option>
-	<option value="./map/2001/indext.html"  disabled>2001年</option>
-    	<option value="./map/2002/indext.html"  disabled>2002年</option>
-	<option value="./map/2003/indext.html"  disabled>2003年</option>
-	<option value="./map/2004/indext.html"  disabled>2004年</option>
-	<option value="./map/2005/indext.html"  disabled>2005年</option>
-	<option value="./map/2006/indext.html"  disabled>2006年</option>
-	<option value="./map/2007/indext.html"  disabled>2007年</option>
-	<option value="./map/2008/indext.html"  disabled>2008年</option>
-	<option value="./map/2009/indext.html"  disabled>2009年</option>
-	<option value="./map/2010/indext.html"  disabled>2010年</option>
-	<option value="./map/2011/indext.html"  disabled>2011年</option>
-	<option value="./map/2012/indext.html"  disabled>2012年</option>
-	<option value="./map/2013/indext.html"  disabled>2013年</option>
-	<option value="./map/2014/indext.html"  disabled>2014年</option>
-	<option value="./map/2015/indext.html"  disabled>2015年</option>
-	<option value="./map/2016/indext.html"  disabled>2016年</option>
-	<option value="./map/2017/indext.html"  disabled>2017年</option>
-	<option value="./map/2018/indext.html"  disabled>2018年</option>
-	<option value="./map/2019/indext.html"  disabled>2019年</option>
-	<option value="./map/2020/indext.html"  disabled>2020年</option>
-	<option value="./map/2021/indext.html"  disabled>2021年</option>
-	<option value="./map/2022/indext.html"  disabled>2022年</option>
-	<option value="./map/2023/indext.html"  disabled>2023年</option>
-	<option value="./map/2024/indext.html"  disabled>2024年</option>	
-	<option value="./map/2025/indext.html"  disabled>2025年</option>
-	<option value="./map/2026/indext.html"  disabled>2026年</option>
-	
+	<option value="./map/2001/indext.html">2001年</option>
+	<option value="./map/2002/indext.html">2002年</option>
+	<option value="./map/2003/indext.html">2003年</option>
+	<option value="./map/2004/indext.html">2004年</option>
+	<option value="./map/2005/indext.html">2005年</option>
+	<option value="./map/2006/indext.html" disabled>2006年</option>
+	<option value="./map/2007/indext.html" disabled>2007年</option>
+	<option value="./map/2008/indext.html" disabled>2008年</option>
+	<option value="./map/2009/indext.html" disabled>2009年</option>
+	<option value="./map/2010/indext.html" disabled>2010年</option>
+	<option value="./map/2011/indext.html" disabled>2011年</option>
+	<option value="./map/2012/indext.html" disabled>2012年</option>
+	<option value="./map/2013/indext.html" disabled>2013年</option>
+	<option value="./map/2014/indext.html" disabled>2014年</option>
+	<option value="./map/2015/indext.html" disabled>2015年</option>
+	<option value="./map/2016/indext.html" disabled>2016年</option>
+	<option value="./map/2017/indext.html" disabled>2017年</option>
+	<option value="./map/2018/indext.html" disabled>2018年</option>
+	<option value="./map/2019/indext.html" disabled>2019年</option>
+	<option value="./map/2020/indext.html" disabled>2020年</option>
+	<option value="./map/2021/indext.html" disabled>2021年</option>
+	<option value="./map/2022/indext.html" disabled>2022年</option>
+	<option value="./map/2023/indext.html" disabled>2023年</option>
+	<option value="./map/2024/indext.html" disabled>2024年</option>
+	<option value="./map/2025/indext.html" disabled>2025年</option>
+	<option value="./map/2026/indext.html" disabled>2026年</option>
 	</select>
       </td>
-      <td width="180" align="center" height="24" nowrap>
-        <font color="#FFFFFF"><a href="使い方.html"><span class="auto-style3">使い方</span></a></font>
+      <td>
+        <a class="nav-link" href="使い方.html">使い方</a>
       </td>
     </tr>
   </table>
 </div>
 
+<script>
+function goBottom(select) {
+	if (select.value && parent.bottom) {
+		parent.bottom.location.href = select.value;
+	}
+}
+</script>
+
 </body>
+
 </html>
