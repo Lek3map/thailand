@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta property="og:title" content="2020年3月18日の地図日記">
+<meta property="og:type" content="website">
+<title>2020年3月18日の地図日記</title>
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' />
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
+<style>
+    body { display: flex; height: 100vh; margin: 0; background: #111; font-family: sans-serif; }
+    #map { flex: 1; }
+    #sidebar { width: 200px; overflow-y: auto; background: #2c3e50; padding: 10px; border-left: 1px solid #333; }
+    .photo-thumb { margin-bottom: 10px; cursor: pointer; border: 2px solid transparent; min-height: 40px; background: #34495e; }
+    .photo-thumb:hover { border-color: #007bff; }
+    .photo-thumb img { width: 100%; border-radius: 4px; display: block; }
+    .thumb-label { color: #ccc; font-size: 12px; text-align: center; padding: 4px 2px; word-break: break-word; }
+</style>
+</head>
+<body>
+<div id='map'></div>
+<div id='sidebar'><div style='color:white; text-align:center; margin-bottom:15px;'>2020年3月18日</div><div class='photo-thumb' onclick='moveToMarker(0)'><div class='thumb-label'>軌跡のみ</div></div></div>
+<script>
+var map = L.map('map');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+var markers = {};
+var markerGroup = L.featureGroup().addTo(map);
+var pathPoints = [[16.0575992, 103.6566652], [16.0576093, 103.6566381], [16.057568, 103.6566726], [16.0575503, 103.6566689], [16.0575393, 103.6566916], [16.057545, 103.6566639], [16.0575616, 103.6566116], [16.057563, 103.6565867], [16.057539, 103.6565936], [16.0575497, 103.6566107], [16.0575316, 103.6566064], [16.0575266, 103.6566265], [16.0575171, 103.6566459], [16.0575156, 103.6566674], [16.0575156, 103.6566887], [16.0576056, 103.6566129], [16.0576367, 103.6566478], [16.0576226, 103.6566173], [16.0576032, 103.6566017], [16.0575937, 103.6565842], [16.0575774, 103.6565655], [16.0575795, 103.6566039], [16.0575735, 103.6566276], [16.0575686, 103.6566976], [16.0575718, 103.6566735], [16.0575713, 103.6566507], [16.0575594, 103.6566346], [16.0575589, 103.6566155], [16.0575408, 103.6566185], [16.0575306, 103.6566341], [16.0575274, 103.6566531], [16.0575168, 103.6566684]];
+
+var icon_start_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/start.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+markers[0] = L.marker([16.0575992, 103.6566652], {icon: icon_start_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>出発地</h3><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=16.0575992,103.6566652' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=16.0575992,103.6566652&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+
+if (pathPoints.length > 0) {
+    var polyline = L.polyline(pathPoints, {color: '#ff0000', weight: 4, opacity: 0.8}).addTo(map);
+    map.fitBounds(polyline.getBounds(), {padding: [30, 30]});
+} else if (Object.keys(markers).length > 0) {
+    map.fitBounds(markerGroup.getBounds(), {padding: [50, 50]});
+} else {
+    map.setView([13.7563, 100.5018], 6);
+}
+
+function moveToMarker(id) { 
+    var m = markers[id]; 
+    if(m) { map.flyTo(m.getLatLng(), 15); m.openPopup(); } 
+}
+</script>
+</body>
+</html>
