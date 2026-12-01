@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2023年 全移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2023年 全移動記録（39日）</h1>
+<div class='month' onclick="showMonth('04')">4月（3日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20230428')">4月28日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230429')">4月29日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230430')">4月30日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('05')">5月（21日）</div>
+<div class='days' id='days-05'>
+<a class='day' href='#' onclick="return showDay(this, '20230503')">5月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230504')">5月4日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230506')">5月6日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230507')">5月7日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230508')">5月8日　Wat Chaeng Sawang Nok</a>
+<a class='day' href='#' onclick="return showDay(this, '20230509')">5月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230510')">5月10日　Pu Khru Yen Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20230511')">5月11日　Wihan Maha Thep Shiva Bratonpon Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20230512')">5月12日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230513')">5月13日　jao pu yaang khao</a>
+<a class='day' href='#' onclick="return showDay(this, '20230516')">5月16日　Pathum Nakha Royal Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20230517')">5月17日　Sat Taaw Khon thanaam</a>
+<a class='day' href='#' onclick="return showDay(this, '20230518')">5月18日　Wat Ban Khu Sot</a>
+<a class='day' href='#' onclick="return showDay(this, '20230519')">5月19日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230520')">5月20日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230521')">5月21日　Wat Tham Theeraram</a>
+<a class='day' href='#' onclick="return showDay(this, '20230522')">5月22日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230523')">5月23日　Wat Ban Don</a>
+<a class='day' href='#' onclick="return showDay(this, '20230524')">5月24日　Saan Pho Thao Khun Daan</a>
+<a class='day' href='#' onclick="return showDay(this, '20230530')">5月30日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230531')">5月31日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('06')">6月（15日）</div>
+<div class='days' id='days-06'>
+<a class='day' href='#' onclick="return showDay(this, '20230601')">6月1日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230602')">6月2日　Wat Ko Lak</a>
+<a class='day' href='#' onclick="return showDay(this, '20230603')">6月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230604')">6月4日　Wat Bun Tawee (Wat Tumklaeb)</a>
+<a class='day' href='#' onclick="return showDay(this, '20230605')">6月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230606')">6月6日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230607')">6月7日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230608')">6月8日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230609')">6月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230610')">6月10日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230611')">6月11日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230612')">6月12日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230613')">6月13日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20230617')">6月17日　Wat Khao Kluay</a>
+<a class='day' href='#' onclick="return showDay(this, '20230620')">6月20日　軌跡のみ</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20230428.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('04');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
