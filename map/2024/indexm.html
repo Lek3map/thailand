@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2024年 全移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2024年 全移動記録（34日）</h1>
+<div class='month' onclick="showMonth('01')">1月（8日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20240110')">1月10日　Krung Thep Aphiwat Central Terminal Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20240111')">1月11日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240112')">1月12日　Wat Samakkhi Phatthanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20240113')">1月13日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240115')">1月15日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240125')">1月25日　Kantang Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20240129')">1月29日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240130')">1月30日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（23日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20240201')">2月1日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240202')">2月2日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240207')">2月7日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240208')">2月8日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240209')">2月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240210')">2月10日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240212')">2月12日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240213')">2月13日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240214')">2月14日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240215')">2月15日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240216')">2月16日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240217')">2月17日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240219')">2月19日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240220')">2月20日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240221')">2月21日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240222')">2月22日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240223')">2月23日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240224')">2月24日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240225')">2月25日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240226')">2月26日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240227')">2月27日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240228')">2月28日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240229')">2月29日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（3日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20240302')">3月2日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240305')">3月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20240306')">3月6日　軌跡のみ</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20240110.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>

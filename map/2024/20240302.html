@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta property="og:title" content="2024年3月2日の地図日記">
+<meta property="og:type" content="website">
+<title>2024年3月2日の地図日記</title>
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' />
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
+<style>
+    body { display: flex; height: 100vh; margin: 0; background: #111; font-family: sans-serif; }
+    #map { flex: 1; }
+    #sidebar { width: 200px; overflow-y: auto; background: #2c3e50; padding: 10px; border-left: 1px solid #333; }
+    .photo-thumb { margin-bottom: 10px; cursor: pointer; border: 2px solid transparent; min-height: 40px; background: #34495e; }
+    .photo-thumb:hover { border-color: #007bff; }
+    .photo-thumb img { width: 100%; border-radius: 4px; display: block; }
+    .thumb-label { color: #ccc; font-size: 12px; text-align: center; padding: 4px 2px; word-break: break-word; }
+</style>
+</head>
+<body>
+<div id='map'></div>
+<div id='sidebar'><div style='color:white; text-align:center; margin-bottom:15px;'>2024年3月2日</div><div class='photo-thumb' onclick='moveToMarker(0)'><div class='thumb-label'>軌跡のみ</div></div></div>
+<script>
+var map = L.map('map');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+var markers = {};
+var markerGroup = L.featureGroup().addTo(map);
+var pathPoints = [[14.9782952, 102.0975146], [14.9776533, 102.0975541], [14.977633, 102.0976], [14.9775791, 102.0976052], [14.9775275, 102.0976055], [14.9774799, 102.0976055], [14.9774299, 102.097605], [14.9773949, 102.0975681], [14.9773495, 102.0975761], [14.9773414, 102.0976227], [14.9773081, 102.0976611], [14.9772939, 102.0977075], [14.9772956, 102.0977651], [14.9772733, 102.0978059], [14.9772189, 102.0978399], [14.9771576, 102.097867], [14.9771301, 102.0979095], [14.977105, 102.0979506], [14.9770699, 102.0979137], [14.9770171, 102.0978948], [14.9769808, 102.0979568], [14.9769358, 102.0979748], [14.976887, 102.0979769], [14.9768327, 102.0979796], [14.9767909, 102.0979619], [14.9767641, 102.098002], [14.976716, 102.0980137], [14.9766697, 102.0980103], [14.9766252, 102.0979951], [14.9765785, 102.0979736], [14.9765297, 102.0979849], [14.9765088, 102.0979433], [14.9765334, 102.0979028], [14.9764842, 102.097913], [14.9764479, 102.097947], [14.9763971, 102.0979666], [14.9763473, 102.097964], [14.9763269, 102.0980594], [14.9763339, 102.0981168], [14.976306, 102.0981556], [14.9763035, 102.0982096], [14.9762808, 102.0982519], [14.9762485, 102.0982864], [14.9762796, 102.0982448], [14.9763246, 102.0982356], [14.9763778, 102.0982294], [14.9764287, 102.0982313], [14.9764727, 102.0982207], [14.9765144, 102.0981967], [14.9765602, 102.0981569], [14.9766022, 102.0981395], [14.9766469, 102.0981298], [14.9766962, 102.0981283], [14.9767373, 102.098108], [14.9767881, 102.0981089], [14.9768474, 102.0981183], [14.9768974, 102.0981683], [14.9769438, 102.0981783], [14.9769947, 102.098174], [14.9770376, 102.0981465], [14.9770832, 102.0981483], [14.9771294, 102.0981423], [14.9771568, 102.0980961], [14.9771836, 102.0980151], [14.9772245, 102.0979918], [14.9772505, 102.0979445], [14.9772751, 102.0978849], [14.9772897, 102.0978253], [14.9772725, 102.0977673], [14.9772381, 102.0977334], [14.9772004, 102.0977028], [14.9771572, 102.0976879], [14.9771103, 102.0976776], [14.9770603, 102.0976802], [14.9769991, 102.0976723], [14.9769506, 102.097653], [14.9768998, 102.0976392], [14.9769595, 102.0976365], [14.9770086, 102.0976416], [14.9770561, 102.0976429], [14.9771025, 102.0976478], [14.9771407, 102.0976736], [14.9771877, 102.0976906], [14.9772377, 102.097701], [14.9772896, 102.0977105], [14.9773509, 102.0977133], [14.9773749, 102.0976714], [14.9773514, 102.0976307], [14.9773989, 102.0976187], [14.9774487, 102.0976108], [14.9775035, 102.097589], [14.9775448, 102.0976096], [14.9776066, 102.0975874], [14.9776502, 102.0975708], [14.977697, 102.0975774], [14.9777384, 102.0975565], [14.9777855, 102.0975605], [14.9778267, 102.0975875], [14.9778753, 102.0975794]];
+
+var icon_start_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/start.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+markers[0] = L.marker([14.9782952, 102.0975146], {icon: icon_start_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>出発地</h3><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=14.9782952,102.0975146' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=14.9782952,102.0975146&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+
+if (pathPoints.length > 0) {
+    var polyline = L.polyline(pathPoints, {color: '#ff0000', weight: 4, opacity: 0.8}).addTo(map);
+    map.fitBounds(polyline.getBounds(), {padding: [30, 30]});
+} else if (Object.keys(markers).length > 0) {
+    map.fitBounds(markerGroup.getBounds(), {padding: [50, 50]});
+} else {
+    map.setView([13.7563, 100.5018], 6);
+}
+
+function moveToMarker(id) { 
+    var m = markers[id]; 
+    if(m) { map.flyTo(m.getLatLng(), 15); m.openPopup(); } 
+}
+</script>
+</body>
+</html>
