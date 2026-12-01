@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2003年 全移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2003年 全移動記録（23日）</h1>
+<div class='month' onclick="showMonth('01')">1月（1日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20030101')">1月1日　Khon Kaen Airport</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（5日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20030323')">3月23日　Chong Kham Lake</a>
+<a class='day' href='#' onclick="return showDay(this, '20030326')">3月26日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20030327')">3月27日　Wat Tawet</a>
+<a class='day' href='#' onclick="return showDay(this, '20030328')">3月28日　Wat Phra Phai Luang</a>
+<a class='day' href='#' onclick="return showDay(this, '20030330')">3月30日　Japanese Village</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（7日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20030409')">4月9日　Erawan National Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20030417')">4月17日　Thai-Malaysian Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20030421')">4月21日　Wat Thammikaram Worawihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20030425')">4月25日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20030426')">4月26日　Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20030427')">4月27日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20030429')">4月29日　Bus Terminal</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（1日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20030815')">8月15日　Ro Et airport</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（1日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20030930')">9月30日　Chao Mai National Park</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（7日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20031001')">10月1日　Vegetarian Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20031002')">10月2日　Songkhla Lake Wildlife Area</a>
+<a class='day' href='#' onclick="return showDay(this, '20031003')">10月3日　Songkhla Museum</a>
+<a class='day' href='#' onclick="return showDay(this, '20031006')">10月6日　Ang Thong Waterfall</a>
+<a class='day' href='#' onclick="return showDay(this, '20031011')">10月11日　Bang Pa-In</a>
+<a class='day' href='#' onclick="return showDay(this, '20031012')">10月12日　Night Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20031013')">10月13日　Lopburi Museum</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（1日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20031224')">12月24日　Clock Tower</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20030101.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>

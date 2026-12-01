@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2007年 旅地図日記</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2007年 旅地図日記（48日）</h1>
+<div class='month' onclick="showMonth('01')">1月（6日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20070101')">1月1日　Dugong Statue</a>
+<a class='day' href='#' onclick="return showDay(this, '20070109')">1月9日　Bus Terminal（旧）</a>
+<a class='day' href='#' onclick="return showDay(this, '20070119')">1月19日　Yong Star Cape</a>
+<a class='day' href='#' onclick="return showDay(this, '20070129')">1月29日　Big Milestone</a>
+<a class='day' href='#' onclick="return showDay(this, '20070130')">1月30日　Big milestone</a>
+<a class='day' href='#' onclick="return showDay(this, '20070131')">1月31日　Phra That Tha Uthen</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（10日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20070204')">2月4日　Kosamphi Forest Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20070206')">2月6日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20070207')">2月7日　Prasat Phanom Rung</a>
+<a class='day' href='#' onclick="return showDay(this, '20070208')">2月8日　Wat Salaloy</a>
+<a class='day' href='#' onclick="return showDay(this, '20070209')">2月9日　Benchasiri Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20070210')">2月10日　South From Here</a>
+<a class='day' href='#' onclick="return showDay(this, '20070211')">2月11日　Phra Kayang Cave</a>
+<a class='day' href='#' onclick="return showDay(this, '20070212')">2月12日　Base Point</a>
+<a class='day' href='#' onclick="return showDay(this, '20070218')">2月18日　Yan Ta Khao Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20070225')">2月25日　End of Root 4</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（2日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20070315')">3月15日　Flood Water Level Display</a>
+<a class='day' href='#' onclick="return showDay(this, '20070317')">3月17日　Dugong Fountain</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（1日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20070415')">4月15日　パダンベサール(タイ)</a>
+</div>
+<div class='month' onclick="showMonth('05')">5月（2日）</div>
+<div class='days' id='days-05'>
+<a class='day' href='#' onclick="return showDay(this, '20070511')">5月11日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20070513')">5月13日　Lak Muang</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（3日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20070805')">8月5日　Wat Phu Khao Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20070806')">8月6日　Kiriwong Village</a>
+<a class='day' href='#' onclick="return showDay(this, '20070824')">8月24日　Sikao Post Office</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（10日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20070902')">9月2日　Phraya Ratsadanu Pradit Mahitson Phakdi Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20070908')">9月8日　Prefectural border</a>
+<a class='day' href='#' onclick="return showDay(this, '20070909')">9月9日　Phra That Na Dun</a>
+<a class='day' href='#' onclick="return showDay(this, '20070910')">9月10日　King Naresuan Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20070911')">9月11日　Laem Singh Pier</a>
+<a class='day' href='#' onclick="return showDay(this, '20070912')">9月12日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20070913')">9月13日　Drum</a>
+<a class='day' href='#' onclick="return showDay(this, '20070914')">9月14日　Chumphon Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20070923')">9月23日　Khao Khram Deer Open Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20070924')">9月24日　Wat Tham Khao Rup Chang</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（10日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20071008')">10月8日　Khao Chang Hai Cave</a>
+<a class='day' href='#' onclick="return showDay(this, '20071012')">10月12日　Chao Por Muen Ram Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20071016')">10月16日　Vegetarian Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20071018')">10月18日　Don Wai Floating Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20071019')">10月19日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20071021')">10月21日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20071023')">10月23日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20071024')">10月24日　Chonburi Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20071025')">10月25日　Si Racha Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20071026')">10月26日　Pier</a>
+</div>
+<div class='month' onclick="showMonth('11')">11月（3日）</div>
+<div class='days' id='days-11'>
+<a class='day' href='#' onclick="return showDay(this, '20071111')">11月11日　Tapao Shellfish Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20071114')">11月14日　Thai-Laos Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20071121')">11月21日　Riverbank Monument</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（1日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20071216')">12月16日　Trang International Fishing Tournament</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20070101.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>

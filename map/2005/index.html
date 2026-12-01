@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2005年 旅地図日記</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2005年 旅地図日記（68日）</h1>
+<div class='month' onclick="showMonth('01')">1月（2日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20050108')">1月8日　Children&#x27;s Day</a>
+<a class='day' href='#' onclick="return showDay(this, '20050125')">1月25日　Bus Terminal</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（2日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20050205')">2月5日　Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20050217')">2月17日　Phon Thong Bus Terminal</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（21日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20050303')">3月3日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050304')">3月4日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050305')">3月5日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20050306')">3月6日　Thai-Cambodia Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20050307')">3月7日　Sikhoraphum Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20050308')">3月8日　Wat Sa Kam Phean Yai</a>
+<a class='day' href='#' onclick="return showDay(this, '20050309')">3月9日　Sa Kam Phean Noi</a>
+<a class='day' href='#' onclick="return showDay(this, '20050310')">3月10日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050311')">3月11日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050312')">3月12日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20050314')">3月14日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050315')">3月15日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050316')">3月16日　Fountain Rotary</a>
+<a class='day' href='#' onclick="return showDay(this, '20050317')">3月17日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050318')">3月18日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050319')">3月19日　Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050320')">3月20日　Kuchinarai Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050321')">3月21日　Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050326')">3月26日　Thawat Buri Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050328')">3月28日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050329')">3月29日　Bus Terminal</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（2日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20050408')">4月8日　Kuchinarai Police Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20050421')">4月21日　Central Post Office</a>
+</div>
+<div class='month' onclick="showMonth('07')">7月（9日）</div>
+<div class='days' id='days-07'>
+<a class='day' href='#' onclick="return showDay(this, '20050708')">7月8日　Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20050709')">7月9日　Phi Ta Khon</a>
+<a class='day' href='#' onclick="return showDay(this, '20050718')">7月18日　Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050719')">7月19日　Phra Phuttha Nirokhantrai Chaiwat Chaturathit</a>
+<a class='day' href='#' onclick="return showDay(this, '20050720')">7月20日　Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050721')">7月21日　Takua Pa Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050722')">7月22日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050723')">7月23日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050724')">7月24日　Lak Muang</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（4日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20050823')">8月23日　Chum Phae Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050824')">8月24日　Wat Phumin</a>
+<a class='day' href='#' onclick="return showDay(this, '20050825')">8月25日　Wat Ming Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050826')">8月26日　Bus Terminal</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（14日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20050901')">9月1日　Ayutthaya Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20050902')">9月2日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050903')">9月3日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050904')">9月4日　Kamphaeng Phet Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20050905')">9月5日　Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050906')">9月6日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050907')">9月7日　Arcade Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050908')">9月8日　Thung Yang Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20050909')">9月9日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050913')">9月13日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050914')">9月14日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050915')">9月15日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20050916')">9月16日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20050929')">9月29日　Aranyaprathet Station</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（7日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20051011')">10月11日　Koh Chang</a>
+<a class='day' href='#' onclick="return showDay(this, '20051012')">10月12日　Pattaya Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20051013')">10月13日　Piman Pathom Royal Palace</a>
+<a class='day' href='#' onclick="return showDay(this, '20051014')">10月14日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20051015')">10月15日　Kanchanaburi Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20051018')">10月18日　Wat Mahathat Worawihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20051020')">10月20日　Wat Yannawa</a>
+</div>
+<div class='month' onclick="showMonth('11')">11月（2日）</div>
+<div class='days' id='days-11'>
+<a class='day' href='#' onclick="return showDay(this, '20051110')">11月10日　Wat Klang Ming Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20051127')">11月27日　Market</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（5日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20051204')">12月4日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20051206')">12月6日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20051210')">12月10日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20051212')">12月12日　Houses of Parliament</a>
+<a class='day' href='#' onclick="return showDay(this, '20051226')">12月26日　Indochina Market</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20050108.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
