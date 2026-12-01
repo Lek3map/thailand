@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2008年 全移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2008年 全移動記録（15日）</h1>
+<div class='month' onclick="showMonth('01')">1月（1日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20080131')">1月31日　Aquarium</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（7日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20080324')">3月24日　Big Milestone</a>
+<a class='day' href='#' onclick="return showDay(this, '20080325')">3月25日　Damnoen Saduak Floating Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20080326')">3月26日　Rattanakosin 200 Year Anniversary Bridge</a>
+<a class='day' href='#' onclick="return showDay(this, '20080327')">3月27日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20080328')">3月28日　Lak Muang@Mae Sai</a>
+<a class='day' href='#' onclick="return showDay(this, '20080329')">3月29日　Fountain</a>
+<a class='day' href='#' onclick="return showDay(this, '20080330')">3月30日　Den Chai Station</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（4日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20080402')">4月2日　Salt evaporation pond</a>
+<a class='day' href='#' onclick="return showDay(this, '20080404')">4月4日　Khanan pier</a>
+<a class='day' href='#' onclick="return showDay(this, '20080426')">4月26日　Thung Khai Botanic Garden</a>
+<a class='day' href='#' onclick="return showDay(this, '20080427')">4月27日　Theparak Shrine</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（1日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20080817')">8月17日　Kantang Station</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（1日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20081002')">10月2日　Kawi Ong Eia Shrine</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（1日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20081231')">12月31日　Road signs</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20080131.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
