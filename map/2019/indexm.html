@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2019年 全移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2019年 全移動記録（152日）</h1>
+<div class='month' onclick="showMonth('01')">1月（6日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20190101')">1月1日　Municipal Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20190103')">1月3日　Wat Phrathat Chom Sak</a>
+<a class='day' href='#' onclick="return showDay(this, '20190106')">1月6日　Evening Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20190107')">1月7日　Central Plaza</a>
+<a class='day' href='#' onclick="return showDay(this, '20190109')">1月9日　Chao Por Lam Plai Mat Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20190112')">1月12日　Phra Mae Thorani</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（1日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20190228')">2月28日　Wat Dusidaram Worawihan</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（19日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20190301')">3月1日　Wat Kien</a>
+<a class='day' href='#' onclick="return showDay(this, '20190303')">3月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190305')">3月5日　Wat Si Ping Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190306')">3月6日　Wat Mae Yuak</a>
+<a class='day' href='#' onclick="return showDay(this, '20190309')">3月9日　Wat Don Moon</a>
+<a class='day' href='#' onclick="return showDay(this, '20190310')">3月10日　Wat Phra Nang Din</a>
+<a class='day' href='#' onclick="return showDay(this, '20190311')">3月11日　Wat Si Bunruang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190319')">3月19日　ロイエット7423</a>
+<a class='day' href='#' onclick="return showDay(this, '20190320')">3月20日　Wat Pa Rattana Mongkon</a>
+<a class='day' href='#' onclick="return showDay(this, '20190321')">3月21日　Wat Burapharam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190322')">3月22日　Wat Sawang Mankha</a>
+<a class='day' href='#' onclick="return showDay(this, '20190324')">3月24日　Wat Ban Nong Rua</a>
+<a class='day' href='#' onclick="return showDay(this, '20190325')">3月25日　Wat Pho Suwannaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20190326')">3月26日　ロイエット</a>
+<a class='day' href='#' onclick="return showDay(this, '20190327')">3月27日　Wat Ban Khaen Noi</a>
+<a class='day' href='#' onclick="return showDay(this, '20190328')">3月28日　Wat Tai</a>
+<a class='day' href='#' onclick="return showDay(this, '20190329')">3月29日　Wat Ban Hua Na</a>
+<a class='day' href='#' onclick="return showDay(this, '20190330')">3月30日　Wat Si Ming Mueang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190331')">3月31日　Wat Kaset Phatthana</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（15日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20190401')">4月1日　Wat Pak Nam Bung Sapang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190402')">4月2日　Wat Non Cha Hom</a>
+<a class='day' href='#' onclick="return showDay(this, '20190403')">4月3日　Wat Phu Noi</a>
+<a class='day' href='#' onclick="return showDay(this, '20190404')">4月4日　Welcome Gate</a>
+<a class='day' href='#' onclick="return showDay(this, '20190405')">4月5日　Wat Pa Suriyo</a>
+<a class='day' href='#' onclick="return showDay(this, '20190406')">4月6日　Wat Song Pracharam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190407')">4月7日　Wat Wong Sidaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20190408')">4月8日　Wat Ban Nong Bu</a>
+<a class='day' href='#' onclick="return showDay(this, '20190409')">4月9日　Wat Thira Yan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190410')">4月10日　Wat Ban Si Suk</a>
+<a class='day' href='#' onclick="return showDay(this, '20190411')">4月11日　Wat Pa Tham Suk</a>
+<a class='day' href='#' onclick="return showDay(this, '20190415')">4月15日　Wat Photharom</a>
+<a class='day' href='#' onclick="return showDay(this, '20190416')">4月16日　Wat Ban Ka Thing</a>
+<a class='day' href='#' onclick="return showDay(this, '20190417')">4月17日　Wat Pho Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20190418')">4月18日　Wat Dong Yai</a>
+</div>
+<div class='month' onclick="showMonth('06')">6月（26日）</div>
+<div class='days' id='days-06'>
+<a class='day' href='#' onclick="return showDay(this, '20190604')">6月4日　Wat Rat Bamrung</a>
+<a class='day' href='#' onclick="return showDay(this, '20190605')">6月5日　Wat Khok Kasem Uthokwararam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190606')">6月6日　Wat Ban Kwang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190607')">6月7日　Wat Su Phatthanaram Worawihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190608')">6月8日　Wat Burapa</a>
+<a class='day' href='#' onclick="return showDay(this, '20190609')">6月9日　Wat Dong Matao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190610')">6月10日　Wat Rat Pradit</a>
+<a class='day' href='#' onclick="return showDay(this, '20190611')">6月11日　Wat Pa Si Wichai Suwannaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20190612')">6月12日　Wat Pho Chai</a>
+<a class='day' href='#' onclick="return showDay(this, '20190613')">6月13日　Wat Si Bunruang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190614')">6月14日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190616')">6月16日　Wat Si Bun Rueang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190617')">6月17日　Wat Sila at Sitthirat Rangsan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190618')">6月18日　Wat Si Witthayalai</a>
+<a class='day' href='#' onclick="return showDay(this, '20190619')">6月19日　Wat Pa Nong Saeng</a>
+<a class='day' href='#' onclick="return showDay(this, '20190620')">6月20日　Wat Khraue Hong</a>
+<a class='day' href='#' onclick="return showDay(this, '20190621')">6月21日　Wat Kwang Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20190622')">6月22日　Wat Krommathan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190623')">6月23日　Wat Sung Men</a>
+<a class='day' href='#' onclick="return showDay(this, '20190624')">6月24日　Wat San Pu Si</a>
+<a class='day' href='#' onclick="return showDay(this, '20190625')">6月25日　Wat Tham Pa Acha Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20190626')">6月26日　Wat Ku Tao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190627')">6月27日　Wat Don Kaeo</a>
+<a class='day' href='#' onclick="return showDay(this, '20190628')">6月28日　Wat Chiang Ban</a>
+<a class='day' href='#' onclick="return showDay(this, '20190629')">6月29日　Wat Si Bunruang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190630')">6月30日　Chaopoh Pratoopa Monument</a>
+</div>
+<div class='month' onclick="showMonth('07')">7月（27日）</div>
+<div class='days' id='days-07'>
+<a class='day' href='#' onclick="return showDay(this, '20190701')">7月1日　Wat Srichum</a>
+<a class='day' href='#' onclick="return showDay(this, '20190702')">7月2日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190704')">7月4日　Wat Phikun Wararam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190705')">7月5日　Wat Chang Phueak</a>
+<a class='day' href='#' onclick="return showDay(this, '20190706')">7月6日　Wat Pho Tharam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190707')">7月7日　Wat Bu Pai</a>
+<a class='day' href='#' onclick="return showDay(this, '20190708')">7月8日　Wat Bueng Saen Suk</a>
+<a class='day' href='#' onclick="return showDay(this, '20190709')">7月9日　Wat Pa Jiang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190711')">7月11日　Wat Pa Pracha Songkro</a>
+<a class='day' href='#' onclick="return showDay(this, '20190712')">7月12日　マハサラカム</a>
+<a class='day' href='#' onclick="return showDay(this, '20190713')">7月13日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190714')">7月14日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190715')">7月15日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190716')">7月16日　Wat Sa Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20190717')">7月17日　Wat Tha Phra Nao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190718')">7月18日　Wat Mai Amphawan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190719')">7月19日　ナコンラチャシマ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190720')">7月20日　Dindib Café</a>
+<a class='day' href='#' onclick="return showDay(this, '20190721')">7月21日　Wat Phorat Samakee</a>
+<a class='day' href='#' onclick="return showDay(this, '20190722')">7月22日　Wat Ban Jan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190723')">7月23日　Wat Kut Khun</a>
+<a class='day' href='#' onclick="return showDay(this, '20190724')">7月24日　Wat Saeng Kasem</a>
+<a class='day' href='#' onclick="return showDay(this, '20190725')">7月25日　Wat Tham Khuha Sawan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190727')">7月27日　Wat Pa Sakdaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20190729')">7月29日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190730')">7月30日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20190731')">7月31日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（23日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20190801')">8月1日　Wat Yang Tong Wong Wararam</a>
+<a class='day' href='#' onclick="return showDay(this, '20190802')">8月2日　Wat Non Loi</a>
+<a class='day' href='#' onclick="return showDay(this, '20190803')">8月3日　Wat Wang Tao Rang</a>
+<a class='day' href='#' onclick="return showDay(this, '20190804')">8月4日　Wat Sanomlao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190805')">8月5日　Wat Tako</a>
+<a class='day' href='#' onclick="return showDay(this, '20190806')">8月6日　Luang Pu Tuad Statue</a>
+<a class='day' href='#' onclick="return showDay(this, '20190807')">8月7日　Wat Prachotikaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20190808')">8月8日　Wat Hua Wao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190809')">8月9日　Welcome Gate</a>
+<a class='day' href='#' onclick="return showDay(this, '20190810')">8月10日　Wat Pak Khlong Makham Thao</a>
+<a class='day' href='#' onclick="return showDay(this, '20190811')">8月11日　Wat Si Prachasan</a>
+<a class='day' href='#' onclick="return showDay(this, '20190812')">8月12日　Wat Phra Non</a>
+<a class='day' href='#' onclick="return showDay(this, '20190813')">8月13日　Wat Rahun</a>
+<a class='day' href='#' onclick="return showDay(this, '20190814')">8月14日　Wat Phra Kaeo</a>
+<a class='day' href='#' onclick="return showDay(this, '20190815')">8月15日　Wat Amphawanaram (Wat Bang Kung)</a>
+<a class='day' href='#' onclick="return showDay(this, '20190816')">8月16日　Wat Rai</a>
+<a class='day' href='#' onclick="return showDay(this, '20190817')">8月17日　Wat Tan Jed Chor</a>
+<a class='day' href='#' onclick="return showDay(this, '20190818')">8月18日　Wat Tham Phetpiman</a>
+<a class='day' href='#' onclick="return showDay(this, '20190819')">8月19日　Wat Niyom Mata</a>
+<a class='day' href='#' onclick="return showDay(this, '20190820')">8月20日　Wat Bueng Waeng</a>
+<a class='day' href='#' onclick="return showDay(this, '20190821')">8月21日　Wat Aranyawas</a>
+<a class='day' href='#' onclick="return showDay(this, '20190822')">8月22日　Ku Ban Non Ku</a>
+<a class='day' href='#' onclick="return showDay(this, '20190823')">8月23日　Wat Pa Suan Mon</a>
+</div>
+<div class='month' onclick="showMonth('11')">11月（21日）</div>
+<div class='days' id='days-11'>
+<a class='day' href='#' onclick="return showDay(this, '20191109')">11月9日　Wat Roi Phra Phuttabat Phum Norom</a>
+<a class='day' href='#' onclick="return showDay(this, '20191111')">11月11日　Loy Krathong 2019</a>
+<a class='day' href='#' onclick="return showDay(this, '20191112')">11月12日　Wat Santithamsathan</a>
+<a class='day' href='#' onclick="return showDay(this, '20191113')">11月13日　Wat Aram Mongkhon</a>
+<a class='day' href='#' onclick="return showDay(this, '20191114')">11月14日　Wat Pa Ku Kaew Ming Mongkhon</a>
+<a class='day' href='#' onclick="return showDay(this, '20191115')">11月15日　Wat Pa Sangwet Thammaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20191116')">11月16日　Chao Pu Lup Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20191117')">11月17日　Wat Pho Si Wararam</a>
+<a class='day' href='#' onclick="return showDay(this, '20191118')">11月18日　パンク修理</a>
+<a class='day' href='#' onclick="return showDay(this, '20191119')">11月19日　Wat Chan Nimit</a>
+<a class='day' href='#' onclick="return showDay(this, '20191120')">11月20日　Wat Luang Pho To</a>
+<a class='day' href='#' onclick="return showDay(this, '20191121')">11月21日　Buddhist Forest Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20191122')">11月22日　Wat Rat Charoen</a>
+<a class='day' href='#' onclick="return showDay(this, '20191123')">11月23日　Wat Pathom Thet Na Aranyawasi</a>
+<a class='day' href='#' onclick="return showDay(this, '20191124')">11月24日　Wat Tham Tako</a>
+<a class='day' href='#' onclick="return showDay(this, '20191125')">11月25日　Wat Aree Thawi Wanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20191126')">11月26日　Wat Khao Lang Phatthana</a>
+<a class='day' href='#' onclick="return showDay(this, '20191127')">11月27日　Lopburi Peacock Temple</a>
+<a class='day' href='#' onclick="return showDay(this, '20191128')">11月28日　Wat Bot</a>
+<a class='day' href='#' onclick="return showDay(this, '20191129')">11月29日　Wat Anam Nikai Chalerm Phrachonmapansakan</a>
+<a class='day' href='#' onclick="return showDay(this, '20191130')">11月30日　Kao Hong Market</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（14日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20191201')">12月1日　Wat Sawang Arom</a>
+<a class='day' href='#' onclick="return showDay(this, '20191203')">12月3日　Wat Tan Tia</a>
+<a class='day' href='#' onclick="return showDay(this, '20191204')">12月4日　Fish Village Ratchaburi</a>
+<a class='day' href='#' onclick="return showDay(this, '20191205')">12月5日　Wat Thep Nimit</a>
+<a class='day' href='#' onclick="return showDay(this, '20191206')">12月6日　Wat Ko Kaew Arunkham</a>
+<a class='day' href='#' onclick="return showDay(this, '20191207')">12月7日　Wat Patchara Banpot Wararam</a>
+<a class='day' href='#' onclick="return showDay(this, '20191208')">12月8日　Wat Khok Ban</a>
+<a class='day' href='#' onclick="return showDay(this, '20191209')">12月9日　Unknown Facility</a>
+<a class='day' href='#' onclick="return showDay(this, '20191210')">12月10日　Wat Nong Na</a>
+<a class='day' href='#' onclick="return showDay(this, '20191211')">12月11日　Wat Ban Khawao</a>
+<a class='day' href='#' onclick="return showDay(this, '20191212')">12月12日　Wat Tha Sema</a>
+<a class='day' href='#' onclick="return showDay(this, '20191213')">12月13日　Wat Lamai Bamrung</a>
+<a class='day' href='#' onclick="return showDay(this, '20191214')">12月14日　Wat Pa Santi Tham</a>
+<a class='day' href='#' onclick="return showDay(this, '20191215')">12月15日　Lak Muang@Ku Ka Sing</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20190101.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
