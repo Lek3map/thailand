@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2018年 旅地図日記</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2018年 旅地図日記（66日）</h1>
+<div class='month' onclick="showMonth('01')">1月（1日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20180117')">1月17日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（4日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20180328')">3月28日　Wat Bovornniwetvihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20180329')">3月29日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180330')">3月30日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180331')">3月31日　Wat Suttha Chinda</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（17日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20180401')">4月1日　Nakhon Ratchasima Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20180403')">4月3日　Wat Prom Surin</a>
+<a class='day' href='#' onclick="return showDay(this, '20180404')">4月4日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180405')">4月5日　Wat Luang</a>
+<a class='day' href='#' onclick="return showDay(this, '20180406')">4月6日　Wat Si Mongkol Tai</a>
+<a class='day' href='#' onclick="return showDay(this, '20180407')">4月7日　Night Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20180408')">4月8日　Wat Aranyikawas</a>
+<a class='day' href='#' onclick="return showDay(this, '20180409')">4月9日　Bus Terminal②</a>
+<a class='day' href='#' onclick="return showDay(this, '20180410')">4月10日　Thai Isan Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20180411')">4月11日　Bus Terminal②</a>
+<a class='day' href='#' onclick="return showDay(this, '20180412')">4月12日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180416')">4月16日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180417')">4月17日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180418')">4月18日　Wat Pa Kluay</a>
+<a class='day' href='#' onclick="return showDay(this, '20180419')">4月19日　Ancient Monument No.13</a>
+<a class='day' href='#' onclick="return showDay(this, '20180423')">4月23日　Wat Nam Ma</a>
+<a class='day' href='#' onclick="return showDay(this, '20180424')">4月24日　Old City Wall remnants</a>
+</div>
+<div class='month' onclick="showMonth('05')">5月（12日）</div>
+<div class='days' id='days-05'>
+<a class='day' href='#' onclick="return showDay(this, '20180503')">5月3日　Thai-Laos Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20180504')">5月4日　Tang Chitnusorn Market 2</a>
+<a class='day' href='#' onclick="return showDay(this, '20180505')">5月5日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20180506')">5月6日　Municipal 3 Food Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20180507')">5月7日　Wat Si Sumang Wanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20180508')">5月8日　Wat Si Thep Pradittharam</a>
+<a class='day' href='#' onclick="return showDay(this, '20180509')">5月9日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20180510')">5月10日　Phayakkhaphum Phisai Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20180511')">5月11日　Lak Muang@Lam Plai Mat</a>
+<a class='day' href='#' onclick="return showDay(this, '20180512')">5月12日　Mae Kim Heng New Market</a>
+<a class='day' href='#' onclick="return showDay(this, '20180513')">5月13日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180515')">5月15日　Wat Nang Chee Chotikaram</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（15日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20180817')">8月17日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180818')">8月18日　Wat Khao Kaeo Dab Pai</a>
+<a class='day' href='#' onclick="return showDay(this, '20180819')">8月19日　Wat Rong Suea Ten</a>
+<a class='day' href='#' onclick="return showDay(this, '20180820')">8月20日　Wat San Sak</a>
+<a class='day' href='#' onclick="return showDay(this, '20180821')">8月21日　King Naresuan Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20180822')">8月22日　Wat Nong Khla</a>
+<a class='day' href='#' onclick="return showDay(this, '20180823')">8月23日　Wat Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20180824')">8月24日　Wat Dong Noi</a>
+<a class='day' href='#' onclick="return showDay(this, '20180825')">8月25日　Wat Pa Saeng Tham Phrommarangsi</a>
+<a class='day' href='#' onclick="return showDay(this, '20180826')">8月26日　Wat Pa Sunthon Wanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20180827')">8月27日　Wat Hua Na Kham</a>
+<a class='day' href='#' onclick="return showDay(this, '20180828')">8月28日　Wat Sawang Lao Aoi</a>
+<a class='day' href='#' onclick="return showDay(this, '20180829')">8月29日　Wat Si Muntha</a>
+<a class='day' href='#' onclick="return showDay(this, '20180830')">8月30日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180831')">8月31日　Wat Pha Kaeo Wiangchai</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（7日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20180901')">9月1日　Wat Pa Non Sa-At</a>
+<a class='day' href='#' onclick="return showDay(this, '20180902')">9月2日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180903')">9月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180904')">9月4日　Wat Luang Ratsanthan</a>
+<a class='day' href='#' onclick="return showDay(this, '20180905')">9月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20180906')">9月6日　Wat Song Khwae</a>
+<a class='day' href='#' onclick="return showDay(this, '20180908')">9月8日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（10日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20181219')">12月19日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20181221')">12月21日　Wat Dok Ueang</a>
+<a class='day' href='#' onclick="return showDay(this, '20181222')">12月22日　Wat Sri Suphan</a>
+<a class='day' href='#' onclick="return showDay(this, '20181223')">12月23日　Wat Puak Taem</a>
+<a class='day' href='#' onclick="return showDay(this, '20181224')">12月24日　Wat Methang</a>
+<a class='day' href='#' onclick="return showDay(this, '20181225')">12月25日　Wat Ket Karam</a>
+<a class='day' href='#' onclick="return showDay(this, '20181226')">12月26日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20181228')">12月28日　チェンライ</a>
+<a class='day' href='#' onclick="return showDay(this, '20181230')">12月30日　Wat Pa Kuk</a>
+<a class='day' href='#' onclick="return showDay(this, '20181231')">12月31日　Wat Chetuphon</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20180117.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
