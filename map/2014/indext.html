@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2014年 タイ移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2014年 タイ移動記録（69日）</h1>
+<div class='month' onclick="showMonth('01')">1月（11日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20140101')">1月1日　Wat Pa Thamma Utthayan</a>
+<a class='day' href='#' onclick="return showDay(this, '20140103')">1月3日　Wat Prang Ku</a>
+<a class='day' href='#' onclick="return showDay(this, '20140106')">1月6日　Prasat Prang Ku Ban Khwao</a>
+<a class='day' href='#' onclick="return showDay(this, '20140111')">1月11日　Children&#x27;s Day</a>
+<a class='day' href='#' onclick="return showDay(this, '20140114')">1月14日　Ku Noi Ban Yang Ku</a>
+<a class='day' href='#' onclick="return showDay(this, '20140116')">1月16日　Wat Pho Roi Ton</a>
+<a class='day' href='#' onclick="return showDay(this, '20140118')">1月18日　Wat Bueng Phralan Chai</a>
+<a class='day' href='#' onclick="return showDay(this, '20140121')">1月21日　Wat Burapha Phiram</a>
+<a class='day' href='#' onclick="return showDay(this, '20140123')">1月23日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140125')">1月25日　Wetsandorn Chadok History Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20140126')">1月26日　Wat Weruwan</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（3日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20140224')">2月24日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140225')">2月25日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140227')">2月27日　国際凧揚げ大会＠サトゥン</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（8日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20140301')">3月1日　国際凧揚げ大会＠サトゥン</a>
+<a class='day' href='#' onclick="return showDay(this, '20140303')">3月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140304')">3月4日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140305')">3月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140308')">3月8日　Bun Phawet</a>
+<a class='day' href='#' onclick="return showDay(this, '20140320')">3月20日　Wat Chai Si Ban Lao</a>
+<a class='day' href='#' onclick="return showDay(this, '20140327')">3月27日　Ku Ban Daeng</a>
+<a class='day' href='#' onclick="return showDay(this, '20140328')">3月28日　Wat Pa Si Suk Kasem</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（4日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20140402')">4月2日　Wat Ubon Borathip</a>
+<a class='day' href='#' onclick="return showDay(this, '20140410')">4月10日　Ku Nang Khao</a>
+<a class='day' href='#' onclick="return showDay(this, '20140429')">4月29日　Prasat Puai Noi</a>
+<a class='day' href='#' onclick="return showDay(this, '20140430')">4月30日　Phuttha Monthon Isan</a>
+</div>
+<div class='month' onclick="showMonth('05')">5月（2日）</div>
+<div class='days' id='days-05'>
+<a class='day' href='#' onclick="return showDay(this, '20140510')">5月10日　Wat Mueang Stung Gau</a>
+<a class='day' href='#' onclick="return showDay(this, '20140511')">5月11日　Prasat Phra Phud or Kaeo</a>
+</div>
+<div class='month' onclick="showMonth('07')">7月（6日）</div>
+<div class='days' id='days-07'>
+<a class='day' href='#' onclick="return showDay(this, '20140711')">7月11日　Candle Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20140714')">7月14日　A big Statue Under Construction?</a>
+<a class='day' href='#' onclick="return showDay(this, '20140715')">7月15日　Wat Nakhawat Wihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20140716')">7月16日　Wat Mareng Yai</a>
+<a class='day' href='#' onclick="return showDay(this, '20140728')">7月28日　Wat Roi Phra Phuttabat Phum Norom</a>
+<a class='day' href='#' onclick="return showDay(this, '20140729')">7月29日　Wat Pa Wiwek</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（8日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20140807')">8月7日　Wat Ban Khon Kaen Tai</a>
+<a class='day' href='#' onclick="return showDay(this, '20140813')">8月13日　Wat Phrathat Dum</a>
+<a class='day' href='#' onclick="return showDay(this, '20140814')">8月14日　Wat Pho Chai</a>
+<a class='day' href='#' onclick="return showDay(this, '20140819')">8月19日　Ku Up Mung</a>
+<a class='day' href='#' onclick="return showDay(this, '20140821')">8月21日　Ku Aram</a>
+<a class='day' href='#' onclick="return showDay(this, '20140827')">8月27日　Wat Pho Sila</a>
+<a class='day' href='#' onclick="return showDay(this, '20140829')">8月29日　Suan Pa Burirat Najan</a>
+<a class='day' href='#' onclick="return showDay(this, '20140831')">8月31日　Wat Ban Khon Kaen Nua</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（6日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20140902')">9月2日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20140903')">9月3日　Wat Trai Phum Khanachan</a>
+<a class='day' href='#' onclick="return showDay(this, '20140904')">9月4日　Wat Wimon Niwat</a>
+<a class='day' href='#' onclick="return showDay(this, '20140905')">9月5日　Wat Ban Changhan</a>
+<a class='day' href='#' onclick="return showDay(this, '20140909')">9月9日　Wat Suwan Nilkhli</a>
+<a class='day' href='#' onclick="return showDay(this, '20140911')">9月11日　Wat Sa Khaen Charoensi</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（8日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20141016')">10月16日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20141017')">10月17日　Wat Bang Phli Yai Kｌrang</a>
+<a class='day' href='#' onclick="return showDay(this, '20141018')">10月18日　Wat Saphan Lueak</a>
+<a class='day' href='#' onclick="return showDay(this, '20141019')">10月19日　Chumphon Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20141020')">10月20日　Paniad Histrical Town</a>
+<a class='day' href='#' onclick="return showDay(this, '20141021')">10月21日　Wat Prasat Sadok Kok Thom</a>
+<a class='day' href='#' onclick="return showDay(this, '20141022')">10月22日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20141031')">10月31日　Boat race</a>
+</div>
+<div class='month' onclick="showMonth('11')">11月（11日）</div>
+<div class='days' id='days-11'>
+<a class='day' href='#' onclick="return showDay(this, '20141101')">11月1日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20141105')">11月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20141106')">11月6日　Wat Muang Chum</a>
+<a class='day' href='#' onclick="return showDay(this, '20141107')">11月7日　Wat Prang Thong</a>
+<a class='day' href='#' onclick="return showDay(this, '20141110')">11月10日　Wat Pho Si Chiang Hian</a>
+<a class='day' href='#' onclick="return showDay(this, '20141111')">11月11日　Wat Pa Mahasan</a>
+<a class='day' href='#' onclick="return showDay(this, '20141113')">11月13日　Wat Suwannaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20141118')">11月18日　Wat Phuttha Sima</a>
+<a class='day' href='#' onclick="return showDay(this, '20141119')">11月19日　Wat Chom Nang</a>
+<a class='day' href='#' onclick="return showDay(this, '20141120')">11月20日　Thepharak Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20141121')">11月21日　Wat Chai Si</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（2日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20141230')">12月30日　Wat Si Rattanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20141231')">12月31日　Prasat Ta Muan</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20140101.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>

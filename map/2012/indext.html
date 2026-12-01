@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2012年 タイ移動記録</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #111; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #222; }
+  .day.sel { color: white; background: #333; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2012年 タイ移動記録（79日）</h1>
+<div class='month' onclick="showMonth('01')">1月（12日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20120103')">1月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120109')">1月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120110')">1月10日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120111')">1月11日　Malaya Communist Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20120112')">1月12日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120120')">1月20日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120121')">1月21日　Wat Chomtrai</a>
+<a class='day' href='#' onclick="return showDay(this, '20120122')">1月22日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120123')">1月23日　Tiger Cave</a>
+<a class='day' href='#' onclick="return showDay(this, '20120124')">1月24日　Wat Trang Khaphum Phutthawat</a>
+<a class='day' href='#' onclick="return showDay(this, '20120127')">1月27日　Wat Khiri Wihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20120130')">1月30日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（11日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20120208')">2月8日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120210')">2月10日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120214')">2月14日　Goverment House</a>
+<a class='day' href='#' onclick="return showDay(this, '20120216')">2月16日　The Royal Monogram</a>
+<a class='day' href='#' onclick="return showDay(this, '20120221')">2月21日　Train library</a>
+<a class='day' href='#' onclick="return showDay(this, '20120223')">2月23日　Langu Turtle Park</a>
+<a class='day' href='#' onclick="return showDay(this, '20120224')">2月24日　International Kite Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20120225')">2月25日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120226')">2月26日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120227')">2月27日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120229')">2月29日　Phra Phut Cave</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（20日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20120304')">3月4日　Power Spot</a>
+<a class='day' href='#' onclick="return showDay(this, '20120305')">3月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120306')">3月6日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120307')">3月7日　Pak Bara Pier</a>
+<a class='day' href='#' onclick="return showDay(this, '20120309')">3月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120310')">3月10日　Terminal21</a>
+<a class='day' href='#' onclick="return showDay(this, '20120311')">3月11日　Wat Phai Rong Wua</a>
+<a class='day' href='#' onclick="return showDay(this, '20120312')">3月12日　Wat Pa Mok Worawihan</a>
+<a class='day' href='#' onclick="return showDay(this, '20120313')">3月13日　Wat Choeng Tha</a>
+<a class='day' href='#' onclick="return showDay(this, '20120314')">3月14日　Turtle Village</a>
+<a class='day' href='#' onclick="return showDay(this, '20120315')">3月15日　Wat Somsi</a>
+<a class='day' href='#' onclick="return showDay(this, '20120316')">3月16日　Wat Phrathat Narai Jeng Weng</a>
+<a class='day' href='#' onclick="return showDay(this, '20120317')">3月17日　The Mung Muang Shrine</a>
+<a class='day' href='#' onclick="return showDay(this, '20120318')">3月18日　パンク修理</a>
+<a class='day' href='#' onclick="return showDay(this, '20120319')">3月19日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20120320')">3月20日　Wat Amphawan</a>
+<a class='day' href='#' onclick="return showDay(this, '20120321')">3月21日　Wat Phra Si Sanphet Chayaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20120322')">3月22日　パンク修理</a>
+<a class='day' href='#' onclick="return showDay(this, '20120323')">3月23日　Welcome Gate</a>
+<a class='day' href='#' onclick="return showDay(this, '20120324')">3月24日　Traffic Light</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（2日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20120401')">4月1日　清明節</a>
+<a class='day' href='#' onclick="return showDay(this, '20120404')">4月4日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('05')">5月（1日）</div>
+<div class='days' id='days-05'>
+<a class='day' href='#' onclick="return showDay(this, '20120511')">5月11日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('06')">6月（7日）</div>
+<div class='days' id='days-06'>
+<a class='day' href='#' onclick="return showDay(this, '20120601')">6月1日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120610')">6月10日　タクバイ国境フェリー</a>
+<a class='day' href='#' onclick="return showDay(this, '20120611')">6月11日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120612')">6月12日　Wat Tha Meru</a>
+<a class='day' href='#' onclick="return showDay(this, '20120628')">6月28日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120629')">6月29日　Thai-Malay Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20120630')">6月30日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('07')">7月（5日）</div>
+<div class='days' id='days-07'>
+<a class='day' href='#' onclick="return showDay(this, '20120707')">7月7日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120708')">7月8日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120709')">7月9日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120710')">7月10日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120731')">7月31日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（8日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20120801')">8月1日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120803')">8月3日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120804')">8月4日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120805')">8月5日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120807')">8月7日　Ubonrat Dam</a>
+<a class='day' href='#' onclick="return showDay(this, '20120808')">8月8日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20120809')">8月9日　Wat Hup Ta Khot</a>
+<a class='day' href='#' onclick="return showDay(this, '20120810')">8月10日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（2日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20120905')">9月5日　Phra Maha Chedi Tripob Trimongkol</a>
+<a class='day' href='#' onclick="return showDay(this, '20120906')">9月6日　軌跡のみ</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（1日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20121014')">10月14日　Vegetarian Festival</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（10日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20121219')">12月19日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121220')">12月20日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121221')">12月21日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121223')">12月23日　Wat Pradu Sengtham Wanaram</a>
+<a class='day' href='#' onclick="return showDay(this, '20121224')">12月24日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121225')">12月25日　Crab Statue</a>
+<a class='day' href='#' onclick="return showDay(this, '20121226')">12月26日　Three Pagodas Pass</a>
+<a class='day' href='#' onclick="return showDay(this, '20121227')">12月27日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121228')">12月28日　軌跡のみ</a>
+<a class='day' href='#' onclick="return showDay(this, '20121229')">12月29日　軌跡のみ</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20120103.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
