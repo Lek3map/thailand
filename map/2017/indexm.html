@@ -19,7 +19,44 @@
 </head>
 <body>
 <div id='left'>
-<h1>2017年 全移動記録（63日）</h1>
+<h1>2017年 全移動記録（91日）</h1>
+<div class='month' onclick="showMonth('01')">1月（10日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20170113')">1月13日　キティちゃん航空</a>
+<a class='day' href='#' onclick="return showDay(this, '20170114')">1月14日　台中第二市場</a>
+<a class='day' href='#' onclick="return showDay(this, '20170115')">1月15日　台湾キャラ列車</a>
+<a class='day' href='#' onclick="return showDay(this, '20170116')">1月16日　鹿港竜山寺</a>
+<a class='day' href='#' onclick="return showDay(this, '20170117')">1月17日　龍虎塔</a>
+<a class='day' href='#' onclick="return showDay(this, '20170118')">1月18日　駁二芸術特区</a>
+<a class='day' href='#' onclick="return showDay(this, '20170119')">1月19日　東港市場</a>
+<a class='day' href='#' onclick="return showDay(this, '20170120')">1月20日　竹林生態濕地公園</a>
+<a class='day' href='#' onclick="return showDay(this, '20170121')">1月21日　古城東門</a>
+<a class='day' href='#' onclick="return showDay(this, '20170122')">1月22日　鵝鑾鼻公園</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（14日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20170214')">2月14日　桃園神社</a>
+<a class='day' href='#' onclick="return showDay(this, '20170215')">2月15日　桃園新屋天后宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170216')">2月16日　九天玄女廟</a>
+<a class='day' href='#' onclick="return showDay(this, '20170217')">2月17日　竹南水興宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170218')">2月18日　五龍宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170219')">2月19日　高美湿地</a>
+<a class='day' href='#' onclick="return showDay(this, '20170220')">2月20日　南天宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170221')">2月21日　八卦山大仏</a>
+<a class='day' href='#' onclick="return showDay(this, '20170222')">2月22日　萬丹宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170223')">2月23日　開元殿（鄭成功）</a>
+<a class='day' href='#' onclick="return showDay(this, '20170224')">2月24日　新營太子宮太子爺廟</a>
+<a class='day' href='#' onclick="return showDay(this, '20170225')">2月25日　大崗山超峰寺</a>
+<a class='day' href='#' onclick="return showDay(this, '20170227')">2月27日　車城鄉統埔鎮安宮</a>
+<a class='day' href='#' onclick="return showDay(this, '20170228')">2月28日　日華親善の丘</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（4日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20170301')">3月1日　元亨寺</a>
+<a class='day' href='#' onclick="return showDay(this, '20170302')">3月2日　日本人遺骨安置所</a>
+<a class='day' href='#' onclick="return showDay(this, '20170304')">3月4日　廣天寺</a>
+<a class='day' href='#' onclick="return showDay(this, '20170305')">3月5日　景福宮</a>
+</div>
 <div class='month' onclick="showMonth('04')">4月（7日）</div>
 <div class='days' id='days-04'>
 <a class='day' href='#' onclick="return showDay(this, '20170413')">4月13日　軌跡のみ</a>
@@ -102,7 +139,7 @@
 <a class='day' href='#' onclick="return showDay(this, '20171230')">12月30日　軌跡のみ</a>
 </div>
 </div>
-<iframe id='view' name='view' src='20170413.html'></iframe>
+<iframe id='view' name='view' src='20170113.html'></iframe>
 <script>
 function showMonth(m) {
   document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
@@ -114,7 +151,7 @@ function showDay(a, f) {
   document.getElementById('view').src = f + '.html';
   return false;
 }
-showMonth('04');
+showMonth('01');
 document.querySelector('.day').classList.add('sel');
 </script>
 </body>
