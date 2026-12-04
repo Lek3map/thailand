@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta property="og:title" content="2004年9月16日の地図日記">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lek3map.github.io/thailand/map/2004/thumbs/040916023.jpg">
+<title>2004年9月16日の地図日記</title>
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' />
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
+<style>
+    body { display: flex; height: 100vh; margin: 0; background: #111; font-family: sans-serif; }
+    #map { flex: 1; }
+    #sidebar { width: 200px; overflow-y: auto; background: #2c3e50; padding: 10px; border-left: 1px solid #333; }
+    .photo-thumb { margin-bottom: 10px; cursor: pointer; border: 2px solid transparent; min-height: 40px; background: #34495e; }
+    .photo-thumb:hover { border-color: #007bff; }
+    .photo-thumb img { width: 100%; border-radius: 4px; display: block; }
+    .thumb-label { color: #ccc; font-size: 12px; text-align: center; padding: 4px 2px; word-break: break-word; }
+</style>
+</head>
+<body>
+<div id='map'></div>
+<div id='sidebar'><div style='color:white; text-align:center; margin-bottom:15px;'>2004年9月16日</div><div class='photo-thumb'><img src='https://lek3map.github.io/thailand/picture/aruki.jpg' title='交通手段' alt='交通手段' onerror="this.style.display='none'"></div><div class='photo-thumb' onclick='moveToMarker(0)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916023.jpg' title='Hang Jebat’s Mausoleum' alt='Hang Jebat’s Mausoleum' onerror="this.style.display='none'"><div class='thumb-label'>Hang Jebat’s Mausoleum</div></div><div class='photo-thumb' onclick='moveToMarker(1)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916026.jpg' title='Sri Poyyatha Vinayagar Moorthi Temple' alt='Sri Poyyatha Vinayagar Moorthi Temple' onerror="this.style.display='none'"><div class='thumb-label'>Sri Poyyatha Vinayagar Moorthi Temple</div></div><div class='photo-thumb' onclick='moveToMarker(2)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916049.jpg' title='Kampung Kling’s Mosque' alt='Kampung Kling’s Mosque' onerror="this.style.display='none'"><div class='thumb-label'>Kampung Kling’s Mosque</div></div><div class='photo-thumb' onclick='moveToMarker(3)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916058.jpg' title='Cheng Hoon Teng Temple' alt='Cheng Hoon Teng Temple' onerror="this.style.display='none'"><div class='thumb-label'>Cheng Hoon Teng Temple</div></div><div class='photo-thumb' onclick='moveToMarker(4)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916080.jpg' title='Hang Kasturi’s Mausoleum' alt='Hang Kasturi’s Mausoleum' onerror="this.style.display='none'"><div class='thumb-label'>Hang Kasturi’s Mausoleum</div></div><div class='photo-thumb' onclick='moveToMarker(5)'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916097.jpg' title='Kampung Hulu’s Mosque' alt='Kampung Hulu’s Mosque' onerror="this.style.display='none'"><div class='thumb-label'>Kampung Hulu’s Mosque</div></div></div>
+<script>
+var map = L.map('map');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+var markers = {};
+var markerGroup = L.featureGroup().addTo(map);
+var pathPoints = [];
+
+var icon_inori_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/inori.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+var icon_mosk_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/mosk.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+var icon_starr_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/starr.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+markers[0] = L.marker([2.196593, 102.248664], {icon: icon_starr_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Hang Jebat’s Mausoleum</h3><a href='https://photos.app.goo.gl/TkAiJMYUSntPdATm7' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916023.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.196593,102.248664' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.196593,102.248664&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+markers[1] = L.marker([2.196625, 102.247745], {icon: icon_mosk_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Sri Poyyatha Vinayagar Moorthi Temple</h3><a href='https://photos.app.goo.gl/dnuQVetbXvH89Ld36' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916026.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><div style='text-align:left; margin-top:8px;'>1781年に建てられたマレーシア最古のヒンドゥー寺院</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.196625,102.247745' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.196625,102.247745&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+markers[2] = L.marker([2.196707, 102.247276], {icon: icon_mosk_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Kampung Kling’s Mosque</h3><a href='https://photos.app.goo.gl/sNhTTUbyeb8g4sCb7' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916049.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><div style='text-align:left; margin-top:8px;'>マレーシア最古のモスク</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.196707,102.247276' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.196707,102.247276&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+markers[3] = L.marker([2.197422, 102.246842], {icon: icon_inori_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Cheng Hoon Teng Temple</h3><a href='https://photos.app.goo.gl/twayD1oWEN8urBpw9' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916058.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><div style='text-align:left; margin-top:8px;'>マレーシア最古の中国寺院</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.197422,102.246842' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.197422,102.246842&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+markers[4] = L.marker([2.197199, 102.246159], {icon: icon_starr_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Hang Kasturi’s Mausoleum</h3><a href='https://photos.app.goo.gl/mejWVeiowJxx2F1N6' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916080.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.197199,102.246159' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.197199,102.246159&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+markers[5] = L.marker([2.199275, 102.24761], {icon: icon_mosk_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Kampung Hulu’s Mosque</h3><a href='https://photos.app.goo.gl/PtJ5tvsZ1yHjFP8x5' target='_blank'><img src='https://lek3map.github.io/thailand/map/2004/thumbs/040916097.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>マラッカ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=2.199275,102.24761' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=2.199275,102.24761&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+
+if (pathPoints.length > 0) {
+    var polyline = L.polyline(pathPoints, {color: '#ff0000', weight: 4, opacity: 0.8}).addTo(map);
+    map.fitBounds(polyline.getBounds(), {padding: [30, 30]});
+} else if (Object.keys(markers).length > 0) {
+    map.fitBounds(markerGroup.getBounds(), {padding: [50, 50]});
+} else {
+    map.setView([13.7563, 100.5018], 6);
+}
+
+function moveToMarker(id) { 
+    var m = markers[id]; 
+    if(m) { map.flyTo(m.getLatLng(), 15); m.openPopup(); } 
+}
+</script>
+</body>
+</html>
