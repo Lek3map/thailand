@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>2006年 旅地図日記</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>2006年 旅地図日記（49日）</h1>
+<div class='month' onclick="showMonth('01')">1月（1日）</div>
+<div class='days' id='days-01'>
+<a class='day' href='#' onclick="return showDay(this, '20060101')">1月1日　Siamese Cat Preservation Center</a>
+</div>
+<div class='month' onclick="showMonth('02')">2月（5日）</div>
+<div class='days' id='days-02'>
+<a class='day' href='#' onclick="return showDay(this, '20060223')">2月23日　Chiang Mai Airport</a>
+<a class='day' href='#' onclick="return showDay(this, '20060224')">2月24日　Wat Cham Thewi</a>
+<a class='day' href='#' onclick="return showDay(this, '20060226')">2月26日　Bus Terminal①</a>
+<a class='day' href='#' onclick="return showDay(this, '20060227')">2月27日　King Mengrai Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20060228')">2月28日　Chiang Khong Post Office</a>
+</div>
+<div class='month' onclick="showMonth('03')">3月（8日）</div>
+<div class='days' id='days-03'>
+<a class='day' href='#' onclick="return showDay(this, '20060301')">3月1日　ドンサオ</a>
+<a class='day' href='#' onclick="return showDay(this, '20060302')">3月2日　Thai-Myanmar Border</a>
+<a class='day' href='#' onclick="return showDay(this, '20060306')">3月6日　Chiang Rai Airport</a>
+<a class='day' href='#' onclick="return showDay(this, '20060326')">3月26日　Hat Yai Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20060328')">3月28日　Thap Thiang Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20060329')">3月29日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20060330')">3月30日　Lak Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20060331')">3月31日　Wat Phra Borommathat</a>
+</div>
+<div class='month' onclick="showMonth('04')">4月（9日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '20060401')">4月1日　Hua Hin Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20060402')">4月2日　Phra Pathom Chedi</a>
+<a class='day' href='#' onclick="return showDay(this, '20060403')">4月3日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20060404')">4月4日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20060418')">4月18日　Phra That Anon</a>
+<a class='day' href='#' onclick="return showDay(this, '20060421')">4月21日　Lak Muang@Somdet</a>
+<a class='day' href='#' onclick="return showDay(this, '20060424')">4月24日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20060425')">4月25日　Riverbank Monument</a>
+<a class='day' href='#' onclick="return showDay(this, '20060426')">4月26日　Wat Phra That Phanom Wora Mahawihan</a>
+</div>
+<div class='month' onclick="showMonth('08')">8月（2日）</div>
+<div class='days' id='days-08'>
+<a class='day' href='#' onclick="return showDay(this, '20060815')">8月15日　Suan Pakkad Palace Museum</a>
+<a class='day' href='#' onclick="return showDay(this, '20060816')">8月16日　Museum (former Prefectural Office)</a>
+</div>
+<div class='month' onclick="showMonth('09')">9月（6日）</div>
+<div class='days' id='days-09'>
+<a class='day' href='#' onclick="return showDay(this, '20060907')">9月7日　Wat Thung Si Muang</a>
+<a class='day' href='#' onclick="return showDay(this, '20060908')">9月8日　Wat Phu Khao Kaew</a>
+<a class='day' href='#' onclick="return showDay(this, '20060909')">9月9日　Wat Phra That Rueang Rong</a>
+<a class='day' href='#' onclick="return showDay(this, '20060910')">9月10日　Pran Ku</a>
+<a class='day' href='#' onclick="return showDay(this, '20060920')">9月20日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20060921')">9月21日　Monkey</a>
+</div>
+<div class='month' onclick="showMonth('10')">10月（8日）</div>
+<div class='days' id='days-10'>
+<a class='day' href='#' onclick="return showDay(this, '20061006')">10月6日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20061007')">10月7日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20061008')">10月8日　Road signs</a>
+<a class='day' href='#' onclick="return showDay(this, '20061009')">10月9日　Suwannaphum Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20061013')">10月13日　Ban Plu Ta Luang Station</a>
+<a class='day' href='#' onclick="return showDay(this, '20061014')">10月14日　Bus Terminal</a>
+<a class='day' href='#' onclick="return showDay(this, '20061017')">10月17日　Clock Tower</a>
+<a class='day' href='#' onclick="return showDay(this, '20061024')">10月24日　Pier</a>
+</div>
+<div class='month' onclick="showMonth('11')">11月（8日）</div>
+<div class='days' id='days-11'>
+<a class='day' href='#' onclick="return showDay(this, '20061102')">11月2日　Khao Okthalu</a>
+<a class='day' href='#' onclick="return showDay(this, '20061106')">11月6日　Had Sai Ri Sawi</a>
+<a class='day' href='#' onclick="return showDay(this, '20061107')">11月7日　Sawi Post Office</a>
+<a class='day' href='#' onclick="return showDay(this, '20061108')">11月8日　Welcome Gate</a>
+<a class='day' href='#' onclick="return showDay(this, '20061115')">11月15日　Wat Phra Phutthabat</a>
+<a class='day' href='#' onclick="return showDay(this, '20061118')">11月18日　Wat Chedi Chai Mongkon</a>
+<a class='day' href='#' onclick="return showDay(this, '20061119')">11月19日　Surin Elephant Festival</a>
+<a class='day' href='#' onclick="return showDay(this, '20061126')">11月26日　Road signs</a>
+</div>
+<div class='month' onclick="showMonth('12')">12月（2日）</div>
+<div class='days' id='days-12'>
+<a class='day' href='#' onclick="return showDay(this, '20061207')">12月7日　Street Lamp</a>
+<a class='day' href='#' onclick="return showDay(this, '20061226')">12月26日　Road signs</a>
+</div>
+</div>
+<iframe id='view' name='view' src='20060101.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('01');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
