@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<title>1996年 旅地図日記</title>
+<style>
+  body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
+  #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
+  #left h1 { color: white; font-size: 16px; margin: 4px 0 12px 0; }
+  .month { color: white; font-size: 15px; padding: 6px 4px; cursor: pointer; border-top: 1px solid #333; }
+  .month:hover { color: #7ab8ff; }
+  .days { display: none; margin: 2px 0 8px 0; }
+  .days.open { display: block; }
+  .day { display: block; color: #ccc; font-size: 13px; text-decoration: none; padding: 4px 4px 4px 14px; word-break: break-word; }
+  .day:hover { color: white; background: #34495e; }
+  .day.sel { color: white; background: #3d566e; }
+  #view { flex: 1; border: 0; background: #111; }
+</style>
+</head>
+<body>
+<div id='left'>
+<h1>1996年 旅地図日記（3日）</h1>
+<div class='month' onclick="showMonth('04')">4月（3日）</div>
+<div class='days' id='days-04'>
+<a class='day' href='#' onclick="return showDay(this, '19960413')">4月13日　メリダ</a>
+<a class='day' href='#' onclick="return showDay(this, '19960416')">4月16日　エンジェルフォール</a>
+<a class='day' href='#' onclick="return showDay(this, '19960417')">4月17日　カラカス</a>
+</div>
+</div>
+<iframe id='view' name='view' src='19960413.html'></iframe>
+<script>
+function showMonth(m) {
+  document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
+  document.getElementById('days-' + m).classList.add('open');
+}
+function showDay(a, f) {
+  document.querySelectorAll('.day').forEach(function(d) { d.classList.remove('sel'); });
+  a.classList.add('sel');
+  document.getElementById('view').src = f + '.html';
+  return false;
+}
+showMonth('04');
+document.querySelector('.day').classList.add('sel');
+</script>
+</body>
+</html>
