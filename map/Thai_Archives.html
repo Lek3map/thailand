@@ -21,7 +21,7 @@ L.control.layers(baseMaps).addTo(map);
 
         var layers = {};
         var div = L.DomUtil.create('div', 'filter-panel');
-        var h = '<div class="section-title"><center><font size=4>タイ１都７６県</font></center><br>地域</div>';
+        var h = '<div class="section-title"><center><font size=4>（旧） タイ１都７６県</font></center><br>地域</div>';
         Object.keys(rawData).forEach(function(r){
             h += '<div><label><input type="checkbox" class="r-c" value="'+r+'" checked> '+r+'</label></div>';
             layers[r] = L.layerGroup().addTo(map);
