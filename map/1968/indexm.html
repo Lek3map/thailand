@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang='ja'>
 <head>
 <meta charset='utf-8'>
-<title>1968年 全移動記録</title>
+<title>1968年 旅地図日記</title>
 <style>
   body { display: flex; height: 100vh; margin: 0; background: #111; color: #ccc; font-family: sans-serif; }
   #left { width: 230px; overflow-y: auto; background: #2c3e50; padding: 10px; border-right: 1px solid #333; flex-shrink: 0; }
@@ -19,13 +19,17 @@
 </head>
 <body>
 <div id='left'>
-<h1>1968年 全移動記録（1日）</h1>
-<div class='month' onclick="showMonth('08')">8月（1日）</div>
-<div class='days' id='days-08'>
+<h1>1968年 全移動記録（5日）</h1>
+<div class='month' onclick="showMonth('08')">8月（5日）</div>
+<div class='days' id='days-07'>
+<a class='day' href='#' onclick="return showDay(this, '19680812')">8月12日　横浜港から出国</a>
+<a class='day' href='#' onclick="return showDay(this, '19680816')">8月16日　始めての外国</a>
 <a class='day' href='#' onclick="return showDay(this, '19680820')">8月20日　バンコク</a>
+<a class='day' href='#' onclick="return showDay(this, '19680827')">8月27日　マレーシア</a>
+<a class='day' href='#' onclick="return showDay(this, '19680828')">8月28日　マラッカ</a>
 </div>
 </div>
-<iframe id='view' name='view' src='19680820.html'></iframe>
+<iframe id='view' name='view' src='19680812.html'></iframe>
 <script>
 function showMonth(m) {
   document.querySelectorAll('.days').forEach(function(d) { d.classList.remove('open'); });
@@ -37,7 +41,7 @@ function showDay(a, f) {
   document.getElementById('view').src = f + '.html';
   return false;
 }
-showMonth('08');
+showMonth('07');
 document.querySelector('.day').classList.add('sel');
 </script>
 </body>
