@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>no+e | note.com/raplom</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    background: #FBF4E6;
+    color: #333;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:active { opacity: 0.7; }
+
+  /* 固定ヘッダー（表紙＋メニュー） */
+  .cover-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #e8d9c0;
+    z-index: 10;
+  }
+  .cover-img {
+    width: 100%;
+    display: block;
+    max-height: 220px;
+    object-fit: cover;
+  }
+  .cover-placeholder {
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(135deg, #c9a86c 0%, #8b6914 50%, #5c4033 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .menu-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.55));
+    padding: 24px 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .menu-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .menu-right a {
+    color: #fff;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.25);
+    padding: 5px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  select {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.92);
+    color: #333;
+    max-width: 140px;
+  }
+  .travel-filters {
+    display: none;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .travel-filters.show { display: flex; }
+
+  /* スクロールする本文エリア */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px 10px 40px;
+  }
+  .section-label {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #6b5a3e;
+    margin: 8px 0 14px;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+  }
+  .category-title {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #4a3c28;
+    margin: 4px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d4c4a8;
+  }
+
+  .article {
+    display: block;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .article img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #eee;
+  }
+  .article .no-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(145deg, #e8dcc8, #d4c4a8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a7a60;
+    font-size: 0.85rem;
+  }
+  .article .caption {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    color: #333;
+    line-height: 1.4;
+  }
+  .article .meta {
+    font-size: 0.72rem;
+    color: #999;
+    margin-top: 4px;
+  }
+
+  .empty, .loading, .error {
+    text-align: center;
+    color: #999;
+    padding: 30px 10px;
+    font-size: 0.9rem;
+  }
+  .error { color: #c44; }
+
+  footer {
+    text-align: center;
+    padding: 16px 10px 24px;
+    font-size: 0.75rem;
+    color: #a09070;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-wrap" id="cover">
+  <img class="cover-img" id="coverImg" src="no+e.png" alt="no+e" style="display:none;">
+  <div class="cover-placeholder" id="coverPh">no+e</div>
+
+  <div class="menu-bar">
+    <div class="menu-left">
+      <select id="catSelect" aria-label="カテゴリー">
+        <option value="">カテゴリーを選択</option>
+      </select>
+      <div class="travel-filters" id="travelFilters">
+        <select id="yearSelect" aria-label="年">
+          <option value="">年</option>
+        </select>
+        <select id="monthSelect" aria-label="月">
+          <option value="">月</option>
+        </select>
+      </div>
+    </div>
+    <div class="menu-right">
+      <a href="#" id="backMain" style="display:none;">メインメニューに戻る</a>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-area">
+  <div class="container">
+    <div id="sectionLabel" class="section-label">更新情報</div>
+    <div id="categoryTitle" class="category-title" style="display:none;"></div>
+    <div id="list"><div class="loading">読み込み中…</div></div>
+  </div>
+  <footer>note.com/raplom — no+e</footer>
+</div>
+
+<script>
+let DATA = [];
+let CATEGORIES = [];
+let YEARS = [];
+let YEAR_MONTHS = {};
+
+const listEl = document.getElementById('list');
+const catSelect = document.getElementById('catSelect');
+const yearSelect = document.getElementById('yearSelect');
+const monthSelect = document.getElementById('monthSelect');
+const travelFilters = document.getElementById('travelFilters');
+const sectionLabel = document.getElementById('sectionLabel');
+const categoryTitle = document.getElementById('categoryTitle');
+const backMain = document.getElementById('backMain');
+const coverImg = document.getElementById('coverImg');
+const coverPh = document.getElementById('coverPh');
+
+coverImg.onload = function () {
+  coverImg.style.display = 'block';
+  coverPh.style.display = 'none';
+};
+coverImg.onerror = function () {
+  coverImg.style.display = 'none';
+  coverPh.style.display = 'flex';
+};
+coverImg.src = 'no+e.png';
+
+function formatDate(s) {
+  if (!s) return '';
+  return s.replace(/(\d{4})-(\d{2})-(\d{2}).*/, '$1/$2/$3');
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function renderArticles(items) {
+  listEl.innerHTML = '';
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty">該当する記事がありません</div>';
+    return;
+  }
+  items.forEach(a => {
+    const el = document.createElement('a');
+    el.className = 'article';
+    el.href = a.link || '#';
+    el.target = '_blank';
+    el.rel = 'noopener';
+
+    let media;
+    if (a.thumbnail) {
+      media = '<img src="' + a.thumbnail + '" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div class="no-thumb" style="display:none;">no image</div>';
+    } else {
+      media = '<div class="no-thumb">no image</div>';
+    }
+
+    const metaParts = [];
+    if (a.content_date) metaParts.push(formatDate(a.content_date));
+    else if (a.post_date) metaParts.push(formatDate(a.post_date));
+    if (a.category) metaParts.push(a.category);
+
+    el.innerHTML = media +
+      '<div class="caption">' +
+        escapeHtml(a.title) +
+        '<div class="meta">' + metaParts.join(' · ') + '</div>' +
+      '</div>';
+    listEl.appendChild(el);
+  });
+}
+
+function showLatest() {
+  sectionLabel.style.display = 'block';
+  sectionLabel.textContent = '更新情報';
+  categoryTitle.style.display = 'none';
+  travelFilters.classList.remove('show');
+  backMain.style.display = 'none';
+  catSelect.value = '';
+  yearSelect.value = '';
+  monthSelect.innerHTML = '<option value="">月</option>';
+  renderArticles(DATA.slice(0, 10));
+  document.querySelector('.scroll-area').scrollTop = 0;
+}
+
+function showCategory(cat, year, month) {
+  sectionLabel.style.display = 'none';
+  categoryTitle.style.display = 'block';
+  backMain.style.display = 'inline-block';
+
+  let items = DATA.filter(a => a.category === cat);
+
+  if (cat === '旅行記') {
+    travelFilters.classList.add('show');
+    if (year) {
+      items = items.filter(a => a.year === parseInt(year, 10));
+      categoryTitle.textContent = year + '年' + (month ? month + '月' : '') + ' の旅行記';
+    } else {
+      categoryTitle.textContent = '旅行記';
+    }
+    if (month) {
+      items = items.filter(a => a.month === parseInt(month, 10));
+    }
+    items.sort((a, b) => (b.content_date || '').localeCompare(a.content_date || ''));
+  } else {
+    travelFilters.classList.remove('show');
+    categoryTitle.textContent = cat;
+  }
+
+  renderArticles(items);
+  document.querySelector('.scroll-area').scrollTop = 0;
+}
+
+function updateMonthOptions(year) {
+  monthSelect.innerHTML = '<option value="">月</option>';
+  if (!year || !YEAR_MONTHS[year]) return;
+  YEAR_MONTHS[year].forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = m + '月';
+    monthSelect.appendChild(opt);
+  });
+}
+
+function setupUI() {
+  CATEGORIES.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    catSelect.appendChild(opt);
+  });
+
+  YEARS.forEach(y => {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y + '年';
+    yearSelect.appendChild(opt);
+  });
+
+  catSelect.addEventListener('change', () => {
+    const cat = catSelect.value;
+    if (!cat) {
+      showLatest();
+      return;
+    }
+    yearSelect.value = '';
+    monthSelect.innerHTML = '<option value="">月</option>';
+    showCategory(cat);
+  });
+
+  yearSelect.addEventListener('change', () => {
+    const y = yearSelect.value;
+    updateMonthOptions(y);
+    monthSelect.value = '';
+    showCategory('旅行記', y || null, null);
+  });
+
+  monthSelect.addEventListener('change', () => {
+    const y = yearSelect.value;
+    const m = monthSelect.value;
+    showCategory('旅行記', y || null, m || null);
+  });
+
+  backMain.addEventListener('click', (e) => {
+    e.preventDefault();
+    showLatest();
+  });
+
+  showLatest();
+}
+
+fetch('articles.json')
+  .then(r => {
+    if (!r.ok) throw new Error('articles.json を読み込めませんでした (' + r.status + ')');
+    return r.json();
+  })
+  .then(data => {
+    DATA = data.articles || [];
+    CATEGORIES = data.categories || [];
+    YEARS = data.years || [];
+    YEAR_MONTHS = data.year_months || {};
+    setupUI();
+  })
+  .catch(err => {
+    listEl.innerHTML = '<div class="error">データの読み込みに失敗しました。<br>articles.json が同じフォルダにあるか確認してください。<br><small>' + escapeHtml(String(err.message || err)) + '</small></div>';
+  });
+</script>
+</body>
+</html>
