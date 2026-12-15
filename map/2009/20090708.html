@@ -4,7 +4,7 @@
 <meta charset='utf-8'>
 <meta property="og:title" content="2009年7月8日の地図日記">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://lek3map.github.io/thailand/map/2009/thumbs/090708090.jpg">
+<meta property="og:image" content="https://lek3map.github.io/thailand/map/2009/thumbs/090708005.jpg">
 <title>2009年7月8日の地図日記</title>
 <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' />
 <script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
@@ -20,7 +20,7 @@
 </head>
 <body>
 <div id='map'></div>
-<div id='sidebar'><div style='color:white; text-align:center; margin-bottom:15px;'>2009年7月8日</div><div class='photo-thumb'><img src='https://lek3map.github.io/thailand/picture/aruki.jpg' title='交通手段' alt='交通手段' onerror="this.style.display='none'"></div><div class='photo-thumb' onclick='moveToMarker(0)'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708090.jpg' title='Candle festival' alt='Candle festival' onerror="this.style.display='none'"><div class='thumb-label'>Candle festival</div></div></div>
+<div id='sidebar'><div style='color:white; text-align:center; margin-bottom:15px;'>2009年7月8日</div><div class='photo-thumb'><img src='https://lek3map.github.io/thailand/picture/aruki.jpg' title='交通手段' alt='交通手段' onerror="this.style.display='none'"></div><div class='photo-thumb' onclick='moveToMarker(0)'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708005.jpg' title='Wat Luang' alt='Wat Luang' onerror="this.style.display='none'"><div class='thumb-label'>Wat Luang</div></div><div class='photo-thumb' onclick='moveToMarker(1)'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708090.jpg' title='Candle festival' alt='Candle festival' onerror="this.style.display='none'"><div class='thumb-label'>Candle festival</div></div><div class='photo-thumb' onclick='moveToMarker(2)'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708116.jpg' title='Wat Maha Wanaram' alt='Wat Maha Wanaram' onerror="this.style.display='none'"><div class='thumb-label'>Wat Maha Wanaram</div></div></div>
 <script>
 var map = L.map('map');
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -37,7 +37,15 @@ var icon_matsuri_png = L.icon({
     iconAnchor: [15, 30],
     popupAnchor: [0, -30]
 });
-markers[0] = L.marker([15.231262, 104.855865], {icon: icon_matsuri_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Candle festival</h3><a href='https://photos.app.goo.gl/P5FQ1rfnanLx6Ama9' target='_blank'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708090.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>ウボンラチャタニ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=15.231262,104.855865' target='_blank' style='font-weight:bold;'>📍 Google Maps</a>　<a href='https://www.google.com/maps?q=15.231262,104.855865&hl=th' target='_blank' style='font-weight:bold;'>タイ語</a></div>");
+var icon_tera_png = L.icon({
+    iconUrl: 'https://lek3map.github.io/thailand/icon/tera.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+});
+markers[0] = L.marker([15.22478, 104.860068], {icon: icon_tera_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Wat Luang<br>วัดหลวง</h3><a href='https://photos.app.goo.gl/dwLnMHanA1G9CocZ8' target='_blank'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708005.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>ウボンラチャタニ</div><div style='text-align:left; margin-top:8px;'>象の頭蓋骨が祀られている</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=15.22478,104.860068' target='_blank' style='font-weight:bold;'>📍 Google Maps</a></div>");
+markers[1] = L.marker([15.231262, 104.855865], {icon: icon_matsuri_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Candle festival</h3><a href='https://photos.app.goo.gl/WzPVGie4Z9d6YUBt7' target='_blank'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708090.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>ウボンラチャタニ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=15.231262,104.855865' target='_blank' style='font-weight:bold;'>📍 Google Maps</a></div>");
+markers[2] = L.marker([15.234892, 104.863453], {icon: icon_tera_png}).addTo(markerGroup).bindPopup("<div style='width:250px; text-align:center;'><h3 style='margin:10px 0 5px 0;'>Wat Maha Wanaram<br>วัดมหาวนาราม</h3><a href='https://photos.app.goo.gl/v65tRHPfyxV124UL8' target='_blank'><img src='https://lek3map.github.io/thailand/map/2009/thumbs/090708116.jpg' style='width:100%; border-radius:4px;'></a><div style='color:#666; font-size:1.1em;'>ウボンラチャタニ</div><hr style='border:0; border-top:1px solid #eee;'><a href='https://www.google.com/maps?q=15.234892,104.863453' target='_blank' style='font-weight:bold;'>📍 Google Maps</a></div>");
 
 if (pathPoints.length > 0) {
     var polyline = L.polyline(pathPoints, {color: '#ff0000', weight: 4, opacity: 0.8}).addTo(map);
