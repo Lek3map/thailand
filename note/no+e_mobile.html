@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raplom.github.io/RaplomWorld/no+e/note_mobile.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>no+e | note.com/raplom</title>
@@ -205,7 +207,7 @@
 
 <div class="scroll-area">
   <div class="container">
-    <div id="sectionLabel" class="section-label">更新情報</div>
+    <div id="sectionLabel" class="section-label">最終更新日：</div>
     <div id="categoryTitle" class="category-title" style="display:none;"></div>
     <div id="list"><div class="loading">読み込み中…</div></div>
   </div>
@@ -284,9 +286,19 @@ function renderArticles(items) {
   });
 }
 
+function getLatestPostDateLabel() {
+  // DATA is sorted by post_date desc; find first non-empty post_date
+  for (let i = 0; i < DATA.length; i++) {
+    if (DATA[i].post_date) {
+      return '最終更新日：' + formatDate(DATA[i].post_date);
+    }
+  }
+  return '最終更新日：—';
+}
+
 function showLatest() {
   sectionLabel.style.display = 'block';
-  sectionLabel.textContent = '更新情報';
+  sectionLabel.textContent = getLatestPostDateLabel();
   categoryTitle.style.display = 'none';
   travelFilters.classList.remove('show');
   backMain.style.display = 'none';
