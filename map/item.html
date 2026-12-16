@@ -2,6 +2,7 @@
 <html lang='ja'>
 <head>
 <meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
 <meta property="og:title" content="タイ１都７６県 アイテム">
 <meta property="og:type" content="website">
 <title>タイ１都７６県 アイテム</title>
@@ -19,11 +20,30 @@
     .filter-select { width: 100%; padding: 4px; margin-bottom: 4px; font-size: 14px; }
     .count-label { color: #ccc; font-size: 12px; text-align: center; margin: 10px 0; }
     .page-title { color: white; text-align: center; margin-bottom: 5px; font-size: 15px; }
+    .back-link { display: none; }
+    /* スマホ用レイアウト（画面幅700px以下）: 地図を上、メニューを下に縦並び。
+       PCの見た目は変えない。戻るリンクはスマホ幅のときだけ表示する。 */
+    @media (max-width: 700px) {
+        body { flex-direction: column; height: 100vh; height: 100dvh; }
+        #map { flex: none; width: 100%; height: 52vh; height: 52dvh; }
+        #sidebar { width: auto; flex: 1; overflow-y: auto; border-left: none; border-top: 1px solid #333; padding: 12px; }
+        .back-link { display: block; margin-bottom: 10px; }
+        .back-link a { color: #7ab8ff; font-size: 15px; text-decoration: none; }
+        .page-title { font-size: 17px; }
+        .filter-label { font-size: 14px; margin: 12px 0 4px 0; }
+        .filter-select { font-size: 16px; padding: 10px 8px; margin-bottom: 6px; }
+        .count-label { font-size: 13px; }
+        .thumb-label { font-size: 13px; padding: 6px 2px; }
+        .leaflet-popup-content { max-width: 78vw; }
+        .leaflet-popup-content img { max-width: 100%; height: auto; }
+        .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
+    }
 </style>
 </head>
 <body>
 <div id='map'></div>
 <div id='sidebar'>
+<div class='back-link'><a href='https://lek3map.github.io/thailand/mobile/index.htm'>← スマホ用トップへ戻る</a></div>
 <div class='page-title'>タイ１都７６県 アイテム</div>
 <div class='filter-label'>地域</div>
 <select id='selRegion' class='filter-select' onchange='onRegion()'></select>
