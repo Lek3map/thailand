@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube動画ギャラリー</title>
+<style>
+  :root {
+    --bg: #FBF4E6;
+    --text: #1c1c1e;
+    --muted: #6b6b70;
+    --thumb-bg: #e4e4e7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  }
+
+  /* スマホで2列、広い画面では3列 */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 6px;
+    padding: 6px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (min-width: 700px) {
+    .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .video-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  /* サムネイルの上中央のタイトル */
+  .video-title {
+    width: 100%;
+    margin: 0 0 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+    white-space: nowrap;      /* 1行表示 */
+    overflow: hidden;
+    text-overflow: ellipsis;  /* 長いタイトルは「…」で省略 */
+  }
+  .thumb {
+    all: unset;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .thumb:focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
+  .thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--thumb-bg);
+  }
+  /* 画像自体に黒い帯が入っている古い動画用（zoom: true） */
+  .thumb img.zoom { transform: scale(1.34); }
+  /* サムネイルの下中央の地球アイコン（Googleマップへのリンク） */
+  .video-foot {
+    height: 26px; /* 場所なしの動画でも高さをそろえる */
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-link {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  .map-link img { width: 100%; height: 100%; display: block; }
+  .map-link:focus-visible { outline: 3px solid #3b82f6; border-radius: 50%; }
+
+  /* ポップアップ */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal.open { display: flex; }
+  .modal-content {
+    position: relative;
+    width: 92%;
+    max-width: 640px;
+  }
+  .player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .modal-title {
+    color: #fff;
+    font-size: 14px;
+    margin: 10px 0 0;
+  }
+  .close-btn {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px 4px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="video-grid" id="grid"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="動画プレーヤー">
+  <div class="modal-content">
+    <button class="close-btn" id="close" type="button">✕ 閉じる</button>
+    <div class="player" id="player"></div>
+    <p class="modal-title" id="modalTitle"></p>
+  </div>
+</div>
+
+<script>
+  /* ===== ここだけ編集してください =====
+     title : 動画のタイトル
+     id    : YouTubeの動画ID（watch?v= のあとの文字列）
+     gps   : 場所があるときだけ "緯度,経度"（なければ書かない → アイコンも出ません）
+     zoom  : サムネイル自体に黒い帯が入っている古い動画だけ true（黒帯を切って拡大）
+     増やすときは { title: "...", id: "...", gps: "...", zoom: true }, の行をコピーして追加します。 */
+  const videos = [
+  
+     {title: "Wat Bang Phra", id: "88OJ9QBZDrA", gps: "13.898077,100.211792" },
+     {title: "Wat Mahabut", id: "2deaqAfLazs", gps: "13.71507,100.607493" },
+     {title: "Wat Klang Bang Phra", id: "newOjMpXbLE", gps: "13.892192,100.200489" },
+     {title: "Wat Thammasala", id: "XzvmO3hM_Go", gps: "13.812321,100.114599" },
+     {title: "Wat Phailom", id: "6msO7G0u958", gps: "13.81889,100.068026" },
+     {title: "Wat Khao Bot", id: "jObBg1cJSrU", gps: "11.210308,99.511159" },
+     {title: "Wat Map Ammarit", id: "hHvbjK8zOAw", gps: "10.867509,99.35238" },
+     {title: "Wat Khao Daeng Tawan Ok", id: "S1PpuqFfo6M", gps: "7.645675,100.09179" },
+     {title: "Wat Phra Chedi Ngam", id: "e_UWjZnk81o", gps: "7.647169,100.389097" },
+     {title: "Wat Nang Lao", id: "jaeBqhOOROM", gps: "7.617724,100.396615" },
+     {title: "Wat Hua Thanon", id: "HpsOG2_WzvI", gps: "6.669222,100.434555" },
+     {title: "Wat Khok Samankhun", id: "DyGn_0BDYkc", gps: "7.009036,100.463464" },
+     {title: "Wat Nong Song Hong", id: "42bGvy-chZw", gps: "13.613289,100.06073" },
+     {title: "Wat Waree Banprot", id: "zweKO4Bj478", gps: "10.007755,98.656862" },
+     {title: "Wat Maha Phruettharam Worawihan", id: "Chrl-PsRPdY", gps: "13.732892,100.516421" },
+     {title: "Phra Phut Yu Lai", id: "4V8NB7Hw_j0", gps: "13.607366,99.765043" },
+     {title: "Wat Chan Charoen Suk", id: "qaiaxXIXGsE", gps: "13.413614,99.971627" },
+     {title: "Wat Tham Khao Phlu", id: "Dh6Lh5eTuKU", gps: "10.730436,99.322028" },
+     {title: "Wat Tha Sung Thaksinaram", id: "zM3z6LBZGmI", gps: "14.153554,100.504346" },
+     {title: "Wat Chula Mani", id: "eUKLl00JFm8", gps: "13.426784,99.965651" },
+     {title: "Wat Khao Khun Phanom", id: "zssgEeE-eic", gps: "8.543207,99.843184" },
+     {title: "Wat That Noi", id: "eWG9oyEiydE", gps: "8.373289,99.543172" },
+     {title: "Wat Khao Suwan Pradit", id: "l_lclv6Vwd8", gps: "9.322124,99.683526" },
+     {title: "Wat Samanrattanaram", id: "28FccDxOhy8", gps: "13.701585,101.141306" },
+     {title: "Wat Na Sang", id: "TIvfgUvJ-hQ", gps: "10.675295,99.172018" },
+     {title: "Wat Phra Nang Sang", id: "noiKULcACtI", gps: "8.026648,98.332497" },
+     {title: "Wat Nam Prai", id: "56vSp3LIZXY", gps: "7.744011,99.610439" },
+     {title: "Erawan Shrine", id: "JGoi1auB5qU", gps: "13.744111,100.540591" },
+     {title: "Wat Pa Maha Chedi Kaeo", id: "8cvDW3LnGzU", gps: "14.618553, 104.419009" },
+     {title: "Wat Burapha Phiram", id: "59sDmH5xSaA", gps: "16.061864,103.658313" },
+     {title: "Wat Phra That Tha Uthen", id: "dLCRbrwlF7k", gps: "17.58191,104.591399" },
+     {title: "Wat Sawang Arom", id: "Mk3Cc4Kgqos", gps: "18.301031,103.307925" },
+     {title: "Wat Pako Suwannaram", id: "sK0Vbby5Iws", gps: "6.961466, 100.568463" },
+     {title: "Wat Doi Kaew Phu Kaenjan", id: "mUrmw6dl5Ys", gps: "16.549987,104.421616" },
+     {title: "Pho Pu Kham Hua Chang", id: "7AIWdseH58Q", gps: "16.656831,102.800731" },
+     {title: "Chedi Yuttha Hatthi Phokhun Ramkhamhaeng Maharat", id: "T4zisSa3BWY", gps: "17.063964,99.042284" },
+     {title: "Wat Pa Wang Namthip", id: "gdzOOksu8BU", gps: "16.168245,104.540285" },
+     {title: "Sathaan Pathibat-tham Phut Teewasathaan", id: "JyIqCsNwLrE", gps: "14.618379,100.105903" },
+     {title: "Wat Pa Sombun Samakkhi", id: "qP40Xw1ULeY", gps: "16.2473857,102.1759809" },
+     {title: "Wat Muang", id: "4fxaIqOfSXI", gps: "14.59385,100.380731" },
+    
+  ];
+  /* ================================== */
+
+  const grid = document.getElementById("grid");
+  const modal = document.getElementById("modal");
+  const player = document.getElementById("player");
+  const modalTitle = document.getElementById("modalTitle");
+  let lastFocused = null;
+
+  // 1本もgpsがないページでは、アイコン用の余白を作らない
+  const hasGps = videos.some((v) => v.gps);
+
+  videos.forEach((v) => {
+    const item = document.createElement("div");
+    item.className = "video-item";
+
+    // 上：タイトル
+    const title = document.createElement("p");
+    title.className = "video-title";
+    title.textContent = v.title;
+
+    // 中：サムネイル（タップで動画）
+    const btn = document.createElement("button");
+    btn.className = "thumb";
+    btn.type = "button";
+    btn.setAttribute("aria-label", v.title + "を再生");
+    const img = document.createElement("img");
+    img.src = "https://img.youtube.com/vi/" + v.id + "/hqdefault.jpg";
+    img.alt = "";
+    img.loading = "lazy";
+    if (v.zoom) img.classList.add("zoom");
+    btn.appendChild(img);
+    btn.addEventListener("click", () => openModal(v, btn));
+
+    // 下：地球アイコン（gps があるときだけ）
+    const foot = document.createElement("div");
+    foot.className = "video-foot";
+    if (v.gps) {
+      const a = document.createElement("a");
+      a.className = "map-link";
+      a.href = "https://www.google.com/maps?q=" + encodeURIComponent(v.gps.replace(/\s/g, ""));
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("aria-label", v.title + "の場所をマップで開く");
+      const icon = document.createElement("img");
+      icon.src = "../icon/chikyu.png";
+      icon.alt = "";
+      a.appendChild(icon);
+      foot.appendChild(a);
+    }
+
+    item.append(title, btn);
+    if (hasGps) item.appendChild(foot);
+    grid.appendChild(item);
+  });
+
+  function openModal(v, trigger) {
+    lastFocused = trigger;
+    modalTitle.textContent = v.title;
+    // 開いたときにだけ iframe を作る → 閉じると確実に再生が止まる
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.title = v.title;
+    player.replaceChildren(iframe);
+    modal.classList.add("open");
+    document.getElementById("close").focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    player.replaceChildren(); // iframeを削除して再生を停止
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.getElementById("close").addEventListener("click", closeModal);
+  // 黒い背景部分をタップしても閉じる
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>

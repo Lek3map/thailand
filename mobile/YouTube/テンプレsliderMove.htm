@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<!-- 文字コード。元はshift_jisでしたが、今回はUTF-8で保存し直したので合わせています -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Language" content="ja">
+<link rel="shortcut icon" href="../../images/kamon.gif">
+<title>流れる動画</title>
+
+<!-- リンクを新しいタブで開く設定(全部のaタグに効く) -->
+<base target="_blank">
+
+<style>
+
+/* ▼ アニメーションの中身:左端(0)から、自分の幅ぶん左(-100%)まで動かす */
+@keyframes infinity-scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ▼ 画像の列を並べる外枠。はみ出した部分は隠す */
+.scroll-infinity__wrap {
+  display: flex;
+  overflow: hidden;
+}
+
+/* ▼ 画像の列(ul)。横一列に並べ、リストの点を消す */
+.scroll-infinity__list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+/* ▼ 左へ流れるアニメーションを設定(10秒で1周、等速、ずっと繰り返す================= ) */
+.scroll-infinity__list--left {
+  animation: infinity-scroll-left 160s infinite linear 0.2s both;
+}
+
+/* ▼ 下の2つは、今のHTMLでは使われていないクラス用の設定(そのまま残しています) */
+.scroll-infinity__item {
+  width: calc(100vw / 6);
+}
+.scroll-infinity__item > img {
+  width: 100%;
+}
+
+/* ▼ マウスを乗せている間はアニメーションを一時停止 */
+.scroll-infinity__wrap:hover .scroll-infinity__list--left {
+  animation-play-state: paused;
+}
+
+</style>
+</head>
+
+<body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
+
+<!-- ▼ ページ全体を中央寄せにする外枠(表) -->
+<div align="center">
+  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" height="100%">
+    <tr>
+      <td width="100%" height="100%">
+
+        <div class="scroll-infinity">
+          <div class="scroll-infinity__wrap">
+
+            <!-- ▼ 1本目の画像列 -->
+            <ul class="scroll-infinity__list scroll-infinity__list--left">
+
+            
+           <li class="d-demo__item"><a href="https://youtu.be/88OJ9QBZDrA?si=1XJ_iUPt_VobPZwu"><img src="https://img.youtube.com/vi/88OJ9QBZDrA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/2deaqAfLazs?si=uJr-8NB0ks8QYRYu"><img src="https://img.youtube.com/vi/2deaqAfLazs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/newOjMpXbLE?si=iH1dgDdSTYn90_8q"><img src="https://img.youtube.com/vi/newOjMpXbLE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/XzvmO3hM_Go?si=OVTl33g8H0J1-llc"><img src="https://img.youtube.com/vi/XzvmO3hM_Go/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/6msO7G0u958?si=sz2q87CRSVNdVdew"><img src="https://img.youtube.com/vi/6msO7G0u958/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jObBg1cJSrU?si=-m9RZ8sXJt5Z6nfc"><img src="https://img.youtube.com/vi/jObBg1cJSrU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/hHvbjK8zOAw?si=0IvPvRYLb8jdAFLL"><img src="https://img.youtube.com/vi/hHvbjK8zOAw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/S1PpuqFfo6M?si=QeKZ8a4Szitxe4xt"><img src="https://img.youtube.com/vi/S1PpuqFfo6M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/e_UWjZnk81o?si=9zj1k_zVvSnOsQJL"><img src="https://img.youtube.com/vi/e_UWjZnk81o/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jaeBqhOOROM?si=J18FU4acSUaoZKq6"><img src="https://img.youtube.com/vi/jaeBqhOOROM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HpsOG2_WzvI?si=F9GMHYHgK8VgTJDV"><img src="https://img.youtube.com/vi/HpsOG2_WzvI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DyGn_0BDYkc?si=1Nnc9Tk9d8uLUODs"><img src="https://img.youtube.com/vi/DyGn_0BDYkc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/42bGvy-chZw?si=Qu1ue5hbPoM6JVAd"><img src="https://img.youtube.com/vi/42bGvy-chZw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zweKO4Bj478?si=Yqb0P1yTdszAOFqu"><img src="https://img.youtube.com/vi/zweKO4Bj478/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Chrl-PsRPdY?si=8JmwldViOoS087gk"><img src="https://img.youtube.com/vi/Chrl-PsRPdY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4V8NB7Hw_j0?si=HP6Js0dQudIWOc_t"><img src="https://img.youtube.com/vi/4V8NB7Hw_j0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qaiaxXIXGsE?si=BtRcy2yXRg1k9gna"><img src="https://img.youtube.com/vi/qaiaxXIXGsE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Dh6Lh5eTuKU?si=oQ8nAiPpDs9SnljR"><img src="https://img.youtube.com/vi/Dh6Lh5eTuKU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zM3z6LBZGmI?si=adsBa3DhYI33Z09p"><img src="https://img.youtube.com/vi/zM3z6LBZGmI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/eUKLl00JFm8?si=iGGZHtG_l4lUIzL0"><img src="https://img.youtube.com/vi/eUKLl00JFm8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zssgEeE-eic?si=pcZqmNwSDOaBuQko"><img src="https://img.youtube.com/vi/zssgEeE-eic/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/eWG9oyEiydE?si=SwesSlEN8LeKc9Ta"><img src="https://img.youtube.com/vi/eWG9oyEiydE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/l_lclv6Vwd8?si=H9OZ39KoyraUmIAt"><img src="https://img.youtube.com/vi/l_lclv6Vwd8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/28FccDxOhy8?si=c85j5sEQZFOaIg2v"><img src="https://img.youtube.com/vi/28FccDxOhy8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TIvfgUvJ-hQ?si=5L7WJxZeq4ArivyM"><img src="https://img.youtube.com/vi/TIvfgUvJ-hQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/noiKULcACtI?si=AAllFQ7YtY14_cR6"><img src="https://img.youtube.com/vi/noiKULcACtI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/56vSp3LIZXY?si=dpBAyRbMlQBwaq2Y"><img src="https://img.youtube.com/vi/56vSp3LIZXY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JGoi1auB5qU?si=bL5_okFQg_23vvGy"><img src="https://img.youtube.com/vi/JGoi1auB5qU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/8cvDW3LnGzU?si=wyrhMQQthJ0L5LKo"><img src="https://img.youtube.com/vi/8cvDW3LnGzU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/59sDmH5xSaA?si=xFMC2gBDUcn_v4d3"><img src="https://img.youtube.com/vi/59sDmH5xSaA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/dLCRbrwlF7k?si=68nFo4PDtqJOh9fY"><img src="https://img.youtube.com/vi/dLCRbrwlF7k/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Mk3Cc4Kgqos?si=0v1IC-eIGLzOc5gJ"><img src="https://img.youtube.com/vi/Mk3Cc4Kgqos/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/sK0Vbby5Iws"><img src="https://img.youtube.com/vi/sK0Vbby5Iws/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mUrmw6dl5Ys?si=FPuzlB9JMIFXAQh2"><img src="https://img.youtube.com/vi/mUrmw6dl5Ys/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7AIWdseH58Q?si=mpfRtlaKM75j5jn1"><img src="https://img.youtube.com/vi/7AIWdseH58Q/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/T4zisSa3BWY?si=FdZsXs3EZPNZIOdt"><img src="https://img.youtube.com/vi/T4zisSa3BWY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/gdzOOksu8BU?si=pZL76IbrKjG_4RkU"><img src="https://img.youtube.com/vi/gdzOOksu8BU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JyIqCsNwLrE?si=qRwzqV3rcp2RtL73"><img src="https://img.youtube.com/vi/JyIqCsNwLrE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qP40Xw1ULeY?si=6K2D_oin_NNDa_tC"><img src="https://img.youtube.com/vi/qP40Xw1ULeY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4fxaIqOfSXI?si=OIO6XyVdBHSu5YUz"><img src="https://img.youtube.com/vi/4fxaIqOfSXI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0LRFk0UE4q4?si=zFu91n2DkOKtxlwm"><img src="https://img.youtube.com/vi/0LRFk0UE4q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7o02dEMIoiQ?si=0qte5WmRvApDcaxu"><img src="https://img.youtube.com/vi/7o02dEMIoiQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7r3vTHhrhPw?si=WCvJjbpF2mbrgC12"><img src="https://img.youtube.com/vi/7r3vTHhrhPw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/PmU6IHafsp8?si=exXZsFDhI2yWIA4C"><img src="https://img.youtube.com/vi/PmU6IHafsp8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/538s6q1l06I?si=xKwj5zYbsSqg6PkN"><img src="https://img.youtube.com/vi/538s6q1l06I/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ajb2N8UYHF0?si=Bm-o5Y7fOqfNyyGU"><img src="https://img.youtube.com/vi/ajb2N8UYHF0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/9i870ccb9qg?si=gLoey_Y_P1aImaS1"><img src="https://img.youtube.com/vi/9i870ccb9qg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JvF0BPojcI8?si=6YmjLBgSjbmXB31H"><img src="https://img.youtube.com/vi/JvF0BPojcI8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aMExYbR8K_0?si=w0nn454dAB8pIggm"><img src="https://img.youtube.com/vi/aMExYbR8K_0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/a2z-UMtg2Q4?si=YXe4nFITTrZavgpt"><img src="https://img.youtube.com/vi/a2z-UMtg2Q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/yOFRn4eNZCI?si=eVu0xOoYH3S3DM-7"><img src="https://img.youtube.com/vi/yOFRn4eNZCI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/F9mzgGH3C6E?si=p3Hw1lHNxX_Xu2Dr"><img src="https://img.youtube.com/vi/F9mzgGH3C6E/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YgswkpumHuA?si=2BajtC9-0w2qY-bu"><img src="https://img.youtube.com/vi/YgswkpumHuA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/u17saBJw2wg?si=mMOJ7yVRDkL3tBGe"><img src="https://img.youtube.com/vi/u17saBJw2wg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wsMfC4p3FhY?si=BAper29bIWGiKy_7"><img src="https://img.youtube.com/vi/wsMfC4p3FhY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jHOqSSH0cPA?si=RnOP1qae4xQEQADl"><img src="https://img.youtube.com/vi/jHOqSSH0cPA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5rxgcNyWSwI?si=97dHwrdDp_t3Qt6X"><img src="https://img.youtube.com/vi/5rxgcNyWSwI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/if4Aln6wtGw?si=QnTmRLAJShyNy17G"><img src="https://img.youtube.com/vi/if4Aln6wtGw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7teeH1YPimA?si=ZwrKDg2L1VuvWt5l"><img src="https://img.youtube.com/vi/7teeH1YPimA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0h30YtXFa_s?si=Bjfr08ypyrrfAG-I"><img src="https://img.youtube.com/vi/0h30YtXFa_s/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Jo725Ti8gRQ?si=OTW0noknDcwvcegy"><img src="https://img.youtube.com/vi/Jo725Ti8gRQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/h_hOKgv5whc?si=BM7jwf_Md8QNOQe2"><img src="https://img.youtube.com/vi/h_hOKgv5whc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YO1l7yyfOIc?si=fmH_tYV30ycCpVIp"><img src="https://img.youtube.com/vi/YO1l7yyfOIc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/cFMBEvjm3Sw?si=gUKaLty7nhk7HU_j"><img src="https://img.youtube.com/vi/cFMBEvjm3Sw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/p2tCjrw2sgo?si=4Nl1mTkkayyLpj9z"><img src="https://img.youtube.com/vi/p2tCjrw2sgo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Px4_da58gB0?si=HESkkwPiFXplwL7A"><img src="https://img.youtube.com/vi/Px4_da58gB0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HO5fGO2V2Jo?si=LALEqCikRVOZhTOS"><img src="https://img.youtube.com/vi/HO5fGO2V2Jo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YtGfVaefMCo?si=kBwkgMVwtVuLkQ9M"><img src="https://img.youtube.com/vi/YtGfVaefMCo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/buSXg_BCWzM?si=HXQtsfllxFXx3zCW"><img src="https://img.youtube.com/vi/buSXg_BCWzM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3sFNxjXaChM?si=iAzrrFwvF4cVNjL1"><img src="https://img.youtube.com/vi/3sFNxjXaChM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0uuMfxYomJQ?si=T-JcFP6ZjFeAPKBc"><img src="https://img.youtube.com/vi/0uuMfxYomJQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DCSzROsytnk?si=9vyHjrHYusY5Y3DL"><img src="https://img.youtube.com/vi/DCSzROsytnk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/CWJuDAXlgqE?si=Rvd3E53YWk98UYff"><img src="https://img.youtube.com/vi/CWJuDAXlgqE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/H813PwDPLYY?si=dHif3s1oFJoVmDUp"><img src="https://img.youtube.com/vi/H813PwDPLYY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4OWI7rJ3g0U?si=XoGO162-oUbwCB3H"><img src="https://img.youtube.com/vi/4OWI7rJ3g0U/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7XqhlEAAvqM?si=Uz_1ayOnhrlZEu1F"><img src="https://img.youtube.com/vi/7XqhlEAAvqM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RZ5hWRLv9sY?si=_KiL7vYKCEab0-Cm"><img src="https://img.youtube.com/vi/RZ5hWRLv9sY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/1kg7IZrVEIM?si=RxS4gKcQ8WjuEhoO"><img src="https://img.youtube.com/vi/1kg7IZrVEIM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ptU7ZWbdZDk?si=QaiWhk-P-8Aq1_6w"><img src="https://img.youtube.com/vi/ptU7ZWbdZDk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/-6O1hNmsviw?si=Llw4BEGAdqYmvsrm"><img src="https://img.youtube.com/vi/-6O1hNmsviw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RpkEAtcBUpY?si=yAwW8FGzBQaKtP99"><img src="https://img.youtube.com/vi/RpkEAtcBUpY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3k04j7pxPTs?si=ls6bDwUHGr4pqlLw"><img src="https://img.youtube.com/vi/3k04j7pxPTs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bSyZecx46T0?si=ePc6Z1nPY2bPyJJ9"><img src="https://img.youtube.com/vi/bSyZecx46T0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/tlUliX1mUQk?si=eya6Q1S_h0XZRjVw"><img src="https://img.youtube.com/vi/tlUliX1mUQk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wkKFEnIPNOc?si=4APCPzylJ42FsYP6"><img src="https://img.youtube.com/vi/wkKFEnIPNOc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DaYZ8gPsvGA?si=JIUZvybVxSk40yk5"><img src="https://img.youtube.com/vi/DaYZ8gPsvGA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/znZ2L4f80Pc?si=vQemHd5MOZ9Ol8Nl"><img src="https://img.youtube.com/vi/znZ2L4f80Pc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jSB42Ipqm84?si=zS5Pv8F2IYif8BWZ"><img src="https://img.youtube.com/vi/jSB42Ipqm84/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/i64kVdAw_v8?si=fSjO2HSw7JIqfAS_"><img src="https://img.youtube.com/vi/i64kVdAw_v8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ClQM99QX-KY?si=PZUZ4dAGwXX-0ujS"><img src="https://img.youtube.com/vi/ClQM99QX-KY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/6gWWJzKHvtc?si=SDwkTCW-nNPVAIPs"><img src="https://img.youtube.com/vi/6gWWJzKHvtc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DuyXLbdhuQI?si=3ohwyU7LaqVSpDy6"><img src="https://img.youtube.com/vi/DuyXLbdhuQI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/R9_ZQqXCRDw?si=Oc_lazL--ePu_PLA"><img src="https://img.youtube.com/vi/R9_ZQqXCRDw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/fFR9fhHyp9c?si=1f2n80CTKgpQTEnv"><img src="https://img.youtube.com/vi/fFR9fhHyp9c/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/tn_el4rJXGM?si=4c8oA9Zy8eebHi95"><img src="https://img.youtube.com/vi/tn_el4rJXGM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/XGuEkb3VZPE?si=8delLAE7N7GBy5zV"><img src="https://img.youtube.com/vi/XGuEkb3VZPE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/NaYiQ6wMhlI?si=_QT0KL3ZcygeoNX9"><img src="https://img.youtube.com/vi/NaYiQ6wMhlI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/BENtXO9iRUY?si=Jl54vj0So95nkhbW"><img src="https://img.youtube.com/vi/BENtXO9iRUY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Eh3hV2G-oXc?si=trbuzEaUC6jUjofd"><img src="https://img.youtube.com/vi/Eh3hV2G-oXc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5MMZRBvUAZg?si=-OZiu9LyOWKAXXOn"><img src="https://img.youtube.com/vi/5MMZRBvUAZg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wCi6BR7HK-U?si=xc6UauF7QrslHHfh"><img src="https://img.youtube.com/vi/wCi6BR7HK-U/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0TssbUn6Ud0?si=eygpalq8TWEPfCch"><img src="https://img.youtube.com/vi/0TssbUn6Ud0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/8O4ltmOnq70?si=HA2-OKhJXP1ekvLI"><img src="https://img.youtube.com/vi/8O4ltmOnq70/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/CWYnjk8EYlY?si=x-3QVGF-jCSSUyiv"><img src="https://img.youtube.com/vi/CWYnjk8EYlY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bkmS8nz1CwQ?si=CfAtyjUAklP3C6hb"><img src="https://img.youtube.com/vi/bkmS8nz1CwQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TRdWrf-x_kE?si=XVfSt0IaaFyD69_2"><img src="https://img.youtube.com/vi/TRdWrf-x_kE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/hwS7fD_3cXY?si=ASDmXAo8WeSaDCPE"><img src="https://img.youtube.com/vi/hwS7fD_3cXY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/UICYlWoHXns?si=V7pf3W0B4lKdIYF1"><img src="https://img.youtube.com/vi/UICYlWoHXns/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/J2nebtOZSmw?si=shP-gYCCs9lKEr-w"><img src="https://img.youtube.com/vi/J2nebtOZSmw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/luvByVV5RPc?si=NnDoWGX14hmFKt-3"><img src="https://img.youtube.com/vi/luvByVV5RPc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/oHeUeVBZUPs?si=B3yI_J3ViOtx4_A1"><img src="https://img.youtube.com/vi/oHeUeVBZUPs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ouqNpYXAthM?si=JjwQunim10rnbo4R"><img src="https://img.youtube.com/vi/ouqNpYXAthM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mXdOh3mU17c?si=9Lmp7Zj5cMtIPchJ"><img src="https://img.youtube.com/vi/mXdOh3mU17c/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Bco5-cssshE?si=D0b0jXE_AMKy0khj"><img src="https://img.youtube.com/vi/Bco5-cssshE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/xWDh_EzHYvo?si=PJiDQjoyBinrmJMg"><img src="https://img.youtube.com/vi/xWDh_EzHYvo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VBaqUkgEDyQ?si=_kAS3U3Dp3D9aJzJ"><img src="https://img.youtube.com/vi/VBaqUkgEDyQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/WEkqEoC8XT8?si=vf_8NYI-6V4lWpVh"><img src="https://img.youtube.com/vi/WEkqEoC8XT8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TJnNwEkG8XM?si=g8rN1wPO4Po4FHRO"><img src="https://img.youtube.com/vi/TJnNwEkG8XM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/QKEMV-AG4Q4?si=_KfXbvMntqvEZJz_"><img src="https://img.youtube.com/vi/QKEMV-AG4Q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aUnUjIDcUms?si=-dIg6Ioldr7kaIkW"><img src="https://img.youtube.com/vi/aUnUjIDcUms/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Mueg-TTgrTM?si=IF_cPv7o0ESPdVi_"><img src="https://img.youtube.com/vi/Mueg-TTgrTM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VgNbFMK8sek?si=c9q4m7B2tvSrBi44"><img src="https://img.youtube.com/vi/VgNbFMK8sek/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zw0N6eQ0Les?si=xCrwizvpDAOrt-I2"><img src="https://img.youtube.com/vi/zw0N6eQ0Les/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/KagE_Xl2_ms?si=viuz0cwN2HqPKFVO"><img src="https://img.youtube.com/vi/KagE_Xl2_ms/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/lf7KnObsOkw?si=RDjgoKBh-xHS6MKh"><img src="https://img.youtube.com/vi/lf7KnObsOkw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/a9CUFc9zBpI?si=dyrdAn0d0ghiCOq4"><img src="https://img.youtube.com/vi/a9CUFc9zBpI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qX99jt_8eTQ?si=7OVQGo1A5jhRJXtr"><img src="https://img.youtube.com/vi/qX99jt_8eTQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5N7eZYsTJPc?si=HoE4GaCC214Egb58"><img src="https://img.youtube.com/vi/5N7eZYsTJPc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HxSFZGKE7Y8?si=A8kNZMFNiQUsUrg7"><img src="https://img.youtube.com/vi/HxSFZGKE7Y8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/q86KlXVmZoo?si=PD8tM42akgcq2ir5"><img src="https://img.youtube.com/vi/q86KlXVmZoo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/pJAzcGI0wro?si=e8jbHb3zpTlZhcXJ"><img src="https://img.youtube.com/vi/pJAzcGI0wro/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ncHFiQbc_-Y?si=WywvV6XVF03Rv2xI"><img src="https://img.youtube.com/vi/ncHFiQbc_-Y/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bAiKU5Ak_jo?si=pt3l-LMBnRWryKG_"><img src="https://img.youtube.com/vi/bAiKU5Ak_jo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/uVCNybvD3Zw?si=E7Rkjr5vuuJ-ZcAi"><img src="https://img.youtube.com/vi/uVCNybvD3Zw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/afB9GyU9KIM?si=dkiIqOGzU9uFoP3F"><img src="https://img.youtube.com/vi/afB9GyU9KIM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YWkm6oKow8w?si=yD1hbcarYJzkZMkl"><img src="https://img.youtube.com/vi/YWkm6oKow8w/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/A4uOeDvy78M?si=ASCIXa_PapTB0vTB"><img src="https://img.youtube.com/vi/A4uOeDvy78M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/FDkKzV4doZw?si=u2ox4_I2nPI8lADk"><img src="https://img.youtube.com/vi/FDkKzV4doZw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/1xYqlI6BYl8?si=LMcqQKhe5q_Mjr9H"><img src="https://img.youtube.com/vi/1xYqlI6BYl8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RKNxoOkTl1M?si=EaIo0fOq-LA2mjCC"><img src="https://img.youtube.com/vi/RKNxoOkTl1M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Wo55yXS4_o0?si=p-ifDa6v7qZbHaCN"><img src="https://img.youtube.com/vi/Wo55yXS4_o0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YlGQwiBaXGs?si=WmhhQfhA5w_TmdW9"><img src="https://img.youtube.com/vi/YlGQwiBaXGs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/uxAol7hzuBs?si=35tc9J9Sx9dvc9wO"><img src="https://img.youtube.com/vi/uxAol7hzuBs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mpbQyoIWiXM?si=GnaOJShMUmvR_IP3"><img src="https://img.youtube.com/vi/mpbQyoIWiXM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/WbImIXVGCxM?si=qYMnnv4rW4Aj29K1"><img src="https://img.youtube.com/vi/WbImIXVGCxM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/fgd8Ix4Gyk4?si=ExV4u15zriFzEY6r"><img src="https://img.youtube.com/vi/fgd8Ix4Gyk4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/umAu2IiZas0?si=ujmLLSKDZfde8Sh6"><img src="https://img.youtube.com/vi/umAu2IiZas0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/nO2yIGJXyrA?si=w4I92hiXz2_uyMQH"><img src="https://img.youtube.com/vi/nO2yIGJXyrA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/QGvdh2gP0dk?si=9hukMqtjpE7UynOJ"><img src="https://img.youtube.com/vi/QGvdh2gP0dk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5FT3XVWgrqk?si=Zhsyd_uXqcT1mFpv"><img src="https://img.youtube.com/vi/5FT3XVWgrqk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0e8GNC_iPZc?si=--gVvtdVlPQtFket"><img src="https://img.youtube.com/vi/0e8GNC_iPZc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qIlJsovXyjY?si=iaXucP1dO2qq_cWu"><img src="https://img.youtube.com/vi/qIlJsovXyjY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ucy5VFapO3g?si=IhDh8_jdSYRoRvUR"><img src="https://img.youtube.com/vi/ucy5VFapO3g/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zvIAjKIv86w?si=e5Aizuznszrccwal"><img src="https://img.youtube.com/vi/zvIAjKIv86w/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/_TJtuDYiuUM?si=sTBdqF0ttWAdoaVo"><img src="https://img.youtube.com/vi/_TJtuDYiuUM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VB7cGp2Ed6s?si=JO2MclAHtqAsi26Q"><img src="https://img.youtube.com/vi/VB7cGp2Ed6s/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/y3ETogI_03Q?si=2ocM7DxH0fjJSxoF"><img src="https://img.youtube.com/vi/y3ETogI_03Q/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3jlZVzGcmgk?si=WpDr2C6IRgQGjlu4"><img src="https://img.youtube.com/vi/3jlZVzGcmgk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aPcqyevbUJs?si=duTgBnt4NTH_MgAk"><img src="https://img.youtube.com/vi/aPcqyevbUJs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mKvuv44nfcI?si=w0uh1a7qb5E-X9Rd"><img src="https://img.youtube.com/vi/mKvuv44nfcI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5Sq1pTJZTqM?si=RCmT394PHYnKkBnR"><img src="https://img.youtube.com/vi/5Sq1pTJZTqM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HhAwR4HRgpc?si=mMS_UTyuniof0elV"><img src="https://img.youtube.com/vi/HhAwR4HRgpc/hqdefault.jpg" hspace="1" height="240"/></li>
+ 
+           </ul>
+
+            <!-- ▼ 2本目の画像列(1本目と同じ内容。つなぎ目なしに無限ループして見せるためのコピー) -->
+            <ul class="scroll-infinity__list scroll-infinity__list--left">
+
+            
+           <li class="d-demo__item"><a href="https://youtu.be/88OJ9QBZDrA?si=1XJ_iUPt_VobPZwu"><img src="https://img.youtube.com/vi/88OJ9QBZDrA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/2deaqAfLazs?si=uJr-8NB0ks8QYRYu"><img src="https://img.youtube.com/vi/2deaqAfLazs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/newOjMpXbLE?si=iH1dgDdSTYn90_8q"><img src="https://img.youtube.com/vi/newOjMpXbLE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/XzvmO3hM_Go?si=OVTl33g8H0J1-llc"><img src="https://img.youtube.com/vi/XzvmO3hM_Go/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/6msO7G0u958?si=sz2q87CRSVNdVdew"><img src="https://img.youtube.com/vi/6msO7G0u958/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jObBg1cJSrU?si=-m9RZ8sXJt5Z6nfc"><img src="https://img.youtube.com/vi/jObBg1cJSrU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/hHvbjK8zOAw?si=0IvPvRYLb8jdAFLL"><img src="https://img.youtube.com/vi/hHvbjK8zOAw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/S1PpuqFfo6M?si=QeKZ8a4Szitxe4xt"><img src="https://img.youtube.com/vi/S1PpuqFfo6M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/e_UWjZnk81o?si=9zj1k_zVvSnOsQJL"><img src="https://img.youtube.com/vi/e_UWjZnk81o/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jaeBqhOOROM?si=J18FU4acSUaoZKq6"><img src="https://img.youtube.com/vi/jaeBqhOOROM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HpsOG2_WzvI?si=F9GMHYHgK8VgTJDV"><img src="https://img.youtube.com/vi/HpsOG2_WzvI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DyGn_0BDYkc?si=1Nnc9Tk9d8uLUODs"><img src="https://img.youtube.com/vi/DyGn_0BDYkc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/42bGvy-chZw?si=Qu1ue5hbPoM6JVAd"><img src="https://img.youtube.com/vi/42bGvy-chZw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zweKO4Bj478?si=Yqb0P1yTdszAOFqu"><img src="https://img.youtube.com/vi/zweKO4Bj478/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Chrl-PsRPdY?si=8JmwldViOoS087gk"><img src="https://img.youtube.com/vi/Chrl-PsRPdY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4V8NB7Hw_j0?si=HP6Js0dQudIWOc_t"><img src="https://img.youtube.com/vi/4V8NB7Hw_j0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qaiaxXIXGsE?si=BtRcy2yXRg1k9gna"><img src="https://img.youtube.com/vi/qaiaxXIXGsE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Dh6Lh5eTuKU?si=oQ8nAiPpDs9SnljR"><img src="https://img.youtube.com/vi/Dh6Lh5eTuKU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zM3z6LBZGmI?si=adsBa3DhYI33Z09p"><img src="https://img.youtube.com/vi/zM3z6LBZGmI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/eUKLl00JFm8?si=iGGZHtG_l4lUIzL0"><img src="https://img.youtube.com/vi/eUKLl00JFm8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zssgEeE-eic?si=pcZqmNwSDOaBuQko"><img src="https://img.youtube.com/vi/zssgEeE-eic/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/eWG9oyEiydE?si=SwesSlEN8LeKc9Ta"><img src="https://img.youtube.com/vi/eWG9oyEiydE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/l_lclv6Vwd8?si=H9OZ39KoyraUmIAt"><img src="https://img.youtube.com/vi/l_lclv6Vwd8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/28FccDxOhy8?si=c85j5sEQZFOaIg2v"><img src="https://img.youtube.com/vi/28FccDxOhy8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TIvfgUvJ-hQ?si=5L7WJxZeq4ArivyM"><img src="https://img.youtube.com/vi/TIvfgUvJ-hQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/noiKULcACtI?si=AAllFQ7YtY14_cR6"><img src="https://img.youtube.com/vi/noiKULcACtI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/56vSp3LIZXY?si=dpBAyRbMlQBwaq2Y"><img src="https://img.youtube.com/vi/56vSp3LIZXY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JGoi1auB5qU?si=bL5_okFQg_23vvGy"><img src="https://img.youtube.com/vi/JGoi1auB5qU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/8cvDW3LnGzU?si=wyrhMQQthJ0L5LKo"><img src="https://img.youtube.com/vi/8cvDW3LnGzU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/59sDmH5xSaA?si=xFMC2gBDUcn_v4d3"><img src="https://img.youtube.com/vi/59sDmH5xSaA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/dLCRbrwlF7k?si=68nFo4PDtqJOh9fY"><img src="https://img.youtube.com/vi/dLCRbrwlF7k/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Mk3Cc4Kgqos?si=0v1IC-eIGLzOc5gJ"><img src="https://img.youtube.com/vi/Mk3Cc4Kgqos/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/sK0Vbby5Iws"><img src="https://img.youtube.com/vi/sK0Vbby5Iws/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mUrmw6dl5Ys?si=FPuzlB9JMIFXAQh2"><img src="https://img.youtube.com/vi/mUrmw6dl5Ys/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7AIWdseH58Q?si=mpfRtlaKM75j5jn1"><img src="https://img.youtube.com/vi/7AIWdseH58Q/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/T4zisSa3BWY?si=FdZsXs3EZPNZIOdt"><img src="https://img.youtube.com/vi/T4zisSa3BWY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/gdzOOksu8BU?si=pZL76IbrKjG_4RkU"><img src="https://img.youtube.com/vi/gdzOOksu8BU/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JyIqCsNwLrE?si=qRwzqV3rcp2RtL73"><img src="https://img.youtube.com/vi/JyIqCsNwLrE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qP40Xw1ULeY?si=6K2D_oin_NNDa_tC"><img src="https://img.youtube.com/vi/qP40Xw1ULeY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4fxaIqOfSXI?si=OIO6XyVdBHSu5YUz"><img src="https://img.youtube.com/vi/4fxaIqOfSXI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0LRFk0UE4q4?si=zFu91n2DkOKtxlwm"><img src="https://img.youtube.com/vi/0LRFk0UE4q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7o02dEMIoiQ?si=0qte5WmRvApDcaxu"><img src="https://img.youtube.com/vi/7o02dEMIoiQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7r3vTHhrhPw?si=WCvJjbpF2mbrgC12"><img src="https://img.youtube.com/vi/7r3vTHhrhPw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/PmU6IHafsp8?si=exXZsFDhI2yWIA4C"><img src="https://img.youtube.com/vi/PmU6IHafsp8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/538s6q1l06I?si=xKwj5zYbsSqg6PkN"><img src="https://img.youtube.com/vi/538s6q1l06I/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ajb2N8UYHF0?si=Bm-o5Y7fOqfNyyGU"><img src="https://img.youtube.com/vi/ajb2N8UYHF0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/9i870ccb9qg?si=gLoey_Y_P1aImaS1"><img src="https://img.youtube.com/vi/9i870ccb9qg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/JvF0BPojcI8?si=6YmjLBgSjbmXB31H"><img src="https://img.youtube.com/vi/JvF0BPojcI8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aMExYbR8K_0?si=w0nn454dAB8pIggm"><img src="https://img.youtube.com/vi/aMExYbR8K_0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/a2z-UMtg2Q4?si=YXe4nFITTrZavgpt"><img src="https://img.youtube.com/vi/a2z-UMtg2Q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/yOFRn4eNZCI?si=eVu0xOoYH3S3DM-7"><img src="https://img.youtube.com/vi/yOFRn4eNZCI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/F9mzgGH3C6E?si=p3Hw1lHNxX_Xu2Dr"><img src="https://img.youtube.com/vi/F9mzgGH3C6E/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YgswkpumHuA?si=2BajtC9-0w2qY-bu"><img src="https://img.youtube.com/vi/YgswkpumHuA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/u17saBJw2wg?si=mMOJ7yVRDkL3tBGe"><img src="https://img.youtube.com/vi/u17saBJw2wg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wsMfC4p3FhY?si=BAper29bIWGiKy_7"><img src="https://img.youtube.com/vi/wsMfC4p3FhY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jHOqSSH0cPA?si=RnOP1qae4xQEQADl"><img src="https://img.youtube.com/vi/jHOqSSH0cPA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5rxgcNyWSwI?si=97dHwrdDp_t3Qt6X"><img src="https://img.youtube.com/vi/5rxgcNyWSwI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/if4Aln6wtGw?si=QnTmRLAJShyNy17G"><img src="https://img.youtube.com/vi/if4Aln6wtGw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7teeH1YPimA?si=ZwrKDg2L1VuvWt5l"><img src="https://img.youtube.com/vi/7teeH1YPimA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0h30YtXFa_s?si=Bjfr08ypyrrfAG-I"><img src="https://img.youtube.com/vi/0h30YtXFa_s/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Jo725Ti8gRQ?si=OTW0noknDcwvcegy"><img src="https://img.youtube.com/vi/Jo725Ti8gRQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/h_hOKgv5whc?si=BM7jwf_Md8QNOQe2"><img src="https://img.youtube.com/vi/h_hOKgv5whc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YO1l7yyfOIc?si=fmH_tYV30ycCpVIp"><img src="https://img.youtube.com/vi/YO1l7yyfOIc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/cFMBEvjm3Sw?si=gUKaLty7nhk7HU_j"><img src="https://img.youtube.com/vi/cFMBEvjm3Sw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/p2tCjrw2sgo?si=4Nl1mTkkayyLpj9z"><img src="https://img.youtube.com/vi/p2tCjrw2sgo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Px4_da58gB0?si=HESkkwPiFXplwL7A"><img src="https://img.youtube.com/vi/Px4_da58gB0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HO5fGO2V2Jo?si=LALEqCikRVOZhTOS"><img src="https://img.youtube.com/vi/HO5fGO2V2Jo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YtGfVaefMCo?si=kBwkgMVwtVuLkQ9M"><img src="https://img.youtube.com/vi/YtGfVaefMCo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/buSXg_BCWzM?si=HXQtsfllxFXx3zCW"><img src="https://img.youtube.com/vi/buSXg_BCWzM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3sFNxjXaChM?si=iAzrrFwvF4cVNjL1"><img src="https://img.youtube.com/vi/3sFNxjXaChM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0uuMfxYomJQ?si=T-JcFP6ZjFeAPKBc"><img src="https://img.youtube.com/vi/0uuMfxYomJQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DCSzROsytnk?si=9vyHjrHYusY5Y3DL"><img src="https://img.youtube.com/vi/DCSzROsytnk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/CWJuDAXlgqE?si=Rvd3E53YWk98UYff"><img src="https://img.youtube.com/vi/CWJuDAXlgqE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/H813PwDPLYY?si=dHif3s1oFJoVmDUp"><img src="https://img.youtube.com/vi/H813PwDPLYY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/4OWI7rJ3g0U?si=XoGO162-oUbwCB3H"><img src="https://img.youtube.com/vi/4OWI7rJ3g0U/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/7XqhlEAAvqM?si=Uz_1ayOnhrlZEu1F"><img src="https://img.youtube.com/vi/7XqhlEAAvqM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RZ5hWRLv9sY?si=_KiL7vYKCEab0-Cm"><img src="https://img.youtube.com/vi/RZ5hWRLv9sY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/1kg7IZrVEIM?si=RxS4gKcQ8WjuEhoO"><img src="https://img.youtube.com/vi/1kg7IZrVEIM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ptU7ZWbdZDk?si=QaiWhk-P-8Aq1_6w"><img src="https://img.youtube.com/vi/ptU7ZWbdZDk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/-6O1hNmsviw?si=Llw4BEGAdqYmvsrm"><img src="https://img.youtube.com/vi/-6O1hNmsviw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RpkEAtcBUpY?si=yAwW8FGzBQaKtP99"><img src="https://img.youtube.com/vi/RpkEAtcBUpY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3k04j7pxPTs?si=ls6bDwUHGr4pqlLw"><img src="https://img.youtube.com/vi/3k04j7pxPTs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bSyZecx46T0?si=ePc6Z1nPY2bPyJJ9"><img src="https://img.youtube.com/vi/bSyZecx46T0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/tlUliX1mUQk?si=eya6Q1S_h0XZRjVw"><img src="https://img.youtube.com/vi/tlUliX1mUQk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wkKFEnIPNOc?si=4APCPzylJ42FsYP6"><img src="https://img.youtube.com/vi/wkKFEnIPNOc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DaYZ8gPsvGA?si=JIUZvybVxSk40yk5"><img src="https://img.youtube.com/vi/DaYZ8gPsvGA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/znZ2L4f80Pc?si=vQemHd5MOZ9Ol8Nl"><img src="https://img.youtube.com/vi/znZ2L4f80Pc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/jSB42Ipqm84?si=zS5Pv8F2IYif8BWZ"><img src="https://img.youtube.com/vi/jSB42Ipqm84/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/i64kVdAw_v8?si=fSjO2HSw7JIqfAS_"><img src="https://img.youtube.com/vi/i64kVdAw_v8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ClQM99QX-KY?si=PZUZ4dAGwXX-0ujS"><img src="https://img.youtube.com/vi/ClQM99QX-KY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/6gWWJzKHvtc?si=SDwkTCW-nNPVAIPs"><img src="https://img.youtube.com/vi/6gWWJzKHvtc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/DuyXLbdhuQI?si=3ohwyU7LaqVSpDy6"><img src="https://img.youtube.com/vi/DuyXLbdhuQI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/R9_ZQqXCRDw?si=Oc_lazL--ePu_PLA"><img src="https://img.youtube.com/vi/R9_ZQqXCRDw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/fFR9fhHyp9c?si=1f2n80CTKgpQTEnv"><img src="https://img.youtube.com/vi/fFR9fhHyp9c/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/tn_el4rJXGM?si=4c8oA9Zy8eebHi95"><img src="https://img.youtube.com/vi/tn_el4rJXGM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/XGuEkb3VZPE?si=8delLAE7N7GBy5zV"><img src="https://img.youtube.com/vi/XGuEkb3VZPE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/NaYiQ6wMhlI?si=_QT0KL3ZcygeoNX9"><img src="https://img.youtube.com/vi/NaYiQ6wMhlI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/BENtXO9iRUY?si=Jl54vj0So95nkhbW"><img src="https://img.youtube.com/vi/BENtXO9iRUY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Eh3hV2G-oXc?si=trbuzEaUC6jUjofd"><img src="https://img.youtube.com/vi/Eh3hV2G-oXc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5MMZRBvUAZg?si=-OZiu9LyOWKAXXOn"><img src="https://img.youtube.com/vi/5MMZRBvUAZg/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/wCi6BR7HK-U?si=xc6UauF7QrslHHfh"><img src="https://img.youtube.com/vi/wCi6BR7HK-U/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0TssbUn6Ud0?si=eygpalq8TWEPfCch"><img src="https://img.youtube.com/vi/0TssbUn6Ud0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/8O4ltmOnq70?si=HA2-OKhJXP1ekvLI"><img src="https://img.youtube.com/vi/8O4ltmOnq70/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/CWYnjk8EYlY?si=x-3QVGF-jCSSUyiv"><img src="https://img.youtube.com/vi/CWYnjk8EYlY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bkmS8nz1CwQ?si=CfAtyjUAklP3C6hb"><img src="https://img.youtube.com/vi/bkmS8nz1CwQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TRdWrf-x_kE?si=XVfSt0IaaFyD69_2"><img src="https://img.youtube.com/vi/TRdWrf-x_kE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/hwS7fD_3cXY?si=ASDmXAo8WeSaDCPE"><img src="https://img.youtube.com/vi/hwS7fD_3cXY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/UICYlWoHXns?si=V7pf3W0B4lKdIYF1"><img src="https://img.youtube.com/vi/UICYlWoHXns/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/J2nebtOZSmw?si=shP-gYCCs9lKEr-w"><img src="https://img.youtube.com/vi/J2nebtOZSmw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/luvByVV5RPc?si=NnDoWGX14hmFKt-3"><img src="https://img.youtube.com/vi/luvByVV5RPc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/oHeUeVBZUPs?si=B3yI_J3ViOtx4_A1"><img src="https://img.youtube.com/vi/oHeUeVBZUPs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ouqNpYXAthM?si=JjwQunim10rnbo4R"><img src="https://img.youtube.com/vi/ouqNpYXAthM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mXdOh3mU17c?si=9Lmp7Zj5cMtIPchJ"><img src="https://img.youtube.com/vi/mXdOh3mU17c/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Bco5-cssshE?si=D0b0jXE_AMKy0khj"><img src="https://img.youtube.com/vi/Bco5-cssshE/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/xWDh_EzHYvo?si=PJiDQjoyBinrmJMg"><img src="https://img.youtube.com/vi/xWDh_EzHYvo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VBaqUkgEDyQ?si=_kAS3U3Dp3D9aJzJ"><img src="https://img.youtube.com/vi/VBaqUkgEDyQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/WEkqEoC8XT8?si=vf_8NYI-6V4lWpVh"><img src="https://img.youtube.com/vi/WEkqEoC8XT8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/TJnNwEkG8XM?si=g8rN1wPO4Po4FHRO"><img src="https://img.youtube.com/vi/TJnNwEkG8XM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/QKEMV-AG4Q4?si=_KfXbvMntqvEZJz_"><img src="https://img.youtube.com/vi/QKEMV-AG4Q4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aUnUjIDcUms?si=-dIg6Ioldr7kaIkW"><img src="https://img.youtube.com/vi/aUnUjIDcUms/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Mueg-TTgrTM?si=IF_cPv7o0ESPdVi_"><img src="https://img.youtube.com/vi/Mueg-TTgrTM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VgNbFMK8sek?si=c9q4m7B2tvSrBi44"><img src="https://img.youtube.com/vi/VgNbFMK8sek/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zw0N6eQ0Les?si=xCrwizvpDAOrt-I2"><img src="https://img.youtube.com/vi/zw0N6eQ0Les/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/KagE_Xl2_ms?si=viuz0cwN2HqPKFVO"><img src="https://img.youtube.com/vi/KagE_Xl2_ms/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/lf7KnObsOkw?si=RDjgoKBh-xHS6MKh"><img src="https://img.youtube.com/vi/lf7KnObsOkw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/a9CUFc9zBpI?si=dyrdAn0d0ghiCOq4"><img src="https://img.youtube.com/vi/a9CUFc9zBpI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qX99jt_8eTQ?si=7OVQGo1A5jhRJXtr"><img src="https://img.youtube.com/vi/qX99jt_8eTQ/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5N7eZYsTJPc?si=HoE4GaCC214Egb58"><img src="https://img.youtube.com/vi/5N7eZYsTJPc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HxSFZGKE7Y8?si=A8kNZMFNiQUsUrg7"><img src="https://img.youtube.com/vi/HxSFZGKE7Y8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/q86KlXVmZoo?si=PD8tM42akgcq2ir5"><img src="https://img.youtube.com/vi/q86KlXVmZoo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/pJAzcGI0wro?si=e8jbHb3zpTlZhcXJ"><img src="https://img.youtube.com/vi/pJAzcGI0wro/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ncHFiQbc_-Y?si=WywvV6XVF03Rv2xI"><img src="https://img.youtube.com/vi/ncHFiQbc_-Y/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/bAiKU5Ak_jo?si=pt3l-LMBnRWryKG_"><img src="https://img.youtube.com/vi/bAiKU5Ak_jo/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/uVCNybvD3Zw?si=E7Rkjr5vuuJ-ZcAi"><img src="https://img.youtube.com/vi/uVCNybvD3Zw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/afB9GyU9KIM?si=dkiIqOGzU9uFoP3F"><img src="https://img.youtube.com/vi/afB9GyU9KIM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YWkm6oKow8w?si=yD1hbcarYJzkZMkl"><img src="https://img.youtube.com/vi/YWkm6oKow8w/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/A4uOeDvy78M?si=ASCIXa_PapTB0vTB"><img src="https://img.youtube.com/vi/A4uOeDvy78M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/FDkKzV4doZw?si=u2ox4_I2nPI8lADk"><img src="https://img.youtube.com/vi/FDkKzV4doZw/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/1xYqlI6BYl8?si=LMcqQKhe5q_Mjr9H"><img src="https://img.youtube.com/vi/1xYqlI6BYl8/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/RKNxoOkTl1M?si=EaIo0fOq-LA2mjCC"><img src="https://img.youtube.com/vi/RKNxoOkTl1M/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/Wo55yXS4_o0?si=p-ifDa6v7qZbHaCN"><img src="https://img.youtube.com/vi/Wo55yXS4_o0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/YlGQwiBaXGs?si=WmhhQfhA5w_TmdW9"><img src="https://img.youtube.com/vi/YlGQwiBaXGs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/uxAol7hzuBs?si=35tc9J9Sx9dvc9wO"><img src="https://img.youtube.com/vi/uxAol7hzuBs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mpbQyoIWiXM?si=GnaOJShMUmvR_IP3"><img src="https://img.youtube.com/vi/mpbQyoIWiXM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/WbImIXVGCxM?si=qYMnnv4rW4Aj29K1"><img src="https://img.youtube.com/vi/WbImIXVGCxM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/fgd8Ix4Gyk4?si=ExV4u15zriFzEY6r"><img src="https://img.youtube.com/vi/fgd8Ix4Gyk4/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/umAu2IiZas0?si=ujmLLSKDZfde8Sh6"><img src="https://img.youtube.com/vi/umAu2IiZas0/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/nO2yIGJXyrA?si=w4I92hiXz2_uyMQH"><img src="https://img.youtube.com/vi/nO2yIGJXyrA/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/QGvdh2gP0dk?si=9hukMqtjpE7UynOJ"><img src="https://img.youtube.com/vi/QGvdh2gP0dk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5FT3XVWgrqk?si=Zhsyd_uXqcT1mFpv"><img src="https://img.youtube.com/vi/5FT3XVWgrqk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/0e8GNC_iPZc?si=--gVvtdVlPQtFket"><img src="https://img.youtube.com/vi/0e8GNC_iPZc/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/qIlJsovXyjY?si=iaXucP1dO2qq_cWu"><img src="https://img.youtube.com/vi/qIlJsovXyjY/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/ucy5VFapO3g?si=IhDh8_jdSYRoRvUR"><img src="https://img.youtube.com/vi/ucy5VFapO3g/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/zvIAjKIv86w?si=e5Aizuznszrccwal"><img src="https://img.youtube.com/vi/zvIAjKIv86w/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/_TJtuDYiuUM?si=sTBdqF0ttWAdoaVo"><img src="https://img.youtube.com/vi/_TJtuDYiuUM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/VB7cGp2Ed6s?si=JO2MclAHtqAsi26Q"><img src="https://img.youtube.com/vi/VB7cGp2Ed6s/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/y3ETogI_03Q?si=2ocM7DxH0fjJSxoF"><img src="https://img.youtube.com/vi/y3ETogI_03Q/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/3jlZVzGcmgk?si=WpDr2C6IRgQGjlu4"><img src="https://img.youtube.com/vi/3jlZVzGcmgk/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/aPcqyevbUJs?si=duTgBnt4NTH_MgAk"><img src="https://img.youtube.com/vi/aPcqyevbUJs/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/mKvuv44nfcI?si=w0uh1a7qb5E-X9Rd"><img src="https://img.youtube.com/vi/mKvuv44nfcI/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/5Sq1pTJZTqM?si=RCmT394PHYnKkBnR"><img src="https://img.youtube.com/vi/5Sq1pTJZTqM/hqdefault.jpg" hspace="1" height="240"/></li>
+           <li class="d-demo__item"><a href="https://youtu.be/HhAwR4HRgpc?si=mMS_UTyuniof0elV"><img src="https://img.youtube.com/vi/HhAwR4HRgpc/hqdefault.jpg" hspace="1" height="240"/></li>
+
+
+            </ul>
+
+          </div><!-- scroll-infinity__wrap を閉じる -->
+        </div><!-- scroll-infinity を閉じる -->
+
+      </td>
+    </tr>
+  </table>
+</div><!-- 中央寄せの外枠を閉じる -->
+
+<script>
+  // ▼ 開始位置をランダムにする処理 ========================================
+
+  // 0〜10秒の間でランダムな数を作り、マイナスにする。
+  // (10 はCSSのアニメーション時間 10s と同じ数字。CSSの秒数を変えたらここも合わせる)
+  // animation-delay がマイナスだと「その秒数ぶん進んだ状態」から始まる。
+  var offset = -(Math.random() * 160);
+
+  // 流れる2本の画像列(ul)を全部探して、同じ値を設定する。
+  // 2本の値がずれると継ぎ目に隙間ができるので、必ず同じ値にする。
+  document.querySelectorAll('.scroll-infinity__list--left').forEach(function (el) {
+    el.style.animationDelay = offset + 's';
+  });
+</script>
+
+</body>
+
+</html>
