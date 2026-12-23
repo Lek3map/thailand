@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ソンクラー สงขลา Songkhla</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ソンクラー สงขลา Songkhla</font></p>
+<script>
+(function () {
+    var names = {ja: "ソンクラー", th: "สงขลา", en: "Songkhla"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Hat Yai Airport</figcaption><a href="https://lek3map.github.io/thailand/map/1992/picture/92033004.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/1992/thumbs/92033004.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.937631,100.394568"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Songkhla Lake Wildlife Area</figcaption><a href="https://photos.app.goo.gl/iLYjnzHv5CUbb77H8"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/031002002.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=7.462869,100.41181"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
@@ -37,7 +48,6 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Sadao Border</figcaption><a href="https://lek3map.github.io/thailand/map/2007/picture/07022528.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07022528.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.519101,100.419218"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Sadao Post Office</figcaption><a href="https://lek3map.github.io/thailand/map/2007/picture/07022530.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07022530.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.640337,100.424679"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Flood Water Level Display</figcaption><a href="https://lek3map.github.io/thailand/map/2007/picture/07031502.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07031502.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=7.008045,100.469166"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
-         <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>パダンベサール(タイ)</figcaption><a href="https://photos.app.goo.gl/Dwf1zKPwrZh5hhi56"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07041537.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.665301, 100.327558"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Padang Besar Border</figcaption><a href="https://lek3map.github.io/thailand/map/2007/picture/07041536.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07041536.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.664107,100.32702"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Tham Khao Rup Chang</figcaption><a href="https://photos.app.goo.gl/JAVDMjERioND81JRA"><img border="0" src="https://lek3map.github.io/thailand/map/2007/thumbs/07092408.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=6.715369,100.277651"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Hat Yai Nai</figcaption><a href="https://photos.app.goo.gl/1Efw3zLEJ2RJzWZe7"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/09041021.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=7.003568,100.454146"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

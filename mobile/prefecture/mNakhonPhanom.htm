@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ナコンパノム นครพนม Nakhon Phanom</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ナコンパノム นครพนม Nakhon Phanom</font></p>
+<script>
+(function () {
+    var names = {ja: "ナコンパノム", th: "นครพนม", en: "Nakhon Phanom"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Bus Terminal</figcaption><a href="https://lek3map.github.io/thailand/map/2003/picture/03042910.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/03042910.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=17.397867,104.776558"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Indochina Market</figcaption><a href="https://lek3map.github.io/thailand/map/2004/picture/04052808.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2004/thumbs/04052808.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=17.401438,104.788917"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">スパンブリ สุพรรณบุรี Suphan Buri</font></p>
+	  <p align="center"><font size="4" id="pageTitle">スパンブリ สุพรรณบุรี Suphan Buri</font></p>
+<script>
+(function () {
+    var names = {ja: "スパンブリ", th: "สุพรรณบุรี", en: "Suphan Buri"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Bus Terminal</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/060402021.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/060402021.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.473801,100.125468"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Post Office</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/060402036.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/060402036.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.487124,100.132785"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

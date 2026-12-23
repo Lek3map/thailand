@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">チェンライ เชียงราย Chiang Rai</font></p>
+	  <p align="center"><font size="4" id="pageTitle">チェンライ เชียงราย Chiang Rai</font></p>
+<script>
+(function () {
+    var names = {ja: "チェンライ", th: "เชียงราย", en: "Chiang Rai"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Bus Terminal①</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/06022684.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/06022684.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=19.904653,99.834239"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Road signs</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/06022685.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/06022685.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=19.903494,99.832086"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

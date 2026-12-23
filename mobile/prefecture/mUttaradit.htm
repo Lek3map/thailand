@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ウタラディット อุตรดิตถ์ Uttaradit</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ウタラディット อุตรดิตถ์ Uttaradit</font></p>
+<script>
+(function () {
+    var names = {ja: "ウタラディット", th: "อุตรดิตถ์", en: "Uttaradit"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Clock Tower</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/05090734.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/05090734.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=17.618802,100.097476"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Uttaradit Station</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/05090738.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/05090738.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=17.620331,100.097508"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

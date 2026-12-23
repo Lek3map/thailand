@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ヤラー ยะลา Yala</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ヤラー ยะลา Yala</font></p>
+<script>
+(function () {
+    var names = {ja: "ヤラー", th: "ยะลา", en: "Yala"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>The Southernmost Monument</figcaption><a href="https://lek3map.github.io/thailand/map/2009/picture/09041505.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/09041505.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=5.747636,101.028492"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Clock Tower</figcaption><a href="https://lek3map.github.io/thailand/map/2009/picture/09041511.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/09041511.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=5.771859,101.071478"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

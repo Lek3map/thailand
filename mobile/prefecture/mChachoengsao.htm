@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">チャチュンサオ ฉะเชิงเทรา Chachoengsao</font></p>
+	  <p align="center"><font size="4" id="pageTitle">チャチュンサオ ฉะเชิงเทรา Chachoengsao</font></p>
+<script>
+(function () {
+    var names = {ja: "チャチュンサオ", th: "ฉะเชิงเทรา", en: "Chachoengsao"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Bus Terminal</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/06101417.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/06101417.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.692472,101.054167"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Lak Muang</figcaption><a href="https://lek3map.github.io/thailand/map/2006/picture/06101423.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2006/thumbs/06101423.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.685821,101.072717"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

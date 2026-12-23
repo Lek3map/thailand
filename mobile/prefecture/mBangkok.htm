@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">バンコク กรุงเทพมหานคร Bangkok</font></p>
+	  <p align="center"><font size="4" id="pageTitle">バンコク กรุงเทพมหานคร Bangkok</font></p>
+<script>
+(function () {
+    var names = {ja: "バンコク", th: "กรุงเทพมหานคร", en: "Bangkok"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>バンコク</figcaption><a href="https://photos.app.goo.gl/svKJYFpbSz8RiHNf7"><img border="0" src="https://lek3map.github.io/thailand/map/1968/thumbs/68082018.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.751861, 100.493083"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>National Museum of Royal Barges</figcaption><a href="https://lek3map.github.io/thailand/map/1990/picture/90031811.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/1990/thumbs/90031811.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.761723,100.484436"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

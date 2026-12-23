@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ウボンラチャタニ อุบลราชธานี Ubon Ratchathani</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ウボンラチャタニ อุบลราชธานี Ubon Ratchathani</font></p>
+<script>
+(function () {
+    var names = {ja: "ウボンラチャタニ", th: "อุบลราชธานี", en: "Ubon Ratchathani"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Monument</figcaption><a href="https://lek3map.github.io/thailand/map/2003/picture/03042627.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/03042627.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.230289,104.85711"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Clock Tower</figcaption><a href="https://lek3map.github.io/thailand/map/2003/picture/03042701.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/03042701.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.244833,104.847314"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
@@ -183,6 +194,7 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Ubon Ratchathani</figcaption><a href="https://lek3map.github.io/thailand/map/2023/picture/230428p01.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2023/thumbs/230428p01.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.200392, 104.858790"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>東京ホテル</figcaption><a href="https://lek3map.github.io/thailand/map/2023/picture/230429001.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2023/thumbs/230429001.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.235135, 104.855273"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Phuttha Sathan Khrongrat 60 Pi</figcaption><a href="https://photos.app.goo.gl/pD34ADKD9nWeogye6"><img border="0" src="https://lek3map.github.io/thailand/map/2023/thumbs/230429004.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.374835, 104.587317"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
+         <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>休憩</figcaption><a href="https://maps.app.goo.gl/C2Hb94Nm5zM9kW8S7"><img border="0" src="https://lek3map.github.io/thailand/map/2023/thumbs/230429005.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.548096, 104.425741"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
 </center>
 </body>
 

@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">シーサケット ศรีสะเกษ Si Sa Ket</font></p>
+	  <p align="center"><font size="4" id="pageTitle">シーサケット ศรีสะเกษ Si Sa Ket</font></p>
+<script>
+(function () {
+    var names = {ja: "シーサケット", th: "ศรีสะเกษ", en: "Si Sa Ket"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Khao Phra Wiharn</figcaption><a href="https://goo.gl/photos/xhssJNC1UT54a7VLA"><img border="0" src="https://lek3map.github.io/thailand/map/2004/thumbs/04021504.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.394778,104.679837"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Sa Kam Phean Yai</figcaption><a href="https://photos.app.goo.gl/rheu2ka5vuSp5Dv3A"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/05030817.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=15.10203,104.128413"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

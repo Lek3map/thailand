@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">スラタニ สุราษฎร์ธานี Surat Thani</font></p>
+	  <p align="center"><font size="4" id="pageTitle">スラタニ สุราษฎร์ธานี Surat Thani</font></p>
+<script>
+(function () {
+    var names = {ja: "スラタニ", th: "สุราษฎร์ธานี", en: "Surat Thani"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Post Office</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/05072001.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/05072001.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=9.142139,99.325869"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Lak Muang</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/05072010.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/05072010.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=9.139022,99.321747"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>

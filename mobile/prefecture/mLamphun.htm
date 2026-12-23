@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ランプン ลำพูน Lamphun</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ランプン ลำพูน Lamphun</font></p>
+<script>
+(function () {
+    var names = {ja: "ランプン", th: "ลำพูน", en: "Lamphun"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Bus Terminal</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/050906024.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/050906024.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=18.569258,99.007078"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Clock Tower</figcaption><a href="https://lek3map.github.io/thailand/map/2005/picture/050906030.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2005/thumbs/050906030.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=18.570713,99.005485"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
