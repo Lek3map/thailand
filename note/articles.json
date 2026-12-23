@@ -125,7 +125,7 @@
       "content_date": "2016-02-26",
       "year": 2016,
       "month": 2,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "カンチャナブリ ⇒ スパンブリ ⇒ アントン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/348863128/rectangle_large_type_2_d732b4aed957397073c03a2a9ec9820b.png",
       "link": "https://note.com/raplom/n/nb55a7698f3e1"
@@ -135,7 +135,7 @@
       "content_date": "2016-02-26",
       "year": 2016,
       "month": 2,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "カンチャナブリ ⇒ スパンブリ ⇒ アントン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/348863128/rectangle_large_type_2_d732b4aed957397073c03a2a9ec9820b.png",
       "link": "https://note.com/raplom/n/nb55a7698f3e1"
@@ -285,7 +285,7 @@
       "content_date": "2016-02-09",
       "year": 2016,
       "month": 2,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "ウドン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/341811413/rectangle_large_type_2_6899c9f15242bdabb1cd040301ff480f.png",
       "link": "https://note.com/raplom/n/n031e775712d9"
@@ -295,7 +295,7 @@
       "content_date": "2016-02-09",
       "year": 2016,
       "month": 2,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "ウドン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/341811413/rectangle_large_type_2_6899c9f15242bdabb1cd040301ff480f.png",
       "link": "https://note.com/raplom/n/n031e775712d9"
@@ -575,7 +575,7 @@
       "content_date": "2015-10-30",
       "year": 2015,
       "month": 10,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "パヤオ ⇒ プレー ⇒ ランパン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/331258399/rectangle_large_type_2_60c1fd2a367e89398f1755e10b791416.png",
       "link": "https://note.com/raplom/n/nf309e31b6cb9"
@@ -585,7 +585,7 @@
       "content_date": "2015-10-30",
       "year": 2015,
       "month": 10,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "パヤオ ⇒ プレー ⇒ ランパン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/331258399/rectangle_large_type_2_60c1fd2a367e89398f1755e10b791416.png",
       "link": "https://note.com/raplom/n/nf309e31b6cb9"
@@ -715,7 +715,7 @@
       "content_date": "2015-09-24",
       "year": 2015,
       "month": 9,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "チェンマイ",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/326072824/rectangle_large_type_2_8cd30b4da6ea300a3810994de9d79538.png",
       "link": "https://note.com/raplom/n/ndade611f643d"
@@ -725,10 +725,20 @@
       "content_date": "2015-09-24",
       "year": 2015,
       "month": 9,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "チェンマイ",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/326072824/rectangle_large_type_2_8cd30b4da6ea300a3810994de9d79538.png",
       "link": "https://note.com/raplom/n/ndade611f643d"
+    },
+    {
+      "post_date": "2026-10-20 12:38:00",
+      "content_date": "2015-09-21",
+      "year": 2015,
+      "month": 9,
+      "category": "地獄寺",
+      "title": "チェンマイ",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/326059968/rectangle_large_type_2_33812fd0bfc647ec3d109db368f41110.png",
+      "link": "https://note.com/raplom/n/nfe1b23e71558"
     },
     {
       "post_date": "2026-10-20 12:38:00",
@@ -805,7 +815,7 @@
       "content_date": "2015-08-16",
       "year": 2015,
       "month": 8,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "チェンマイ ⇒ チェンライ ⇔ メーサイ",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/322683000/rectangle_large_type_2_b5ce62c4a1e8d6550b208d4f82141b5c.png",
       "link": "https://note.com/raplom/n/n22c44c23e552"
@@ -815,7 +825,7 @@
       "content_date": "2015-08-16",
       "year": 2015,
       "month": 8,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "チェンマイ ⇒ チェンライ ⇔ メーサイ",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/322683000/rectangle_large_type_2_b5ce62c4a1e8d6550b208d4f82141b5c.png",
       "link": "https://note.com/raplom/n/n22c44c23e552"
@@ -1085,6 +1095,16 @@
       "content_date": "2014-11-06",
       "year": 2014,
       "month": 11,
+      "category": "地獄寺",
+      "title": "シンブリ ⇒ ナコンラチャシマ",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/312126391/rectangle_large_type_2_8a65df298f85156eff2ae38ff5ae6fee.png",
+      "link": "https://note.com/raplom/n/nff46a15a1b0a"
+    },
+    {
+      "post_date": "2026-09-15 19:46:00",
+      "content_date": "2014-11-06",
+      "year": 2014,
+      "month": 11,
       "category": "旅行記",
       "title": "シンブリ ⇒ ナコンラチャシマ",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/312126391/rectangle_large_type_2_8a65df298f85156eff2ae38ff5ae6fee.png",
@@ -1205,6 +1225,16 @@
       "content_date": "2014-08-29",
       "year": 2014,
       "month": 8,
+      "category": "地獄寺",
+      "title": "ロイエット ⇔ スリン",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/309447938/rectangle_large_type_2_b4186a0112c126222c1062130fb14773.png",
+      "link": "https://note.com/raplom/n/n95c492d93c3f"
+    },
+    {
+      "post_date": "2026-09-02 12:13:00",
+      "content_date": "2014-08-29",
+      "year": 2014,
+      "month": 8,
       "category": "旅行記",
       "title": "ロイエット ⇔ スリン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/309447938/rectangle_large_type_2_b4186a0112c126222c1062130fb14773.png",
@@ -1239,6 +1269,16 @@
       "title": "クメール遺跡＠ロイエット ①",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/308453492/rectangle_large_type_2_fb7bdd399081f5d9b098f711f7b4b3e7.png",
       "link": "https://note.com/raplom/n/n7681ce8a5ebc"
+    },
+    {
+      "post_date": "2026-08-29 11:56:00",
+      "content_date": "2014-08-14",
+      "year": 2014,
+      "month": 8,
+      "category": "地獄寺",
+      "title": "クメール遺跡と地獄寺",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/308012273/rectangle_large_type_2_42c303dded5370eb77cfeaea7fd759a1.png",
+      "link": "https://note.com/raplom/n/nb4a0ddb84afd"
     },
     {
       "post_date": "2026-08-29 11:56:00",
@@ -1299,6 +1339,16 @@
       "title": "Wat Khok Sung",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300540556/rectangle_large_type_2_d4f20d0af3eca1affb9aee65dc433ae8.jpeg",
       "link": "https://note.com/raplom/n/n02e893a7c07d"
+    },
+    {
+      "post_date": "2026-08-23 10:07:00",
+      "content_date": "2014-07-14",
+      "year": 2014,
+      "month": 7,
+      "category": "地獄寺",
+      "title": "Wat Chaiyaphum Phithak",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/300126136/rectangle_large_type_2_8af48bbb75aaf9ad917a2005ff4ab0ad.png",
+      "link": "https://note.com/raplom/n/n7e89273129a2"
     },
     {
       "post_date": "2026-08-23 10:07:00",
@@ -1445,6 +1495,16 @@
       "content_date": "2009-12-05",
       "year": 2009,
       "month": 12,
+      "category": "地獄寺",
+      "title": "Wat Khok Sung",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/300539349/rectangle_large_type_2_c621115ff4f74f5c8d62fd2592eed0c4.jpeg",
+      "link": "https://note.com/raplom/n/n5e35baae9e7c"
+    },
+    {
+      "post_date": "2026-08-09 12:22:00",
+      "content_date": "2009-12-05",
+      "year": 2009,
+      "month": 12,
       "category": "旅行記",
       "title": "Wat Khok Sung",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300539349/rectangle_large_type_2_c621115ff4f74f5c8d62fd2592eed0c4.jpeg",
@@ -1489,6 +1549,16 @@
       "title": "寺院と遺跡",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300621936/rectangle_large_type_2_4765b10a9ccef1fa768d5f19db8d0efb.png",
       "link": "https://note.com/raplom/n/n085a9ee2c3cb"
+    },
+    {
+      "post_date": "2026-08-04 12:32:00",
+      "content_date": "2014-07-14",
+      "year": 2014,
+      "month": 7,
+      "category": "地獄寺",
+      "title": "地獄と建設中の巨大仏",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/300108773/rectangle_large_type_2_18da72a432ec5f7b5ddd929d5e9a8601.png",
+      "link": "https://note.com/raplom/n/n903d9cbecaa2"
     },
     {
       "post_date": "2026-08-04 12:32:00",
@@ -1609,6 +1679,16 @@
       "title": "洞窟三昧とがっかり温泉",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/296504169/rectangle_large_type_2_8d90deddfeb92a5d2ea236b20b4a8004.png",
       "link": "https://note.com/raplom/n/n78bea52c7bf9"
+    },
+    {
+      "post_date": "2026-07-21 18:15:00",
+      "content_date": "2010-03-21",
+      "year": 2010,
+      "month": 3,
+      "category": "地獄寺",
+      "title": "祖師廟・鍾乳洞・黄金の船",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/295955913/rectangle_large_type_2_aa4ef6bb85e08cc80ab341285a73b33d.png",
+      "link": "https://note.com/raplom/n/n5fecff2c3872"
     },
     {
       "post_date": "2026-07-21 18:15:00",
@@ -2311,6 +2391,16 @@
       "link": "https://note.com/raplom/n/ncd957dfda6fd"
     },
     {
+      "post_date": "2026-05-12 08:44:17",
+      "content_date": "2013-04-02",
+      "year": 2013,
+      "month": 4,
+      "category": "地獄寺",
+      "title": "地獄のカーブと地獄寺",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/272369234/rectangle_large_type_2_a070faacb64c6f014f32ad5d77b99994.png",
+      "link": "https://note.com/raplom/n/ncd957dfda6fd"
+    },
+    {
       "post_date": "2026-05-11 08:45:08",
       "content_date": "2013-03-27",
       "year": 2013,
@@ -2585,6 +2675,16 @@
       "content_date": "2010-12-28",
       "year": 2010,
       "month": 12,
+      "category": "地獄寺",
+      "title": "地獄巡りとパンガーへの道",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/264214297/rectangle_large_type_2_a0bfc29a7e62d22f1c9473854cc21c41.png",
+      "link": "https://note.com/raplom/n/nb3b87672f8b3"
+    },
+    {
+      "post_date": "2026-04-12 16:54:58",
+      "content_date": "2010-12-28",
+      "year": 2010,
+      "month": 12,
       "category": "旅行記",
       "title": "地獄巡りとパンガーへの道",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/264214297/rectangle_large_type_2_a0bfc29a7e62d22f1c9473854cc21c41.png",
@@ -2821,6 +2921,16 @@
       "link": "https://note.com/raplom/n/na880a3d02c28"
     },
     {
+      "post_date": "2026-03-20 16:46:42",
+      "content_date": "2009-07-27",
+      "year": 2009,
+      "month": 7,
+      "category": "地獄寺",
+      "title": "Wat Kai",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/260626446/rectangle_large_type_2_1cb5788e12ae84604560ee98af2b1b1e.png",
+      "link": "https://note.com/raplom/n/na880a3d02c28"
+    },
+    {
       "post_date": "2026-03-19 16:26:37",
       "content_date": "",
       "year": null,
@@ -2981,6 +3091,16 @@
       "link": "https://note.com/raplom/n/n6f46d5d6434f"
     },
     {
+      "post_date": "2026-03-05 09:14:31",
+      "content_date": "2013-12-12",
+      "year": 2013,
+      "month": 12,
+      "category": "地獄寺",
+      "title": "Wat Pa Non Hi Thong",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/256588475/rectangle_large_type_2_70f066f8cdc84e57c815fe324641308f.png",
+      "link": "https://note.com/raplom/n/n6f46d5d6434f"
+    },
+    {
       "post_date": "2026-03-04 09:48:52",
       "content_date": "",
       "year": null,
@@ -3131,6 +3251,16 @@
       "link": "https://note.com/raplom/n/n43e98f6fbf82"
     },
     {
+      "post_date": "2026-02-19 15:05:28",
+      "content_date": "2011-08-22",
+      "year": 2011,
+      "month": 8,
+      "category": "地獄寺",
+      "title": "瓶寺の巨大餓鬼",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/270177168/rectangle_large_type_2_4da97f313d11c58f77469322bfc5055e.png",
+      "link": "https://note.com/raplom/n/n43e98f6fbf82"
+    },
+    {
       "post_date": "2026-02-19 08:55:25",
       "content_date": "",
       "year": null,
@@ -3219,6 +3349,16 @@
       "title": "第１７話　行方不明",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/248366691/rectangle_large_type_2_e9ef7d59b39ade8144478d28467903ed.jpeg",
       "link": "https://note.com/raplom/n/n00f2193f97c8"
+    },
+    {
+      "post_date": "2026-02-16 09:58:42",
+      "content_date": "2010-11-12",
+      "year": 2010,
+      "month": 11,
+      "category": "地獄寺",
+      "title": "関聖帝君廟",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/252121624/rectangle_large_type_2_5fd44cd78e84534229fb5d02f01b9714.png",
+      "link": "https://note.com/raplom/n/nf77cc4c41c5b"
     },
     {
       "post_date": "2026-02-16 09:58:42",
@@ -4151,6 +4291,26 @@
       "link": "https://note.com/raplom/n/nd2f185dc2fca"
     },
     {
+      "post_date": "2026-01-29 06:02:00",
+      "content_date": "2019-04-02",
+      "year": 2019,
+      "month": 4,
+      "category": "旅行記",
+      "title": "Wat Tham Kia",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/247409200/rectangle_large_type_2_7f58b649e93e5d1b03e980147a2f0731.jpeg",
+      "link": "https://note.com/raplom/n/nd2f185dc2fca"
+    },
+    {
+      "post_date": "2026-01-29 06:02:00",
+      "content_date": "2019-04-02",
+      "year": 2019,
+      "month": 4,
+      "category": "地獄寺",
+      "title": "Wat Tham Kia",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/247409200/rectangle_large_type_2_7f58b649e93e5d1b03e980147a2f0732.jpeg",
+      "link": "https://note.com/raplom/n/nd2f185dc3fca"
+    },
+    {
       "post_date": "2026-01-28 18:04:27",
       "content_date": "2016-06-13",
       "year": 2016,
@@ -4385,6 +4545,16 @@
       "content_date": "2011-03-22",
       "year": 2011,
       "month": 3,
+      "category": "地獄寺",
+      "title": "Wat Kaew Praset",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/246174186/rectangle_large_type_2_4d4feb23bc4e56d3541de2c78513095b.jpeg",
+      "link": "https://note.com/raplom/n/n3f2eb6ed5e46"
+    },
+    {
+      "post_date": "2026-01-24 17:16:00",
+      "content_date": "2011-03-22",
+      "year": 2011,
+      "month": 3,
       "category": "旅行記",
       "title": "Wat Kaew Praset",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/246174186/rectangle_large_type_2_4d4feb23bc4e56d3541de2c78513095b.jpeg",
@@ -4589,6 +4759,16 @@
       "title": "免許証",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/245258064/rectangle_large_type_2_bd75127d5157db90e1e0865494bddbc5.jpeg",
       "link": "https://note.com/raplom/n/n8b8e49edc9c4"
+    },
+    {
+      "post_date": "2026-01-20 12:35:00",
+      "content_date": "2009-07-26",
+      "year": 2009,
+      "month": 7,
+      "category": "地獄寺",
+      "title": "Wat Phai Rong Wua",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/245241472/rectangle_large_type_2_ecb4b7515d873deef9f3c6e9b4d2faa2.jpeg",
+      "link": "https://note.com/raplom/n/nf7277b5c4896"
     },
     {
       "post_date": "2026-01-20 12:35:00",
@@ -4915,6 +5095,16 @@
       "content_date": "2009-03-17",
       "year": 2009,
       "month": 3,
+      "category": "地獄寺",
+      "title": "Wat Tham Ta Pan",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/244559700/rectangle_large_type_2_1601d0e3a2973190ce345dccc1a3bc87.jpeg",
+      "link": "https://note.com/raplom/n/nb3008df4eefe"
+    },
+    {
+      "post_date": "2026-01-17 20:17:00",
+      "content_date": "2009-03-17",
+      "year": 2009,
+      "month": 3,
       "category": "旅行記",
       "title": "Wat Tham Ta Pan",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/244559700/rectangle_large_type_2_1601d0e3a2973190ce345dccc1a3bc87.jpeg",
@@ -4939,6 +5129,16 @@
       "title": "Wat Pa Mahasan",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/244428279/rectangle_large_type_2_b3f76ea9b26452c23c081638e32b500b.jpeg",
       "link": "https://note.com/raplom/n/ncb84815eed6d"
+    },
+    {
+      "post_date": "2026-01-17 08:33:00",
+      "content_date": "2004-08-08",
+      "year": 2004,
+      "month": 8,
+      "category": "地獄寺",
+      "title": "Wat Kheak",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/244413557/rectangle_large_type_2_111435f5ca73b2c11d0dfe5261839fc3.jpeg",
+      "link": "https://note.com/raplom/n/n783ce9829494"
     },
     {
       "post_date": "2026-01-17 08:33:00",
@@ -5045,7 +5245,7 @@
       "content_date": "",
       "year": null,
       "month": null,
-      "category": "タイ",
+      "category": "地獄寺",
       "title": "タイの地獄寺って何？",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/243481152/rectangle_large_type_2_423bc1b10887530014a63c329c09006b.jpeg",
       "link": "https://note.com/raplom/n/n16a831cf75a9"
@@ -5055,7 +5255,7 @@
       "content_date": "",
       "year": null,
       "month": null,
-      "category": "地獄寺",
+      "category": "タイ",
       "title": "タイの地獄寺って何？",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/243481152/rectangle_large_type_2_423bc1b10887530014a63c329c09006b.jpeg",
       "link": "https://note.com/raplom/n/n16a831cf75a9"
@@ -5119,6 +5319,26 @@
       "title": "Wat Pa Lak Roy",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/243184884/rectangle_large_type_2_d840fc8339793f586b31cc4311785e3e.jpeg",
       "link": "https://note.com/raplom/n/nf5e4cff649cf"
+    },
+    {
+      "post_date": "2026-01-12 07:32:00",
+      "content_date": "2009-07-13",
+      "year": 2009,
+      "month": 7,
+      "category": "地獄寺",
+      "title": "Wat Pa Lak Roy",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/243184884/rectangle_large_type_2_d840fc8339793f586b31cc4311785e3e.jpeg",
+      "link": "https://note.com/raplom/n/nf5e4cff649cf"
+    },
+    {
+      "post_date": "2026-01-11 16:12:00",
+      "content_date": "2003-03-27",
+      "year": 2003,
+      "month": 3,
+      "category": "地獄寺",
+      "title": "Wat Tawet",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/243018431/rectangle_large_type_2_2995f2b5188d293018b8ff42d7fc80c7.jpeg",
+      "link": "https://note.com/raplom/n/n7d3e86490db7"
     },
     {
       "post_date": "2026-01-11 16:12:00",
@@ -5479,5 +5699,5 @@
       3
     ]
   },
-  "updated": "2026-12-23 12:48"
+  "updated": "2026-12-23 13:14"
 }
