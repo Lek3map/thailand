@@ -45,5 +45,21 @@
         <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>ユーチューブ ยูทูป You Tube</figcaption><a href="../YouTube/youtube.htm"><img border="0" src="https://lek3map.github.io/thailand/map/2011/thumbs/110515038.jpg" width="100%" class="rounded-photo"></a></figure>
         <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>その他 อื่น ๆ Others</figcaption><a href="../other/mothers.htm"><img border="0" src="https://lek3map.github.io/thailand/map/2020/thumbs/200131095.jpg" width="100%" class="rounded-photo"></a></figure>
 	</center>
-	</body>
+	<script>
+(function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'ja' && lang !== 'th' && lang !== 'en') return;
+    var idx = {ja: 1, th: 2, en: 3}[lang];
+    var pat = /^(.+?)\s+([\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*?)\s+([A-Za-z].*)$/;
+    document.querySelectorAll('figcaption').forEach(function (cap) {
+        var m = cap.textContent.trim().match(pat);
+        if (m) cap.textContent = m[idx].trim();
+    });
+    document.querySelectorAll('figure a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('?') === -1) a.setAttribute('href', href + '?lang=' + lang);
+    });
+})();
+</script>
+</body>
 </html>
