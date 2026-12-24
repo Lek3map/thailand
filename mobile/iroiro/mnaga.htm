@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">ナーガ他 นาค ฯลฯ Naga etc</font></p>
+	  <p align="center"><font size="4" id="pageTitle">ナーガ・コブラ　他 นาค ฯลฯ Naga etc</font></p>
+<script>
+(function () {
+    var names = {ja: "ナーガ・コブラ　他", th: "นาค ฯลฯ", en: "Naga etc"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Samphran</figcaption><a href="https://photos.app.goo.gl/YZo7QETx8XiHinex6"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/09072523.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.736217,100.215054"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Naga Head</figcaption><a href="https://lek3map.github.io/thailand/map/2009/picture/091205043.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/091205043.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=7.227165,100.576894"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
