@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">エラワン ช้างเอราวัณ Erawan</font></p>
+	  <p align="center"><font size="4" id="pageTitle">エラワン ช้างเอราวัณ Erawan</font></p>
+<script>
+(function () {
+    var names = {ja: "エラワン", th: "ช้างเอราวัณ", en: "Erawan"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Huai Mong Khon</figcaption><a href="https://photos.app.goo.gl/QBDSJaTEEZDPqu9k7"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/09072424.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=12.552794,99.825532"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Punya Nusom</figcaption><a href="https://goo.gl/photos/iDBHxfNSsDdmoAim7"><img border="0" src="https://lek3map.github.io/thailand/map/2011/thumbs/110512074.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=16.353937,104.524811"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
