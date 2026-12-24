@@ -24,7 +24,18 @@
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">涅槃仏 พระพุทธไสยาสน์ Reclining Buddha</font></p>
+	  <p align="center"><font size="4" id="pageTitle">涅槃仏 พระพุทธไสยาสน์ Reclining Buddha</font></p>
+<script>
+(function () {
+    var names = {ja: "涅槃仏", th: "พระพุทธไสยาสน์", en: "Reclining Buddha"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Yai Chai Mongkon</figcaption><a href="https://goo.gl/photos/Npimj4cHDxxgrSfe8"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/030330042.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.345598,100.592623"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Wat Lokayasutharam</figcaption><a href="https://goo.gl/photos/545XM51AYTMXMPv77"><img border="0" src="https://lek3map.github.io/thailand/map/2003/thumbs/030330164.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.355659,100.552905"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
