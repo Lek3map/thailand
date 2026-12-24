@@ -32,7 +32,18 @@
 </head>
 <body style="margin: 0; background-color: #FBF4E6">
 
-    <h1 class="auto-style1">今日の一枚 ภาพประจำวัน<br>Photo of the Day</h1>
+<h1 class="auto-style1" id="pageTitle">今日の一枚 ภาพประจำวัน Photo of the Day</h1>
+
+<script>
+(function () {
+    var names = {ja: "今日の一枚", th: "ภาพประจำวัน", en: "Photo of the Day"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
 
     <div class="image-container">
         <!-- <img>タグを<a>タグで囲む構造に変更 -->
