@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "post_date": "2026-12-24 11:44:00",
+      "content_date": "2009-07-14",
+      "year": 2009,
+      "month": 7,
+      "category": "旅行記",
+      "title": "コーラート ⇒ バンコク",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/354742060/rectangle_large_type_2_634275c16a4c07f9723ac194746f7b9b.png?width=1240",
+      "link": "https://note.com/raplom/n/nb300b078c5b5"
+    },
+    {
       "post_date": "2026-12-23 11:47:00",
       "content_date": "2009-07-13",
       "year": 2009,
@@ -125,7 +135,7 @@
       "content_date": "2016-02-26",
       "year": 2016,
       "month": 2,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "カンチャナブリ ⇒ スパンブリ ⇒ アントン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/348863128/rectangle_large_type_2_d732b4aed957397073c03a2a9ec9820b.png",
       "link": "https://note.com/raplom/n/nb55a7698f3e1"
@@ -135,7 +145,7 @@
       "content_date": "2016-02-26",
       "year": 2016,
       "month": 2,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "カンチャナブリ ⇒ スパンブリ ⇒ アントン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/348863128/rectangle_large_type_2_d732b4aed957397073c03a2a9ec9820b.png",
       "link": "https://note.com/raplom/n/nb55a7698f3e1"
@@ -285,7 +295,7 @@
       "content_date": "2016-02-09",
       "year": 2016,
       "month": 2,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "ウドン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/341811413/rectangle_large_type_2_6899c9f15242bdabb1cd040301ff480f.png",
       "link": "https://note.com/raplom/n/n031e775712d9"
@@ -295,7 +305,7 @@
       "content_date": "2016-02-09",
       "year": 2016,
       "month": 2,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "ウドン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/341811413/rectangle_large_type_2_6899c9f15242bdabb1cd040301ff480f.png",
       "link": "https://note.com/raplom/n/n031e775712d9"
@@ -315,7 +325,7 @@
       "content_date": "2016-02-06",
       "year": 2016,
       "month": 2,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "ピチット ⇒ ペチャブン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/340904037/rectangle_large_type_2_2299bbdaf56a14dcc88b579a5403cabe.png",
       "link": "https://note.com/raplom/n/n7eddfedc8dc3"
@@ -325,7 +335,7 @@
       "content_date": "2016-02-06",
       "year": 2016,
       "month": 2,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "ピチット ⇒ ペチャブン",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/340904037/rectangle_large_type_2_2299bbdaf56a14dcc88b579a5403cabe.png",
       "link": "https://note.com/raplom/n/n7eddfedc8dc3"
@@ -1335,7 +1345,7 @@
       "content_date": "2017-04-17",
       "year": 2017,
       "month": 4,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "Wat Khok Sung",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300540556/rectangle_large_type_2_d4f20d0af3eca1affb9aee65dc433ae8.jpeg",
       "link": "https://note.com/raplom/n/n02e893a7c07d"
@@ -1345,7 +1355,7 @@
       "content_date": "2017-04-17",
       "year": 2017,
       "month": 4,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "Wat Khok Sung",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300540556/rectangle_large_type_2_d4f20d0af3eca1affb9aee65dc433ae8.jpeg",
       "link": "https://note.com/raplom/n/n02e893a7c07d"
@@ -1355,7 +1365,7 @@
       "content_date": "2014-07-14",
       "year": 2014,
       "month": 7,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "Wat Chaiyaphum Phithak",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300126136/rectangle_large_type_2_8af48bbb75aaf9ad917a2005ff4ab0ad.png",
       "link": "https://note.com/raplom/n/n7e89273129a2"
@@ -1365,7 +1375,7 @@
       "content_date": "2014-07-14",
       "year": 2014,
       "month": 7,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "Wat Chaiyaphum Phithak",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/300126136/rectangle_large_type_2_8af48bbb75aaf9ad917a2005ff4ab0ad.png",
       "link": "https://note.com/raplom/n/n7e89273129a2"
@@ -1685,7 +1695,7 @@
       "content_date": "2010-03-21",
       "year": 2010,
       "month": 3,
-      "category": "地獄寺",
+      "category": "旅行記",
       "title": "祖師廟・鍾乳洞・黄金の船",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/295955913/rectangle_large_type_2_aa4ef6bb85e08cc80ab341285a73b33d.png",
       "link": "https://note.com/raplom/n/n5fecff2c3872"
@@ -1695,7 +1705,7 @@
       "content_date": "2010-03-21",
       "year": 2010,
       "month": 3,
-      "category": "旅行記",
+      "category": "地獄寺",
       "title": "祖師廟・鍾乳洞・黄金の船",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/295955913/rectangle_large_type_2_aa4ef6bb85e08cc80ab341285a73b33d.png",
       "link": "https://note.com/raplom/n/n5fecff2c3872"
@@ -9029,16 +9039,6 @@
       "title": "",
       "thumbnail": "",
       "link": ""
-    },
-    {
-      "post_date": "",
-      "content_date": "",
-      "year": null,
-      "month": null,
-      "category": "その他",
-      "title": "",
-      "thumbnail": "",
-      "link": ""
     }
   ],
   "categories": [
@@ -9190,5 +9190,5 @@
       3
     ]
   },
-  "updated": "2026-12-23 16:10"
+  "updated": "2026-12-24 11:48"
 }
