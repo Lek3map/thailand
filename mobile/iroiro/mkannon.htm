@@ -18,13 +18,24 @@
   }
     </style>
 
- <title>Kannon Bodhisattva</title>
+ <title>Kannon</title>
   <base target="_blank">
   </head>
 
 <body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
 	<center>
-	  <p align="center"><font size="4">観音菩薩 พระโพธิสัตว์กวนอิม Kannon Bodhisattva</font></p>
+	  <p align="center"><font size="4" id="pageTitle">観音 พระโพธิสัตว์กวนอิม Kannon</font></p>
+<script>
+(function () {
+    var names = {ja: "観音", th: "พระโพธิสัตว์กวนอิม", en: "Kannon"};
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (names[lang]) {
+        document.getElementById('pageTitle').textContent = names[lang];
+        document.title = names[lang];
+    }
+})();
+</script>
+
     	<font size="2" face="ＭＳ Ｐ明朝">
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Guanyin</figcaption><a href="https://lek3map.github.io/thailand/map/2009/picture/091226061.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2009/thumbs/091226061.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=12.284604,99.966273"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>Phra Sam Po Kong</figcaption><a href="https://goo.gl/photos/e7VPqeYXzH8GVXR87"><img border="0" src="https://lek3map.github.io/thailand/map/2010/thumbs/100115010.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=8.164526,99.689432"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
