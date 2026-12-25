@@ -1,4 +1,4 @@
-﻿<!DOCTYPE>
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
@@ -13,12 +13,39 @@
 </head>
 
 <body style="margin: 0; background-color: #FBF4E6">
-	      <div class="auto-style1">
-	      <iframe name="slidertop" scrolling="no" frameborder="0" style="border: none"  title="slider" width="100%" class="rounded-photo" height="260" src="randslideS.htm" target="slidertop"></iframe>
+	  <div class="auto-style1">
+	  <iframe name="slidertop" scrolling="no" frameborder="0" style="border: none"  title="slider" width="100%" class="rounded-photo" height="260" src="randslideS.htm" target="slidertop"></iframe>
 
-	     	 タップでアルバムへ<br><br>
+	 	<span id="slider-caption"></span><br><br>
 
-		  </div>
+	  </div>
+
+<script>
+// URLのクエリパラメータからlangを取得
+function getLang() {
+    var params = new URLSearchParams(window.location.search);
+    return params.get('lang');
+}
+
+// 言語に応じたテキストを表示
+function setCaption() {
+    var lang = getLang();
+    var caption = document.getElementById('slider-caption');
+
+    if (lang === 'th') {
+        caption.textContent = 'คลิกที่รูปภาพสไลด์เพื่อดูอัลบั้ม';
+    } else if (lang === 'en') {
+        caption.textContent = 'Tap to view album';
+    } else if (lang === 'ja') {
+        caption.textContent = 'タップでアルバムへ';
+    } else {
+        // デフォルト：lang指定なしの場合は全言語表示（従来の動作）
+        caption.innerHTML = 'タップでアルバムへ คลิกที่รูปภาพสไลด์เพื่อดูอัลบั้ม Tap to view album';
+    }
+}
+
+setCaption();
+</script>
 
 </body>
 
