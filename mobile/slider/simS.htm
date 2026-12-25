@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<!-- 文字コード。元はshift_jisでしたが、今回はUTF-8で保存し直したので合わせています -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Language" content="ja">
+<link rel="shortcut icon" href="../../images/kamon.gif">
+<title>流れる画像テンプレート</title>
+
+<!-- リンクを新しいタブで開く設定(全部のaタグに効く) -->
+<base target="_blank">
+
+<style>
+
+  .rounded-photo {
+  border-radius: 10px; /* 数字が大きいほど丸くなります */
+	}
+
+
+/* ▼ アニメーションの中身:左端(0)から、自分の幅ぶん左(-100%)まで動かす */
+@keyframes infinity-scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ▼ 画像の列を並べる外枠。はみ出した部分は隠す */
+.scroll-infinity__wrap {
+  display: flex;
+  overflow: hidden;
+}
+
+/* ▼ 画像の列(ul)。横一列に並べ、リストの点を消す */
+.scroll-infinity__list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+/* ▼ 左へ流れるアニメーションを設定(10秒で1周、等速、ずっと繰り返す================= ) */
+.scroll-infinity__list--left {
+  animation: infinity-scroll-left 119s infinite linear 0.2s both;
+}
+
+/* ▼ 下の2つは、今のHTMLでは使われていないクラス用の設定(そのまま残しています) */
+.scroll-infinity__item {
+  width: calc(100vw / 6);
+}
+.scroll-infinity__item > img {
+  width: 100%;
+}
+
+/* ▼ マウスを乗せている間はアニメーションを一時停止 */
+.scroll-infinity__wrap:hover .scroll-infinity__list--left {
+  animation-play-state: paused;
+}
+
+</style>
+</head>
+
+<body bgcolor="#FBF4E6" topmargin="0" leftmargin="0">
+
+<!-- ▼ ページ全体を中央寄せにする外枠(表) -->
+<div align="center">
+  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" height="100%">
+    <tr>
+      <td width="100%" height="100%">
+
+        <div class="scroll-infinity">
+          <div class="scroll-infinity__wrap">
+
+            <!-- ▼ 1本目の画像列 -->
+            <ul class="scroll-infinity__list scroll-infinity__list--left">
+
+            
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rakhd8n4dBBFmSpj8"><img src="https://lek3map.github.io/thailand/map/2005/thumbs/05111008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://goo.gl/photos/vAZjkjEk6iS62SdAA"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110510079.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/oT1Cip8c3qJnaY9t5"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110514013.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2dBLXXY7zQZntegm8"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110516023.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/JXHVrcGc5dUEeR1J7"><img src="https://lek3map.github.io/thailand/map/2012/thumbs/120316086.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/mNgiooFQqin6NwPAA"><img src="https://lek3map.github.io/thailand/map/2013/thumbs/131222006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/CzqCquRKh63aswCX6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140327236.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/LNVUbXqerRo6n4nb6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140429028.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xbHPfEAqpoNE6oUJ6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140814108.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/n796QwGBRYRUqd597"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140831005.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PmGzNPzbSyt9TPYB9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903015.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rKzZ6rZsBgfXH7mW6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903032.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/KBqv2uZkPxKg6xRa7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DwM5SrNVqMvgxTMZ8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903080.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/HAqXedhrbyWMHskx6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140904021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/pkyLbjMYv7VnDvJs7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909007.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/TYCYMBy8rCdfsVLr5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909035.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/B3JnZuyBsBi2SBYx9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/goShWdvp7ByZQdsE9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909089.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ew1uRqizt8MCTqb3A"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909155.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/e2tsLr4vzvFMyxZ58"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909212.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/qb7AXSgGSbREsUyC7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909244.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tvwGT66XoGFZxb6e7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140911076.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/SfEGX7Rf1SNSphMh6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140911082.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/bVzbVzEKFdFfqxBS7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141107019.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/RMmPCui44JHSuiTP9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/whn44jfXNiSS73UU6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ygPioKbcTNspz1gUA"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110092.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/4eJEeyabbgpQmoou5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141111015.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/WArzSQ5mtUxWKSYb6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113044.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/r4nGYivKgQ97DyKX8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113052.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/VEzuhztcGTFjr8AU7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113108.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8brhWSDfdgPxm9nm6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113113.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1UotRCVZG5nC4NQq5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113143.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tdi5bNoBxdkbSumd9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141118008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aufENjBMm1HKUH1b6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141120025.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8r2BYTtqN6z89gs28"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121023.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/NKt5W6JwJtwktsQn8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121056.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PEmEUxY2Xf6Qy4TP7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121067.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/F27ZWQHWRgqS3bZS8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121106.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1hcziqBMpH17D2qdA"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103005.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/e9943AuAtdSVgpiUA"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rZhMsU93djHtExs57"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FXZRgD9C7jaAstEB8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428004.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/RpHjbfFQTwWm8Dsr8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428022.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PAELEaYeMktrLmT56"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428074.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/7uVive1eNmgZK94N9"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150507007.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/J8hLSk7cxjzETgza7"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150508090.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2sd3FmW5fwV2FcmK9"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150508101.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rRGjGHpd3M5zqkSg6"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150509031.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/enxLWtjjzGFZ6TXF7"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150514006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/BPv2DE11wc2prw1q8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150515024.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/UEbvNnfNWi7sxJL79"><img src="https://lek3map.github.io/thailand/map/2016/thumbs/160209068.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://goo.gl/photos/i8CBWo84dMtwipNt7"><img src="https://lek3map.github.io/thailand/map/2016/thumbs/160228082.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/JivPweCVg1qYP4QF7"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180826034.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/SAk4JuueAyaoPdDNA"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180827057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/EeibfbmPRXJzMgHRA"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180829046.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/njCiKogaddgkUATZ7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/X7aEL6KGJDGrUbZ37"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327025.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8jRjBzjAHxkfASne8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327030.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xy8DrcProCxKRDeT6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327042.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aExgdmNWZsZbqd4h9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327060.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/nGDUfXZmNrM2pNrk8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327071.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/4FuCuj7An7McAJFL8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327088.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/x3smg7Na2EYyiCG27"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327104.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/AzfhzQKMbsMiXFNq8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190328032.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/EhXwAWnrwq3WszP26"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329030.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/3Uue2BbUZ6hrsJaZA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329058.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/Siq1JCcvZyEa3VT58"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aXJ1d8XxEmDToLK57"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190330060.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/NEJbtTpaarydUChS6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190331075.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/N9eZfUCQQsZ8xwes6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190401117.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rp7L9xRZCef3dcNG8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190402081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uWLBaS4HnRq2x42D6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190402104.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/6dpjduTYf4HLY8CW6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190403154.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uFAgAxHuWQWXWUqL7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/XdjnYjSJhiiZWbmy8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404073.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/zjKYwVefw1W1GM3M9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404121.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tWh1TJjyzk6cLjx48"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190406127.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/3qUJqA86QE6LBMht8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190407036.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/b4BRZg6JuAgKoxJw5"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190410066.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2Je14o33wU4Rg5EP7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415002.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DEE5cjUXydsb2Uy2A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415033.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/jEQHD1uJcjXfsJcs5"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/YdLjBBvwmAFTk7Ns9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417016.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uo3a5cZuLXPB2PoP6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417048.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ypKB5892wT6rbrfC8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417102.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rFUzXQAT3XZkzVrf7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418033.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/T5cqmL5izTSQ7A82A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418046.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2pBYNJnWNspMgP137"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418093.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uBAuHUuZ7ErqadRc8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190606077.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/m22CvwRwWJHyqQ5MA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190606100.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/BaxJp4GoLCJEH9Li8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190607061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/eya9kWArhSasFMD2A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190608066.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/bD6TvdRrtQMrFxUR9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/32ZK6R9EATrWH4GU7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609105.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/VoC44Cw6PBeEbU5z9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609113.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/gLbSdRz7XhhN83i47"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190610021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/LDqU8Rsqid68mW658"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190611047.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/CgVvyg7tHcMdcq4u6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190611059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DTZLejFejJnU9fn6A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190612010.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FMeJeyzPHXb7HtgZA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190612133.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/a7pEfDrN9cdyRk2C6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190613057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/sjmj74muwAFJVpUQ7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190617076.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1AAxaqtkinuFx5eL9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190617091.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/KNKnMHuFgSKPFvBd9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190707085.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/yx8EgC7kbG8755dr9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190718078.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/MkUmZp2RCEoaENjv8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190725049.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xcBT49YrT69Yu1448"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190725093.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/XXVMK4ZBnv2zmWju7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190801011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/L91u5gzxaaJiTBQU8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190801042.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FueG2uTxkqZr6X8c9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191113058.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2jGu9ucMwHT9WcY39"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191114075.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ZtjLVfMWHbRzLKgbA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191115067.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/Wgks1g6VRiXsyRcr9"><img src="https://lek3map.github.io/thailand/map/2020/thumbs/200301147.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/YYDBcDXRU4DnzanKA"><img src="https://lek3map.github.io/thailand/map/2020/thumbs/200303241.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uZgRNpcEqFBUwTFJA"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230517049.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/GKjRwSkUuCTPwYQm7"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230518008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/yJbMQVZE13Bjpgbp9"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230518036.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+
+
+ 
+           </ul>
+
+            <!-- ▼ 2本目の画像列(1本目と同じ内容。つなぎ目なしに無限ループして見せるためのコピー) -->
+            <ul class="scroll-infinity__list scroll-infinity__list--left">
+
+            
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rakhd8n4dBBFmSpj8"><img src="https://lek3map.github.io/thailand/map/2005/thumbs/05111008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://goo.gl/photos/vAZjkjEk6iS62SdAA"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110510079.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/oT1Cip8c3qJnaY9t5"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110514013.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2dBLXXY7zQZntegm8"><img src="https://lek3map.github.io/thailand/map/2011/thumbs/110516023.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/JXHVrcGc5dUEeR1J7"><img src="https://lek3map.github.io/thailand/map/2012/thumbs/120316086.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/mNgiooFQqin6NwPAA"><img src="https://lek3map.github.io/thailand/map/2013/thumbs/131222006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/CzqCquRKh63aswCX6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140327236.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/LNVUbXqerRo6n4nb6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140429028.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xbHPfEAqpoNE6oUJ6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140814108.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/n796QwGBRYRUqd597"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140831005.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PmGzNPzbSyt9TPYB9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903015.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rKzZ6rZsBgfXH7mW6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903032.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/KBqv2uZkPxKg6xRa7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DwM5SrNVqMvgxTMZ8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140903080.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/HAqXedhrbyWMHskx6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140904021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/pkyLbjMYv7VnDvJs7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909007.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/TYCYMBy8rCdfsVLr5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909035.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/B3JnZuyBsBi2SBYx9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/goShWdvp7ByZQdsE9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909089.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ew1uRqizt8MCTqb3A"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909155.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/e2tsLr4vzvFMyxZ58"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909212.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/qb7AXSgGSbREsUyC7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140909244.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tvwGT66XoGFZxb6e7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140911076.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/SfEGX7Rf1SNSphMh6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/140911082.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/bVzbVzEKFdFfqxBS7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141107019.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/RMmPCui44JHSuiTP9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/whn44jfXNiSS73UU6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ygPioKbcTNspz1gUA"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141110092.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/4eJEeyabbgpQmoou5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141111015.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/WArzSQ5mtUxWKSYb6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113044.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/r4nGYivKgQ97DyKX8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113052.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/VEzuhztcGTFjr8AU7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113108.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8brhWSDfdgPxm9nm6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113113.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1UotRCVZG5nC4NQq5"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141113143.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tdi5bNoBxdkbSumd9"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141118008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aufENjBMm1HKUH1b6"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141120025.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8r2BYTtqN6z89gs28"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121023.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/NKt5W6JwJtwktsQn8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121056.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PEmEUxY2Xf6Qy4TP7"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121067.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/F27ZWQHWRgqS3bZS8"><img src="https://lek3map.github.io/thailand/map/2014/thumbs/141121106.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1hcziqBMpH17D2qdA"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103005.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/e9943AuAtdSVgpiUA"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rZhMsU93djHtExs57"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150103021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FXZRgD9C7jaAstEB8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428004.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/RpHjbfFQTwWm8Dsr8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428022.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/PAELEaYeMktrLmT56"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150428074.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/7uVive1eNmgZK94N9"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150507007.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/J8hLSk7cxjzETgza7"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150508090.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2sd3FmW5fwV2FcmK9"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150508101.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rRGjGHpd3M5zqkSg6"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150509031.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/enxLWtjjzGFZ6TXF7"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150514006.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/BPv2DE11wc2prw1q8"><img src="https://lek3map.github.io/thailand/map/2015/thumbs/150515024.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/UEbvNnfNWi7sxJL79"><img src="https://lek3map.github.io/thailand/map/2016/thumbs/160209068.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://goo.gl/photos/i8CBWo84dMtwipNt7"><img src="https://lek3map.github.io/thailand/map/2016/thumbs/160228082.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/JivPweCVg1qYP4QF7"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180826034.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/SAk4JuueAyaoPdDNA"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180827057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/EeibfbmPRXJzMgHRA"><img src="https://lek3map.github.io/thailand/map/2018/thumbs/180829046.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/njCiKogaddgkUATZ7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/X7aEL6KGJDGrUbZ37"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327025.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/8jRjBzjAHxkfASne8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327030.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xy8DrcProCxKRDeT6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327042.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aExgdmNWZsZbqd4h9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327060.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/nGDUfXZmNrM2pNrk8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327071.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/4FuCuj7An7McAJFL8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327088.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/x3smg7Na2EYyiCG27"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190327104.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/AzfhzQKMbsMiXFNq8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190328032.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/EhXwAWnrwq3WszP26"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329030.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/3Uue2BbUZ6hrsJaZA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329058.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/Siq1JCcvZyEa3VT58"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190329081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/aXJ1d8XxEmDToLK57"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190330060.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/NEJbtTpaarydUChS6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190331075.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/N9eZfUCQQsZ8xwes6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190401117.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rp7L9xRZCef3dcNG8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190402081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uWLBaS4HnRq2x42D6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190402104.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/6dpjduTYf4HLY8CW6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190403154.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uFAgAxHuWQWXWUqL7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/XdjnYjSJhiiZWbmy8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404073.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/zjKYwVefw1W1GM3M9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190404121.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/tWh1TJjyzk6cLjx48"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190406127.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/3qUJqA86QE6LBMht8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190407036.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/b4BRZg6JuAgKoxJw5"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190410066.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2Je14o33wU4Rg5EP7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415002.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DEE5cjUXydsb2Uy2A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415033.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/jEQHD1uJcjXfsJcs5"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190415081.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/YdLjBBvwmAFTk7Ns9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417016.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uo3a5cZuLXPB2PoP6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417048.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ypKB5892wT6rbrfC8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190417102.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/rFUzXQAT3XZkzVrf7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418033.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/T5cqmL5izTSQ7A82A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418046.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2pBYNJnWNspMgP137"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190418093.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uBAuHUuZ7ErqadRc8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190606077.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/m22CvwRwWJHyqQ5MA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190606100.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/BaxJp4GoLCJEH9Li8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190607061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/eya9kWArhSasFMD2A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190608066.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/bD6TvdRrtQMrFxUR9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609061.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/32ZK6R9EATrWH4GU7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609105.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/VoC44Cw6PBeEbU5z9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190609113.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/gLbSdRz7XhhN83i47"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190610021.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/LDqU8Rsqid68mW658"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190611047.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/CgVvyg7tHcMdcq4u6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190611059.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/DTZLejFejJnU9fn6A"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190612010.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FMeJeyzPHXb7HtgZA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190612133.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/a7pEfDrN9cdyRk2C6"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190613057.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/sjmj74muwAFJVpUQ7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190617076.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/1AAxaqtkinuFx5eL9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190617091.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/KNKnMHuFgSKPFvBd9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190707085.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/yx8EgC7kbG8755dr9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190718078.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/MkUmZp2RCEoaENjv8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190725049.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/xcBT49YrT69Yu1448"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190725093.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/XXVMK4ZBnv2zmWju7"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190801011.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/L91u5gzxaaJiTBQU8"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/190801042.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/FueG2uTxkqZr6X8c9"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191113058.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/2jGu9ucMwHT9WcY39"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191114075.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/ZtjLVfMWHbRzLKgbA"><img src="https://lek3map.github.io/thailand/map/2019/thumbs/191115067.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/Wgks1g6VRiXsyRcr9"><img src="https://lek3map.github.io/thailand/map/2020/thumbs/200301147.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/YYDBcDXRU4DnzanKA"><img src="https://lek3map.github.io/thailand/map/2020/thumbs/200303241.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/uZgRNpcEqFBUwTFJA"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230517049.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/GKjRwSkUuCTPwYQm7"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230518008.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+           <li class="d-demo__item"><a href="https://photos.app.goo.gl/yJbMQVZE13Bjpgbp9"><img src="https://lek3map.github.io/thailand/map/2023/thumbs/230518036.jpg" hspace="1" height="240" class="rounded-photo"/></a></li>
+
+
+
+            </ul>
+
+          </div><!-- scroll-infinity__wrap を閉じる -->
+        </div><!-- scroll-infinity を閉じる -->
+
+      </td>
+    </tr>
+  </table>
+</div><!-- 中央寄せの外枠を閉じる -->
+
+<script>
+  // ▼ 開始位置をランダムにする処理 ========================================
+
+  // 0〜10秒の間でランダムな数を作り、マイナスにする。
+  // (10 はCSSのアニメーション時間 10s と同じ数字。CSSの秒数を変えたらここも合わせる)
+  // animation-delay がマイナスだと「その秒数ぶん進んだ状態」から始まる。
+  var offset = -(Math.random() * 119);
+
+  // 流れる2本の画像列(ul)を全部探して、同じ値を設定する。
+  // 2本の値がずれると継ぎ目に隙間ができるので、必ず同じ値にする。
+  document.querySelectorAll('.scroll-infinity__list--left').forEach(function (el) {
+    el.style.animationDelay = offset + 's';
+  });
+</script>
+
+</body>
+
+</html>
