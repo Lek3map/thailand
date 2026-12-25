@@ -1,6 +1,18 @@
 {
   "articles": [
     {
+      "post_date": "2026-12-24 11:44:00",
+      "content_date": "2009-07-14",
+      "year": 2009,
+      "month": 7,
+      "category": [
+        "旅行記"
+      ],
+      "title": "コーラート ⇒ バンコク",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/354742060/rectangle_large_type_2_634275c16a4c07f9723ac194746f7b9b.png",
+      "link": "https://note.com/raplom/n/nb300b078c5b5"
+    },
+    {
       "post_date": "2026-12-23 11:47:00",
       "content_date": "2009-07-13",
       "year": 2009,
@@ -6446,5 +6458,5 @@
       3
     ]
   },
-  "updated": "2026-12-25 01:17"
+  "updated": "2026-12-25 10:36"
 }
