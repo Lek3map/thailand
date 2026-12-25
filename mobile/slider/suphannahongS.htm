@@ -35,7 +35,7 @@
 
 /* ▼ 左へ流れるアニメーションを設定(10秒で1周、等速、ずっと繰り返す) */
 .scroll-infinity__list--left {
-  animation: infinity-scroll-left 40s infinite linear 0.2s both;
+  animation: infinity-scroll-left 39s infinite linear 0.2s both;
 }
 
 /* ▼ 下の2つは、今のHTMLでは使われていないクラス用の設定(そのまま残しています) */
@@ -171,7 +171,7 @@
   // 0〜10秒の間でランダムな数を作り、マイナスにする。
   // (10 はCSSのアニメーション時間 10s と同じ数字。CSSの秒数を変えたらここも合わせる)
   // animation-delay がマイナスだと「その秒数ぶん進んだ状態」から始まる。
-  var offset = -(Math.random() * 40);
+  var offset = -(Math.random() * 39);
 
   // 流れる2本の画像列(ul)を全部探して、同じ値を設定する。
   // 2本の値がずれると継ぎ目に隙間ができるので、必ず同じ値にする。
