@@ -255,6 +255,17 @@ function escapeHtml(str) {
   return d.innerHTML;
 }
 
+/** カテゴリーを常に配列で返す（文字列・配列両対応） */
+function normalizeCategories(a) {
+  if (!a) return [];
+  if (Array.isArray(a.category)) return a.category.filter(Boolean);
+  if (Array.isArray(a.categories)) return a.categories.filter(Boolean);
+  if (typeof a.category === 'string' && a.category.trim()) {
+    return a.category.split(/[,|、]/).map(s => s.trim()).filter(Boolean);
+  }
+  return [];
+}
+
 function renderArticles(items) {
   listEl.innerHTML = '';
   if (!items.length) {
@@ -278,7 +289,8 @@ function renderArticles(items) {
     const metaParts = [];
     if (a.content_date) metaParts.push(formatDate(a.content_date));
     else if (a.post_date) metaParts.push(formatDate(a.post_date));
-    if (a.category) metaParts.push(a.category);
+    const cats = normalizeCategories(a);
+    if (cats.length) metaParts.push(cats.join(' · '));
 
     el.innerHTML = media +
       '<div class="caption">' +
@@ -317,7 +329,7 @@ function showCategory(cat, year, month) {
   categoryTitle.style.display = 'block';
   backMain.style.display = 'inline-block';
 
-  let items = DATA.filter(a => a.category === cat);
+  let items = DATA.filter(a => normalizeCategories(a).includes(cat));
 
   if (cat === '旅行記') {
     travelFilters.classList.add('show');
@@ -398,7 +410,7 @@ function setupUI() {
   showLatest();
 }
 
-fetch('articles.json')
+fetch('https://lek3map.github.io/thailand/note/articles.json')
   .then(r => {
     if (!r.ok) throw new Error('articles.json を読み込めませんでした (' + r.status + ')');
     return r.json();
