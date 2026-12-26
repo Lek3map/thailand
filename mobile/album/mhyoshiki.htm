@@ -108,6 +108,24 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>ラチャブリ ราชบุรี Ratchaburi</figcaption><a href="https://lek3map.github.io/thailand/map/2019/picture/191203132.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2019/thumbs/191203132.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.63331667,99.83040833"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>カンチャナブリ กาญจนบุรี Kanchanaburi</figcaption><a href="https://lek3map.github.io/thailand/map/2019/picture/191204237.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2019/thumbs/191204237.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=13.90286667,99.78497500"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
 </center>
+
+	<script>
+(function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'ja' && lang !== 'th' && lang !== 'en') return;
+    var idx = {ja: 1, th: 2, en: 3}[lang];
+    var pat = /^(.+?)\s+([\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*?)\s+([A-Za-z].*)$/;
+    document.querySelectorAll('figcaption').forEach(function (cap) {
+        var m = cap.textContent.trim().match(pat);
+        if (m) cap.textContent = m[idx].trim();
+    });
+    document.querySelectorAll('figure a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('?') === -1) a.setAttribute('href', href + '?lang=' + lang);
+    });
+})();
+</script>
+
 </body>
 
 </html>

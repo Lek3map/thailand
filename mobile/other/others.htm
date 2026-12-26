@@ -3,18 +3,19 @@
 <head>
 <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
 <title>その他ランダムリダイレクト</title>
+<script>
+var qs = window.location.search || "";
+document.write('<frameset rows="300,*" border="0" frameborder="0" framespacing="0">');
+document.write('  <frame name="othertop" src="othertop.htm' + qs + '" marginheight="0" marginwidth="0" noresize scrolling="no" target="_blank">');
+document.write('  <frame name="otherbottom" src="otherbottom.htm' + qs + '" target="othertop" noresize scrolling="auto">');
+document.write('  <noframes>');
+document.write('  <body>');
+document.write('  <p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。</p>');
+document.write('  </body>');
+document.write('  </noframes>');
+document.write('</frameset>');
+</script>
+
 </head>
-
-<frameset rows="280,*" border="0" frameborder="0" framespacing="0">
-	<frame name="othertop" src="othertop.htm" marginheight="0" marginwidth="0" noresize="noresize" scrolling="no" target="_blank">
-	<frame name="otherbottom" src="otherbottom.htm" target="othertop" noresize="noresize" scrolling="auto">
-	<noframes>
-	<body>
-
-	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。</p>
-	
-	</body>
-	</noframes>
-</frameset>
 
 </html>
