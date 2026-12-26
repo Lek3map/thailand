@@ -140,6 +140,24 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>ナコンラチャシマ นครราชสีมา Nakhon Ratchasima</figcaption><a href="https://lek3map.github.io/thailand/map/2018/picture/180401001.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2018/thumbs/180401001.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.976591,102.104502"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>チェンライ เชียงราย Chiang Rai</figcaption><a href="https://lek3map.github.io/thailand/map/2018/picture/180418219.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2018/thumbs/180418219.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=20.225846,99.950339"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
 </center>
+
+	<script>
+(function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'ja' && lang !== 'th' && lang !== 'en') return;
+    var idx = {ja: 1, th: 2, en: 3}[lang];
+    var pat = /^(.+?)\s+([\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*?)\s+([A-Za-z].*)$/;
+    document.querySelectorAll('figcaption').forEach(function (cap) {
+        var m = cap.textContent.trim().match(pat);
+        if (m) cap.textContent = m[idx].trim();
+    });
+    document.querySelectorAll('figure a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('?') === -1) a.setAttribute('href', href + '?lang=' + lang);
+    });
+})();
+</script>
+
 </body>
 
 </html>
