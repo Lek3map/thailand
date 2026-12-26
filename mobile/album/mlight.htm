@@ -75,6 +75,24 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>コンケン ขอนแก่น Khon Kaen</figcaption><a href="https://lek3map.github.io/thailand/map/2018/picture/180505006.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2018/thumbs/180505006.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=16.431117,102.829874"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>スパンブリ สุพรรณบุรี Suphan Buri</figcaption><a href="https://lek3map.github.io/thailand/map/2019/picture/191129058.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2019/thumbs/191129058.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=14.858006,100.089633"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
 </center>
+
+	<script>
+(function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'ja' && lang !== 'th' && lang !== 'en') return;
+    var idx = {ja: 1, th: 2, en: 3}[lang];
+    var pat = /^(.+?)\s+([\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*?)\s+([A-Za-z].*)$/;
+    document.querySelectorAll('figcaption').forEach(function (cap) {
+        var m = cap.textContent.trim().match(pat);
+        if (m) cap.textContent = m[idx].trim();
+    });
+    document.querySelectorAll('figure a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('?') === -1) a.setAttribute('href', href + '?lang=' + lang);
+    });
+})();
+</script>
+
 </body>
 
 </html>
