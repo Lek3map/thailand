@@ -53,6 +53,24 @@
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>プーケット ภูเก็ต Phuket</figcaption><a href="https://lek3map.github.io/thailand/map/2010/picture/101222028.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2010/thumbs/101222028.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=7.883181,98.387294"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
          <figure style="display: inline-block; text-align: center; margin: 2px; width: 30%;"><figcaption>ラノン ระนอง Ranong</figcaption><a href="https://lek3map.github.io/thailand/map/2011/picture/110323052.jpg"><img border="0" src="https://lek3map.github.io/thailand/map/2011/thumbs/110323052.jpg" width="100%" class="rounded-photo"></a><a href="https://www.google.com/maps/search/?api=1&query=9.971965,98.634425"><img border="0" src="../icon/chikyu.png" width="22" height="21"></a></figure>
 </center>
+
+	<script>
+(function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'ja' && lang !== 'th' && lang !== 'en') return;
+    var idx = {ja: 1, th: 2, en: 3}[lang];
+    var pat = /^(.+?)\s+([\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*?)\s+([A-Za-z].*)$/;
+    document.querySelectorAll('figcaption').forEach(function (cap) {
+        var m = cap.textContent.trim().match(pat);
+        if (m) cap.textContent = m[idx].trim();
+    });
+    document.querySelectorAll('figure a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('?') === -1) a.setAttribute('href', href + '?lang=' + lang);
+    });
+})();
+</script>
+
 </body>
 
 </html>
