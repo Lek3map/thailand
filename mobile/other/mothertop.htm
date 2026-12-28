@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
@@ -14,9 +14,9 @@
 
 <body style="margin: 0; background-color: #FBF4E6">
 	  <div class="auto-style1">
-	  <iframe name="slidertop" scrolling="no" frameborder="0" style="border: none"  title="slider" width="100%" class="rounded-photo" height="260" src="otherrandslideS.htm" target="slidertop"></iframe>
+	  <iframe name="othertop" scrolling="no" frameborder="0" style="border: none"  title="randslide" width="100%" class="rounded-photo" height="260" src="motherrandslideS.htm" target="othertop"></iframe>
 
-	 	<span id="slider-caption">タップでアルバムへ คลิกที่รูปภาพสไลด์เพื่อดูอัลบั้ม Tap to view album</span><br><br>
+	 	<span id="other-caption"></span><br><br>
 
 	  </div>
 
@@ -30,7 +30,7 @@ function getLang() {
 // 言語に応じたテキストを表示
 function setCaption() {
     var lang = getLang();
-    var caption = document.getElementById('slider-caption');
+    var caption = document.getElementById('other-caption');
 
     if (lang === 'th') {
         caption.textContent = 'คลิกที่รูปภาพสไลด์เพื่อดูอัลบั้ม';

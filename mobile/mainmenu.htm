@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+  select { font-size: 20px; }
+  </style>
+  <title>mainmenu</title>
+  <base target="mainbottom">
+</head>
+<body style="margin: 6px 0 0 0; height: 30px; background-color: #FBF4E6;">
+  <center class="menu" data-lang="ja" style="height: 30px" hidden>
+	<a href="../note/no+e_mobile.html" target="_blank">no+e</a>　<a href="allregion.htm?lang=ja">全国</a>　<a href="prefecture/region.htm?lang=ja">地域</a>　<a href="iroiro.htm?lang=ja">色々な像</a>　(<a href="album/mbochi.htm">日本人墓地</a>)　<a href="../map/statue.html?lang=ja" target="mainbottom">地図版</a>
+  </center>
+  <center class="menu" data-lang="en" style="height: 30px" hidden>
+	&nbsp;<a href="../note/no+e_mobile.html" target="_blank">no+e</a>
+	<a href="allregion.htm?lang=en">All of Thailand</a>
+	<a href="prefecture/region.htm?lang=en">Regions</a> <a href="iroiro.htm?lang=en">Various statues</a>
+	<a href="../map/statue.html?lang=en" target="mainbottom">Map view</a>
+  </center>
+  <center class="menu" data-lang="th" style="height: 30px" hidden>
+	<a href="../note/no+e_mobile.html" target="_blank">no+e</a>
+	<a href="allregion.htm?lang=th">ทั้งประเทศ</a> <a href="prefecture/region.htm?lang=th">ภูมิภาค</a>
+	<a href="iroiro.htm?lang=th">รูปปั้นต่างๆ</a> (<a href="album/mbochi.htm?lang=th">สุสานญี่ปุ่น</a>)
+	<a href="../map/statue.html?lang=th" target="mainbottom">หน้าแผนที่</a>
+  </center>
+
+<script>
+  // 言語の決め方: このページの ?lang= → 親フレームの ?lang= → 日本語
+  function getLang() {
+    var list = [location.search];
+    try { list.push(window.parent.location.search); } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var v = (new URLSearchParams(list[i]).get('lang') || '').toLowerCase();
+      if (v === 'ja' || v === 'en' || v === 'th') return v;
+    }
+    return 'ja';
+  }
+  var lang = getLang();
+  document.documentElement.lang = lang;
+
+  document.querySelector('.menu[data-lang="' + lang + '"]').hidden = false;
+</script>
+</body>
+</html>

@@ -2,12 +2,22 @@
 
 <head>
 <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+
+<script>
+function passLang() {
+  var q = location.search;   // 例: "?lang=th"
+  if (!q) return;            // 指定がなければそのまま
+  document.getElementsByName("iroirotop")[0].src = "iroiromenu.htm" + q;
+  document.getElementsByName("iroirobottom")[0].src = "iroirobottom.htm" + q;
+}
+</script>
+
 <title>色 々 な 像</title>
 </head>
 
-<frameset rows="30,*" border="0" frameborder="0" framespacing="0">
+<frameset rows="30,*" border="0" frameborder="0" framespacing="1" onload="passLang()">
 	<frame name="iroirotop" src="iroiromenu.htm" target="iroirobottom" marginheight="0" marginwidth="0" noresize="noresize" scrolling="no">
-	<frame name="iroirobottom" src="../iroiro/iroirobottom.htm?lang=ja" target="_blank">
+	<frame name="iroirobottom" src="iroirobottom.htm" target="_blank">
 	<noframes>
 	<body>
 

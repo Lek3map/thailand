@@ -8,13 +8,26 @@
   font-size: 20px; 
 }
   </style>
+  
+  
+  <script>
+function passLang() {
+  var q = location.search;   // 例: "?lang=th"
+  if (!q) return;            // 指定がなければそのまま
+  document.getElementsByName("maintop")[0].src = "mainmenu.htm" + q;
+  document.getElementsByName("mainbottom")[0].src = "Today'sPic.htm" + q;
+}
+</script>
+  
+  
+  
 
 <title>Main Frame</title>
 </head>
 
-<frameset rows="30,*" border="1" frameborder="1" framespacing="1">
+<frameset rows="30,*" border="1" frameborder="1" framespacing="1" onload="passLang()">
 	<frame name="maintop" marginheight="0" marginwidth="0" noresize="noresize" scrolling="no" src="mainmenu.htm" target="mainbottom">
-	<frame name="mainbottom" src="../Today'sPic.htm?lang=ja" target="_self" scrolling="auto">
+	<frame name="mainbottom" src="Today'sPic.htm" target="_self" scrolling="auto">
 	<noframes>
 	<body>
 

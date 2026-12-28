@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+  select { font-size: 20px; }
+  </style>
+  <title>色 々 な 像</title>
+</head>
+<body style="background-color: #FBF4E6">
+  <select id="menu" onchange="if(this.value) { window.open(this.value, '_blank'); this.selectedIndex=0; }"></select>
+
+<script>
+  var TITLE = {"ja": "色 々 な 像", "en": "Various statues", "th": "รูปปั้นต่างๆ"};
+  var HEAD = {"ja": "色々な像", "en": "Various Statues, etc.", "th": "รูปปั้นต่างๆ และอื่นๆ"};
+  // [リンク先, 日本語, 英語, タイ語]  空欄の言語では表示しない
+  var ITEMS = [
+    ["iroiro/mking.htm", "王様像", "Royal Statue", "พระบรมรูป"],
+    ["iroiro/mluangPho.htm", "高僧像", "High Monk Statue", "หลวงพ่อฯลฯ"],
+    ["iroiro/mstanding.htm", "立像", "Standing Statue", "รูปปั้นยืน"],
+    ["iroiro/msitting.htm", "座像", "Sitting Statue", "รูปปั้นนั่ง"],
+    ["iroiro/mnehan.htm", "涅槃仏", "Reclining Buddha", "พระพุทธไสยาสน์"],
+    ["iroiro/mtenjyou.htm", "天上天下唯我独尊", "Baby Buddha", "พระพุทธเจ้าน้อย"],
+    ["iroiro/mkannon.htm", "観音菩薩", "Kannon Bodhisattva", "พระโพธิสัตว์กวนอิม"],
+    ["iroiro/mhotei.htm", "布袋他", "Budai &", "พระสังกัจจายน์"],
+    ["iroiro/mganesha.htm", "ガネーシャ", "Ganesha", "พระพิฆเนศ"],
+    ["iroiro/mnaga.htm", "ナーガ他", "Naga", "นาค ฯลฯ"],
+    ["iroiro/mnagab.htm", "ナーガ仏", "Naga Buddha", "พระนาคปรก"],
+    ["iroiro/mbrahma.htm", "ブラフマー", "Brahma", "พระพรหม"],
+    ["iroiro/merawan.htm", "エラワン", "Erawan", "ช้างเอราวัณ"],
+    ["iroiro/myakku.htm", "ヤック", "Yaksha", "ยักษ์"],
+    ["iroiro/mgaru.htm", "ガルーダ", "Garuda", "ครุฑ"],
+    ["iroiro/mmetra.htm", "メートラニ他", "Mother Earth &", "แม่ธรณี"],
+    ["iroiro/mrafu.htm", "ラーフ", "Rahu", "พระราหู"],
+    ["iroiro/mhanuman.htm", "ハヌマーン", "Hanuman", "หนุมาน"],
+    ["iroiro/mmenshi.htm", "メンシーフーハーター", "Men Si Fu Ha Ta", "แมงสี่หูห้าตา"],
+    ["iroiro/mtmom.htm", "トアモーム", "Thor Mom", "ทอโมม"],
+    ["iroiro/mimage.htm", "コンクリ像", "Concrete Statue", "รูปปั้น"],
+    ["iroiro/manimal.htm", "動　物　等", "Animals", "สัตว์ ฯลฯ"],
+    ["iroiro/mhenzou.htm", "変わった像", "Unusual Statue", "รูปปั้นที่แปลกตา"],
+    ["iroiro/mothers.htm", "その他", "Other", "อื่นๆ"]
+  ];
+
+  // 言語の決め方: このページの ?lang= → 親フレームの ?lang= → 日本語
+  function getLang() {
+    var list = [location.search];
+    try { list.push(window.parent.location.search); } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var v = (new URLSearchParams(list[i]).get('lang') || '').toLowerCase();
+      if (v === 'ja' || v === 'en' || v === 'th') return v;
+    }
+    return 'ja';
+  }
+  var lang = getLang();
+  document.documentElement.lang = lang;
+
+  document.title = TITLE[lang];
+  var menu = document.getElementById('menu');
+  menu.add(new Option(HEAD[lang], ''));
+  var col = { ja: 1, en: 2, th: 3 }[lang];
+  ITEMS.forEach(function (row) {
+    if (row[col]) menu.add(new Option(row[col], row[0] + '?lang=' + lang));
+  });
+</script>
+</body>
+</html>

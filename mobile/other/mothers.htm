@@ -1,0 +1,18 @@
+﻿<html>
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<title></title>
+</head>
+
+<script>
+const params = window.location.search || "";
+
+document.write(
+    '<frameset rows="300,*" border="0" frameborder="0" framespacing="0">' +
+    '<frame name="othertop" src="mothertop.htm' + params + '" marginheight="0" marginwidth="0" noresize="noresize" scrolling="no">' +
+    '<frame name="otherbottom" src="motherbottom.htm' + params + '" noresize="noresize" scrolling="auto">' +
+    '</frameset>'
+);
+</script>
+
+</html>

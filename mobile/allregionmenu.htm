@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+  select { font-size: 20px; }
+  </style>
+  <title>全　　　国</title>
+</head>
+<body style="background-color: #FBF4E6">
+  <select id="menu" onchange="if(this.value) { window.open(this.value, 'allregionbottom'); this.selectedIndex=0; }"></select>
+
+<script>
+  var TITLE = {"ja": "全　　　国", "en": "All of Thailand", "th": "ทั่วประเทศ"};
+  var HEAD = {"ja": "全国メニュー", "en": "National Menu", "th": "ทั่วประเทศ"};
+  // [リンク先, 日本語, 英語, タイ語]  空欄の言語では表示しない
+  var ITEMS = [
+     ["album/mwat.htm", "王室仏教寺院", "Royal temple", "พระอารามหลวง"],
+     ["album/minfoThai.htm", "県章・県旗", "Emblem/Flag", "ตราประจำจังหวัด"],
+     ["album/mlakmuang.htm", "ラク・ムアン", "City Piller", "ศาลหลักเมือง"],
+     ["album/mjigokutera.htm", "地獄寺", "Hell Garden", "อุทยานนรก"],
+     ["album/mjigokue.htm", "地獄絵", "Hell Picture", "ภาพนรก"],
+     ["album/mmummy.htm", "ミイラ", "Monk Mummy", "มัมมี่"],
+     ["album/msuphannahong.htm", "船形お堂・神社", "Ship Style Temple...", "วัดรูปร่างเรือ / ศาลเจ้า"],
+     ["album/mjpinth.htm", "タイの中の日本", "Japan in Thailand", "ญี่ปุ่นในเมืองไทย"],
+     ["album/mireihi.htm", "慰霊碑", "Memorial", "อนุสาวรีย์ผู้เสียสละ"],
+     ["album/mRecommend.htm", "お勧め", "Recommended", "ที่แนะนำ"],
+     ["album/mcspot.htm", "珍スポット", "Interesting!", "น่าสนใจ"],
+     ["album/msaispot.htm", "タイの「最」", "The Most...", "ที่สุด"],
+     ["album/mSIM.htm", "イサ-ンのシム", "Sim Isan", "สิมอีสาน"],
+     ["album/msuijyo.htm", "水上書庫", "Floating Library", "ห้องสมุดลอยน้ำ"],
+     ["album/mpulpit.htm", "説法台", "Dharma seat", "ธรรมาสน์"],
+     ["album/mKumeruin.htm", "クメール遺跡", "Khmer Ruins", "โบราณสถานขอม"],
+     ["album/mseryoin.htm", "　施 療 院", "  Arokayasala", "  อโรคยาศาล"],
+     ["album/msyukueki.htm", "　宿 駅", "  Dharmasala", "  ธรรมศาลา"],
+     ["album/mmarket.htm", "マーケット", "Market", "ตลาด"],
+     ["album/mplane.htm", "飛行機", "Airplane", "เครื่องบิน"],
+     ["album/mborder.htm", "国境", "Border", "ชายแดนแห่งชาติ"],
+     ["album/mmatsuri.htm", "祭り/イベント", "Festival/Event", "เทศกาล / กิจกรรม"],
+     ["album/monsen.htm", "温泉", "Hot spring", "น้ำพุร้อน"],
+     ["slider/slider.htm", "流れる画像", "Image slider", "สไลเดอร์ภาพ"],
+     ["YouTube/youtube.htm", "ユーチューブ", "You Tube", "ยูทูป"],
+     ["other/mothers.htm", "その他", "Others", "อื่น ๆ"]
+  ];
+
+  // 言語の決め方: このページの ?lang= → 親フレームの ?lang= → 日本語
+  function getLang() {
+    var list = [location.search];
+    try { list.push(window.parent.location.search); } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var v = (new URLSearchParams(list[i]).get('lang') || '').toLowerCase();
+      if (v === 'ja' || v === 'en' || v === 'th') return v;
+    }
+    return 'ja';
+  }
+  var lang = getLang();
+  document.documentElement.lang = lang;
+
+  document.title = TITLE[lang];
+  var menu = document.getElementById('menu');
+  menu.add(new Option(HEAD[lang], ''));
+  var col = { ja: 1, en: 2, th: 3 }[lang];
+  ITEMS.forEach(function (row) {
+    if (row[col]) menu.add(new Option(row[col], row[0] + '?lang=' + lang));
+  });
+</script>
+</body>
+</html>
